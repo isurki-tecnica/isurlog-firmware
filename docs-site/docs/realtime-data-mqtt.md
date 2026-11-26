@@ -30,7 +30,7 @@ The topic structure and message format depend on the communication technology us
 LoRaWAN data is processed via the ChirpStack Network Server.
 
 * **Topic Structure:** `application/{application-id}/device/{device_eui}/event/up`
-* **Message Format:** **JSON Object with Decoded Data**. The ChirpStack Network Server decodes the raw payload with the ISURLOG decoder (see [5. LoRaWAN with Your Own ChirpStack Server](chirpstack-integration.md) if you run your own server). Decoded sensor values are available directly within the `object` key of the JSON.
+* **Message Format:** **JSON Object with Decoded Data**. The ChirpStack Network Server decodes the raw payload with the ISURLOG decoder (see [5. LoRaWAN with a Self-Hosted ChirpStack Server](chirpstack-integration.md) if a self-hosted server is used). Decoded sensor values are available directly within the `object` key of the JSON.
 * **Metadata:** The JSON also includes valuable network metadata such as RSSI, SNR, gateway location, and transmission parameters.
 
 #### Example of Payload JSON (ChirpStack)
