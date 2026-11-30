@@ -38,6 +38,11 @@ encoder = IsurlogLPPEncoder()
 wake_up_sources = []
 AUTH_FILE = 'auth'
 
+# Before the modem goes to sleep: how long to listen for late downlinks, and how many
+# rounds to allow (processing one publishes a config_ack, which can bring more in).
+LATE_DOWNLINK_LISTEN_MS = 500
+LATE_DOWNLINK_PASSES = 3
+
 #Enable WDT
 
 try:
@@ -1452,11 +1457,12 @@ async def run_telemetry_cycle():
                         for i, payload in enumerate(payloads):
                             if (i == total_payloads - 1) and (config_manager.dynamic_config["communications"]["cellular_iot"].get("signal_data", False)):
                                 signal_data = await nb_iot_module.get_signal_data()
-                                extra_data = []
-                                extra_data.append([0, "addModemData", signal_data[0]])
-                                extra_data.append([1, "addModemData", signal_data[1]])
-                                encoded_extra_payload = encoder.encode(extra_data)
-                                payload += encoded_extra_payload
+                                if signal_data:  # A failed AT+CESQ shouldn't cost the whole upload
+                                    extra_data = []
+                                    extra_data.append([0, "addModemData", signal_data[0]])
+                                    extra_data.append([1, "addModemData", signal_data[1]])
+                                    encoded_extra_payload = encoder.encode(extra_data)
+                                    payload += encoded_extra_payload
                             utils.log_info(f"Publishing payload {i+1}: {payload}")
                         
                             if await publish_payload(payload):
@@ -1466,7 +1472,19 @@ async def run_telemetry_cycle():
                                 break
 
                         remove_confirmed_payloads(confirmed)
-                    
+
+                        # Downlinks can arrive after process_nbiot_downlinks() (long configs come in
+                        # several chunks, and the network may deliver all but the first later). The
+                        # modem has already acknowledged them to the broker, so the queue in RAM is
+                        # their only copy: process them now or they're gone at deep sleep.
+                        # (getattr: this file can be OTA-updated onto firmware whose frozen nb_iot lacks poll_urcs.)
+                        poll_urcs = getattr(nb_iot_module, "poll_urcs", None)
+                        for _ in range(LATE_DOWNLINK_PASSES if poll_urcs else 0):
+                            if not await poll_urcs(LATE_DOWNLINK_LISTEN_MS):
+                                break
+                            utils.log_info("[TASK: TELEMETRY] Late downlink(s) received, processing them before sleep.")
+                            await downlink_manager.process_nbiot_downlinks(nb_iot_module, rtc_memory, wdt, ser_num, base_topic)
+
                     else:
                         connection_ok.clear()
                         utils.log_error(f"[TASK: TELEMETRY] No MQTT connection after {max_retry_connection} retries, a network re-attach and a modem hard reset. Will retry on the next wake-up.")

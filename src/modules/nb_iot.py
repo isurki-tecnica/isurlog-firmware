@@ -50,6 +50,11 @@ class NBIoT:
         self.rx_pin = rx_pin if rx_pin is not None else config_manager.static_config.get("pinout", {}).get("nb-iot", {}).get("rx_pin", 2)
         self.uart = UART(uart_id, baudrate=baudrate, tx=Pin(self.tx_pin), rx=Pin(self.rx_pin), rxbuf=8192, timeout=timeout)
         self.received_messages = []
+        # Bytes read from the UART but not consumed yet. Kept across commands so a URC
+        # arriving in the same read as a response isn't thrown away with it.
+        self._rx = b""
+        # (topic_length, message_length) of a #XMQTTMSG whose body hasn't fully arrived.
+        self._pending_msg = None
         # Operators to avoid due to known protocol issues or poor performance
         self.BLACKLIST = {
             2: ['21403'],  # Block Orange NB-IoT 21403 (MQTT downlinks not working?)
@@ -73,6 +78,9 @@ class NBIoT:
         Returns:
             The response string from the module, or None if a timeout occurs.
         """
+        # Leftover lines from a previous command would be mistaken for this one's response;
+        # URCs among them (MQTT downlinks) are queued, the rest is stale and dropped.
+        self._service_rx(keep_lines=False)
         self.uart.write(command + "\r\n")
         utils.log_debug(f"Sent AT command: {_mask_credentials(command)}")
 
@@ -108,20 +116,65 @@ class NBIoT:
         utils.log_error(f"AT command '{_mask_credentials(command)}' failed after {retries} retries.")
         return False
     
-    def _parse_mqtt_msg_urc(self, urc_line):
-        """Parses a #XXMQTTMSG URC and adds it to the queue."""
-        # Expected format: <topic_received>\r\n<message>
-        try:
-            parts = urc_line.split('\r\n')
-            topic = parts[0]
-            message_raw = parts[1]
-            
-            utils.log_info(f"URC MQTT Message Received - Topic: {topic}, Message: {message_raw}")
-            self.received_messages.append({'topic': topic, 'message': message_raw})
+    # Extra wait for a #XMQTTMSG body that has been announced but hasn't fully arrived yet.
+    _MSG_GRACE_MS = 5000
+    # Safety cap for self._rx if the modem sends something with no line endings.
+    _RX_MAX = 16384
 
-        except Exception as e:
-            utils.log_error(f"Error parsing MQTT message URC: {e}, Line: {urc_line}")
-    
+    def _read_uart(self):
+        """Appends whatever the UART has right now to self._rx (non-blocking)."""
+        n = self.uart.any()
+        if n:
+            try:
+                data = self.uart.read(n)
+                if data:
+                    self._rx += data
+            except Exception as e:
+                utils.log_error(f"Error reading UART: {e}")
+        if len(self._rx) > self._RX_MAX and self._pending_msg is None:
+            utils.log_warning(f"Discarding {len(self._rx)} unparsed UART bytes.")
+            self._rx = b""
+
+    def _start_mqtt_msg(self, line):
+        """Stores the lengths announced by '#XMQTTMSG: <topic_length>,<message_length>'.
+        The body follows as <topic>\\r\\n<message>\\r\\n, possibly in later UART reads."""
+        try:
+            topic_len, msg_len = line.split(":", 1)[1].split(",")
+            self._pending_msg = (int(topic_len), int(msg_len))
+        except (ValueError, IndexError):
+            utils.log_warning(f"#XMQTTMSG without lengths ({line}), reading topic and message as lines.")
+            self._pending_msg = (-1, -1)
+
+    def _take_mqtt_msg(self):
+        """
+        Takes the pending #XMQTTMSG body out of self._rx and queues it.
+        Returns False while the body is still incomplete.
+        """
+        topic_len, msg_len = self._pending_msg
+        rx = self._rx
+        if topic_len >= 0:
+            end = topic_len + 2 + msg_len
+            if len(rx) < end:
+                return False
+            if rx[topic_len:topic_len + 2] != b"\r\n":
+                utils.log_warning("#XMQTTMSG lengths don't match the body, reading topic and message as lines.")
+                self._pending_msg = (-1, -1)
+                return self._take_mqtt_msg()
+            topic, message, self._rx = rx[:topic_len], rx[topic_len + 2:end], rx[end:]
+        else:
+            i = rx.find(b"\r\n")
+            j = rx.find(b"\r\n", i + 2) if i >= 0 else -1
+            if j < 0:
+                return False
+            topic, message, self._rx = rx[:i], rx[i + 2:j], rx[j + 2:]
+
+        self._pending_msg = None
+        topic = topic.decode("utf-8", "ignore")
+        message = message.decode("utf-8", "ignore")
+        utils.log_info(f"URC MQTT Message Received - Topic: {topic}, Message: {message}")
+        self.received_messages.append({'topic': topic, 'message': message})
+        return True
+
     def _parse_mqtt_evt_urc(self, urc_line):
         """Parses a #XMQTTEVT URC."""
         # Expected format: #XMQTTEVT: <evt_type>,<result>
@@ -130,16 +183,50 @@ class NBIoT:
             if len(parts) == 2:
                 evt_type = int(parts[0])
                 result = int(parts[1])
-                utils.log_info(f"URC MQTT Event Received - Type: {evt_type}, Result: {result}")
-                # You can add logic here to handle specific events if needed
+                utils.log_debug(f"URC MQTT Event Received - Type: {evt_type}, Result: {result}")
                 if result != 0:
-                    utils.log_error(f"MQTT Event indicates failure (Result: {result})")
+                    utils.log_error(f"MQTT Event indicates failure (Type: {evt_type}, Result: {result})")
             else:
                  utils.log_warning(f"Could not parse MQTT event URC: {urc_line}")
         except Exception as e:
             utils.log_error(f"Error parsing MQTT event URC: {e}, Line: {urc_line}")
 
-    async def _wait_for_response(self, expected_response, timeout): # Added command parameter
+    def _service_rx(self, keep_lines=True, expected_response=None, response_lines=None):
+        """
+        Reads the UART and consumes the complete lines in self._rx. MQTT URCs
+        (#XMQTTMSG, #XMQTTEVT) are handled here and never reach a command's response;
+        other lines go to response_lines, or are dropped if keep_lines is False.
+
+        Returns the joined response as soon as it contains expected_response, else None.
+        Anything after it stays in self._rx for the next call.
+        """
+        self._read_uart()
+        while True:
+            if self._pending_msg is not None and not self._take_mqtt_msg():
+                return None  # Downlink body still arriving
+            idx = self._rx.find(b"\r\n")
+            if idx < 0:
+                return None
+            line = self._rx[:idx].decode("utf-8", "ignore").strip()
+            self._rx = self._rx[idx + 2:]
+            if not line:
+                continue
+
+            if line.startswith("#XMQTTMSG:"):
+                utils.log_info("#XMQTTMSG detected!")
+                self._start_mqtt_msg(line)
+            elif line.startswith("#XMQTTEVT:") and not (expected_response and expected_response in line):
+                # Unless the command is waiting for this very event (e.g. "#XMQTTEVT: 0,0" on connect)
+                self._parse_mqtt_evt_urc(line)
+            elif keep_lines:
+                response_lines.append(line)
+                full_response_text = "\r\n".join(response_lines)
+                if expected_response in full_response_text:
+                    return full_response_text
+            else:
+                utils.log_debug(f"Discarding stale UART line: {line}")
+
+    async def _wait_for_response(self, expected_response, timeout):
         """
         Waits for a specific response, processing URCs in the meantime.
         Args:
@@ -148,58 +235,48 @@ class NBIoT:
 
         Returns:
             The full response string if the expected response is found, otherwise None.
-            
         """
         start_time = time.ticks_ms()
-        buffer = ""
-        response_lines = [] # Stores lines that ARE part of the expected response
-        
-        while time.ticks_diff(time.ticks_ms(), start_time) < timeout:
-            #utils.log_info(f"While: {time.ticks_diff(time.ticks_ms(), start_time)}")
-            if self.uart.any():
-                try:
-                    # Read everything available to avoid losing fast URCs
-                    chunk = self.uart.read().decode('utf-8', 'ignore') # Ignore decoding errors
-                    buffer += chunk
-                except Exception as e:
-                     utils.log_error(f"Error reading UART: {e}")
-                     buffer = "" # Clear buffer in case of serious error
+        response_lines = []  # Lines that are part of this command's response (URCs excluded)
 
-            # Process the buffer line by line
-            while '\r\n' in buffer:
-                line, buffer = buffer.split('\r\n', 1)
-                line = line.strip() # Remove extra spaces
-
-                if not line: # Ignore empty lines
-                    continue
-
-                # Check URCs FIRST
-                if line.startswith("#XMQTTMSG:"):
-                    utils.log_info("#XMQTTMSG detected!")
-                    #topic_line = self._read_uart_until(f'isurlog/config/{config_manager.static_config.get("serial", "c-000")}' ,text_timeout=6000) # Timeout para el topic
-                    self._parse_mqtt_msg_urc(buffer)
-
-                else:
-                    # If it's not a known URC, add it to the response lines
-                    response_lines.append(line)
-                    # Check if the expected response is in the LAST line or in the set
-                    # (depends on how modem responds, adjust if necessary)
-                    full_response_text = "\r\n".join(response_lines)
-                    if expected_response in full_response_text:
-                         return full_response_text
-
-            # 2. CAMBIO: Reemplazamos pm.smart_sleep por la espera cooperativa asíncrona
+        while True:
+            response = self._service_rx(True, expected_response, response_lines)
+            if response is not None:
+                return response
+            elapsed = time.ticks_diff(time.ticks_ms(), start_time)
+            # Don't walk away halfway through a downlink: its body would be lost.
+            if elapsed >= timeout and (self._pending_msg is None or elapsed >= timeout + self._MSG_GRACE_MS):
+                break
             await asyncio.sleep_ms(20)
 
-        # Timeout: Return what was accumulated if it contains the response, otherwise None
-        full_response_text = "\r\n".join(response_lines)
-        if expected_response in full_response_text:
-            return full_response_text
-        else:
-            # Log what was received if it's not the expected response
-            if response_lines:
-                 utils.log_warning(f"Timeout waiting for '{expected_response}'. Received: {full_response_text}")
-            return None
+        if self._pending_msg is not None:
+            utils.log_error(f"#XMQTTMSG body still incomplete after {self._MSG_GRACE_MS} ms extra, dropping it.")
+            self._pending_msg = None
+        if response_lines:
+            received = "\r\n".join(response_lines)
+            utils.log_warning(f"Timeout waiting for '{expected_response}'. Received: {received}")
+        return None
+
+    async def poll_urcs(self, listen_ms=0):
+        """
+        Handles the URCs the modem has already sent (plus any arriving within
+        listen_ms) without sending a command. Used to catch downlinks that
+        arrive after process_nbiot_downlinks() and before the ESP goes to sleep.
+
+        Returns:
+            The number of MQTT messages waiting in the queue.
+        """
+        start_time = time.ticks_ms()
+        while True:
+            self._service_rx(keep_lines=False)
+            elapsed = time.ticks_diff(time.ticks_ms(), start_time)
+            if elapsed >= listen_ms and (self._pending_msg is None or elapsed >= listen_ms + self._MSG_GRACE_MS):
+                break
+            await asyncio.sleep_ms(20)
+        if self._pending_msg is not None:
+            utils.log_error("#XMQTTMSG body incomplete while polling URCs, dropping it.")
+            self._pending_msg = None
+        return len(self.received_messages)
     
     async def select_SIM(self, external_sim=True):
         """
@@ -710,13 +787,14 @@ class NBIoT:
         response = await self.send_at_command("AT+CESQ", "+CESQ:", timeout=2000) 
         if response:
             try:
-                data = response.split(' ')[1]
-                data = data.split(',')
+                # Look for the +CESQ line itself rather than assuming it's the first one.
+                line = next(l for l in response.split("\r\n") if l.startswith("+CESQ:"))
+                data = line.split(":", 1)[1].strip().split(",")
                 rsrq = int(data[4])
                 rsrp = int(data[5])
                 utils.log_info(f"Modem RSRP: {rsrq} Modem RSQR: {rsrp}")
                 return [rsrq, rsrp]
-            except (IndexError, ValueError) as e:
+            except (IndexError, ValueError, StopIteration) as e:
                 utils.log_error(f"Error parsing modem signal data: {e}, response: {response}")
                 return None
         else:
@@ -1016,7 +1094,9 @@ class NBIoT:
     # --- NEW Helper Function to Clear Buffer ---
     def _clear_uart_buffer(self, wait_ms=100):
         """Reads and discards any pending data in the UART buffer."""
-        bytes_cleared = 0
+        bytes_cleared = len(self._rx)
+        self._rx = b""
+        self._pending_msg = None
         read_start_time = time.ticks_ms()
         while self.uart.any() and time.ticks_diff(time.ticks_ms(), read_start_time) < 500: # Safety timeout
             data = self.uart.read(self.uart.any())
