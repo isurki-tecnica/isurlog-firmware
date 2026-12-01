@@ -85,6 +85,12 @@ class LoRaWAN:
         """
         
         if "+EVT:RX" in line:
+            # Class C: the RAK3172 also keeps every downlink in its buffer and hands it
+            # over, in arrival order, through ATC+GETDL. Queuing the URC as well would
+            # process each downlink twice (and out of order), so GETDL is the only source.
+            if self.lorawan_class == 2:
+                utils.log_debug(f"Class C downlink URC (will be fetched with ATC+GETDL): {line}")
+                return
             try:
                 # Expected format: +EVT:RX_1:-35:14:UNICAST:10:00d31f40
                 parts = line.split(':')
@@ -134,7 +140,8 @@ class LoRaWAN:
                 # Check URCs FIRST
                 if line.startswith("+EVT:RX"):
                     self._parse_rx_evt_urc(line)
-                    
+                    continue  # A downlink URC is never part of the command's response
+
                 # If it's not a known URC, add it to the response lines
                 response_lines.append(line)
                 # Check if the expected response is in the LAST line or in the set
@@ -394,7 +401,11 @@ class LoRaWAN:
             Empty list if there are no pending downlinks.
         """
         messages = []
-        while await self.has_downlinks():
+        # A single ATC+GETDL returns (and clears) everything the module has buffered,
+        # so fetch once and then drain the local queue.
+        if not await self.has_downlinks():
+            return messages
+        while self.downlinks_queue:
             downlink = self.get_next_downlink()
             if downlink['data'] is None:
                 continue

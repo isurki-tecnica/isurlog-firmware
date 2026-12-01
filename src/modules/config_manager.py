@@ -13,7 +13,8 @@ import json
 from modules import utils
 
 # Mapa que relaciona el nombre del tipo de configuración LPP con su ruta en el JSON.
-# '{channel}' se reemplaza por el índice del canal.
+# '{channel}' selecciona la entrada de la lista cuyo campo "channel" coincide
+# con el canal del downlink (ver CHANNEL_OFFSETS), no la posición en la lista.
 CONFIG_MAP = {
     # General
     'setLatencyTime': ('general', 'latency_time'),
@@ -170,6 +171,13 @@ CONFIG_MAP = {
     'setAccelHigh': ('accelerometer_config', 'axles', '{channel}', 'high'),
 }
 
+# Lists whose entries' "channel" field doesn't match the channel the downlink carries.
+# Isurnode analog inputs arrive as channels 0-3 but are channels 4-7 in the config
+# (main.py reads them at address channel - 4).
+CHANNEL_OFFSETS = {
+    ('isurnode_config', 'analog_config', 'inputs'): 4,
+}
+
 class ConfigManager:
     """
     Manages configuration settings from static and dynamic JSON files.
@@ -212,11 +220,12 @@ class ConfigManager:
         Navigates a nested dictionary and list structure to set a value.
 
         Note: if a segment of the path is followed by the '{channel}'
-        placeholder, that segment must be a LIST (it will be indexed by
-        an integer channel number), not a dict. When that segment does
-        not exist yet, we must create it as a list; otherwise the
-        channel index ends up stored as a dict key (which then gets
-        serialized as a string key like "0", "1", "2" in JSON).
+        placeholder, that segment must be a LIST of entries, each one
+        identified by its own "channel" field (never by its position in
+        the list, which is what main.py relies on too). When that segment
+        does not exist yet, we must create it as a list; otherwise the
+        channel ends up stored as a dict key (which then gets serialized
+        as a string key like "0", "1", "2" in JSON).
         """
         current_level = config
         for i, key in enumerate(path):
@@ -224,49 +233,35 @@ class ConfigManager:
             # Does the *next* path segment expect this level to be a list?
             next_is_channel = (not is_last) and (path[i + 1] == '{channel}')
 
-            # Substitute {channel} placeholder with the actual channel index
             if key == '{channel}':
-                key = channel
+                if not isinstance(current_level, list):
+                    utils.log_error(f"Invalid path: expected a list of channels at '{path[i - 1]}'.")
+                    return False
+                target = channel + CHANNEL_OFFSETS.get(tuple(path[:i]), 0)
+                # The entry whose "channel" field matches; if there's none, add it.
+                entry = None
+                for candidate in current_level:
+                    if isinstance(candidate, dict) and candidate.get("channel") == target:
+                        entry = candidate
+                        break
+                if entry is None:
+                    entry = {"channel": target}
+                    current_level.append(entry)
+                current_level = entry
+                continue
 
             # If we are at the last key, set the value
+            if not isinstance(current_level, dict):
+                utils.log_error(f"Invalid path: cannot set value at key '{key}'")
+                return False
+
             if is_last:
-                if isinstance(current_level, dict):
-                    current_level[key] = value
-                elif isinstance(current_level, list) and isinstance(key, int):
-                    # Grow the list with empty dicts if the index doesn't exist yet
-                    while len(current_level) <= key:
-                        current_level.append({})
-                    current_level[key] = value
-                else:
-                    utils.log_error(f"Invalid path: cannot set value at key '{key}'")
-                    return False
+                current_level[key] = value
             else:
                 # Navigate deeper, creating containers of the right type on demand
-                if isinstance(current_level, dict):
-                    if key not in current_level:
-                        current_level[key] = [] if next_is_channel else {}
-                    current_level = current_level[key]
-                elif isinstance(current_level, list):
-                    if isinstance(key, int):
-                        # Grow the list with empty dicts if the index doesn't exist yet
-                        while len(current_level) <= key:
-                            current_level.append({})
-                        current_level = current_level[key]
-                        # Consumers (main.py) identify an entry by its own
-                        # "channel" field, not by its position in the list
-                        # (config_manager.CONFIG_MAP indexes by {channel},
-                        # but readers do `input_cfg.get("channel")`). Make
-                        # sure it's always there - whether this entry was
-                        # just created above, or already existed but was
-                        # missing it (e.g. created before this fix existed).
-                        if isinstance(current_level, dict):
-                            current_level.setdefault("channel", key)
-                    else:
-                        utils.log_error(f"Invalid path or index: key '{key}' not found or out of bounds.")
-                        return False
-                else:
-                    utils.log_error(f"Invalid path or index: key '{key}' not found or out of bounds.")
-                    return False
+                if key not in current_level:
+                    current_level[key] = [] if next_is_channel else {}
+                current_level = current_level[key]
         return True
 
     def apply_single_update(self, channel, config_type, value):
