@@ -85,7 +85,7 @@
                "on_time":1500
             },
             {
-               "channel":0,
+               "channel":1,
                "enable":false,
                "type":1,
                "logic_operator":1,
@@ -104,7 +104,7 @@
                "on_time":1500
             },
             {
-               "channel":0,
+               "channel":2,
                "enable":false,
                "type":1,
                "logic_operator":1,
@@ -123,7 +123,7 @@
                "on_time":1500
             },
             {
-               "channel":0,
+               "channel":3,
                "enable":false,
                "type":1,
                "logic_operator":1,
