@@ -81,8 +81,8 @@ Los campos mostrados dependen de qué módulo de comunicación esté instalado �
 
 ### MQTT (NB-IoT/LTE-M y Wi-Fi)
 
-* **Servidor:** dirección IP o nombre de host del broker MQTT.
-* **Puerto:** puerto del broker MQTT.
+* **Servidor:** dirección IP o nombre de host del broker MQTT. A partir del firmware 2.0.8 MQTT usa siempre TLS y comprueba este nombre contra el certificado del broker, por lo que debe usarse el nombre de host del certificado.
+* **Puerto:** puerto del broker MQTT (TLS, 8883 por defecto). Ver [3.1 Aprovisionamiento de Seguridad en Fábrica](security-provisioning.md) para el certificado de CA que necesita cada equipo.
 * **Usuario:** nombre de usuario para la autenticación MQTT.
 * **Contraseña:** contraseña para la autenticación MQTT.
 * **Topic:** topic base de MQTT en el que publica el dispositivo.

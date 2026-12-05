@@ -103,7 +103,7 @@ async def handle_remote_repl_nb_iot(ser_num, base_topic, wdt, nb_iot_module, con
     await nb_iot_module.wait_for_network_connection(timeout=180000)
     utils.log_info("NB-IoT parameters configured.")
     
-    if await nb_iot_module.mqtt_connect(mqtt_config.get("user", ""), mqtt_config.get("passwd", ""), mqtt_config.get("ip", ""), mqtt_config.get("port", 1883)):
+    if await nb_iot_module.mqtt_connect(mqtt_config.get("user", ""), mqtt_config.get("passwd", ""), mqtt_config.get("ip", ""), mqtt_config.get("port", 8883), mqtt_config.get("sec_tag")):
         utils.log_info("MQTT connection restablished.")
         
         if await nb_iot_module.mqtt_publish(f"{base_topic}/repl_out/{ser_num}", "Connected"):
@@ -185,7 +185,7 @@ async def handle_remote_repl_nb_iot(ser_num, base_topic, wdt, nb_iot_module, con
     await nb_iot_module.wait_for_network_connection(timeout=180000)
     utils.log_info("NB-IoT parameters configured.")
     
-    if await nb_iot_module.mqtt_connect(mqtt_config.get("user", ""), mqtt_config.get("passwd", ""), mqtt_config.get("ip", ""), mqtt_config.get("port", 1883)):
+    if await nb_iot_module.mqtt_connect(mqtt_config.get("user", ""), mqtt_config.get("passwd", ""), mqtt_config.get("ip", ""), mqtt_config.get("port", 8883), mqtt_config.get("sec_tag")):
         utils.log_info("MQTT connection restablished.")
     else:
         utils.log_error(f"Error while reconnecting to MQTT server.")

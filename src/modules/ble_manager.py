@@ -48,16 +48,26 @@ def _adv_payload_helper(name, services):
     return adv_payload, scan_rsp
 
 
+def has_pin():
+    """True if a per-device BLE PIN is configured in static_config.json."""
+    return config_manager.static_config.get("pin", None) is not None
+
+
 class BLEManager:
 
     def __init__(self, device_name="Isurlog-Datalogger", command_callback=None):
+        # No default PIN: without a per-device PIN, BLE is never started
+        # (no advertising, no pairing). Callers should check has_pin() first.
+        pin = config_manager.static_config.get("pin", None)
+        if pin is None:
+            raise ValueError("BLE PIN not configured")
+
         self.device_name = device_name
         self.command_callback = command_callback
         self._loop = asyncio.get_event_loop()
-        
+
         ble.config(gap_name=self.device_name)
-        
-        pin = config_manager.static_config.get("pin", 123456)
+
         security.set_fixed_pin(pin)
         
         self._SERVICE_UUID = bluetooth.UUID('19b10000-e8f2-537e-4f6c-d104768a1214')

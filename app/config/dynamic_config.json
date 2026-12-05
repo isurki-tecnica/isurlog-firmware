@@ -309,7 +309,8 @@
    "communications":{
       "mqtt":{
          "ip":"",
-         "port":1883,
+         "port":8883,
+         "sec_tag":1001,
          "user":"",
          "passwd":"",
          "base_topic":"isurlog"

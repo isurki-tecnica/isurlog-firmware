@@ -55,13 +55,29 @@ class MQTTClient:
         self.lw_qos = qos
         self.lw_retain = retain
 
+    def _wrap_tls(self, sock):
+        # ISURKI: verify the broker certificate (fail closed). ssl_params may
+        # hold "cadata" (CA certificate, DER), "server_hostname" (defaults
+        # to the broker address) and "cert_reqs" (defaults to CERT_REQUIRED).
+        import ssl
+        params = self.ssl_params
+        cert_reqs = params.get("cert_reqs", ssl.CERT_REQUIRED)
+        cadata = params.get("cadata")
+        if cert_reqs != ssl.CERT_NONE and not cadata:
+            sock.close()
+            raise MQTTException("TLS: no CA certificate configured, refusing to connect")
+        ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+        ctx.verify_mode = cert_reqs
+        if cadata:
+            ctx.load_verify_locations(cadata=cadata)
+        return ctx.wrap_socket(sock, server_hostname=params.get("server_hostname", self.server))
+
     def connect(self, clean_session=True):
         self.sock = socket.socket()
         addr = socket.getaddrinfo(self.server, self.port)[0][-1]
         self.sock.connect(addr)
         if self.ssl:
-            import ssl
-            self.sock = ssl.wrap_socket(self.sock, **self.ssl_params)
+            self.sock = self._wrap_tls(self.sock)
         premsg = bytearray(b"\x10\0\0\0\0\0")
         msg = bytearray(b"\x04MQTT\x04\x02\0\0")
 

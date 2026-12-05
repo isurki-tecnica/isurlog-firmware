@@ -26,11 +26,18 @@ except NameError:
     class ConnectionAbortedError(Exception):
         pass
 
+# Default TLS security tag for the broker CA in the nRF9151 modem. The CA
+# certificate must be stored under this sec_tag at the factory with AT%CMNG
+# (see docs-site/docs/security-provisioning.md). Can be overridden per
+# device with communications.mqtt.sec_tag in dynamic_config.json.
+MQTT_DEFAULT_SEC_TAG = 1001
+MQTT_DEFAULT_TLS_PORT = 8883
+
 def _mask_credentials(command):
-    # AT#XMQTTCON=1,"<user>","<passwd>","<url>",<port>: url/port are split from the right so commas inside user/passwd can't leak.
+    # AT#XMQTTCON=1,"<user>","<passwd>","<url>",<port>,<sec_tag>: url/port/sec_tag are split from the right so commas inside user/passwd can't leak.
     if command.startswith("AT#XMQTTCON=1,"):
         head = command.split(",", 1)[0]
-        tail = command.rsplit(",", 2)[-2:]
+        tail = command.rsplit(",", 3)[-3:]
         return head + ',"***","***",' + ",".join(tail)
     return command
 
@@ -883,23 +890,33 @@ class NBIoT:
         utils.log_info("MQTT connection successfully configured.")
         return True
     
-    async def mqtt_connect(self, username, password, url, port):
+    async def mqtt_connect(self, username, password, url, port=MQTT_DEFAULT_TLS_PORT, sec_tag=None):
 
         """
-        Connect to the MQTT client.
+        Connect to the MQTT broker over TLS.
+
+        The Serial LTE Modem only enables TLS (with TLS_PEER_VERIFY_REQUIRED
+        and the broker hostname checked against its certificate) when a
+        sec_tag is given, so one is always sent: when none is configured
+        MQTT_DEFAULT_SEC_TAG is used, never a plaintext connection.
 
         Args:
             username: Indicates the MQTT client username.
             password: Indicates the MQTT client password in cleartext.
-            url: Indicates the MQTT broker hostname.
-            port: Indicates the MQTT broker port.
+            url: Indicates the MQTT broker hostname (must match the broker certificate).
+            port: Indicates the MQTT broker TLS port (default 8883).
+            sec_tag: Modem security tag holding the broker CA certificate (provisioned
+                with AT%CMNG). None means MQTT_DEFAULT_SEC_TAG.
 
         Returns:
             True if the connection was successful, False otherwise.
 
         """
 
-        if not await self.send_at_command_check(f'AT#XMQTTCON=1,"{username}","{password}","{url}",{port}', expected_response = "#XMQTTEVT: 0,0", retries=2, timeout = 30000):
+        if sec_tag is None:
+            sec_tag = MQTT_DEFAULT_SEC_TAG
+
+        if not await self.send_at_command_check(f'AT#XMQTTCON=1,"{username}","{password}","{url}",{port},{int(sec_tag)}', expected_response = "#XMQTTEVT: 0,0", retries=2, timeout = 30000):
             utils.log_error("Failed to configure MQTT connection.")
             return False
         
