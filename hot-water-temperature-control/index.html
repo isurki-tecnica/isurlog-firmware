@@ -1,0 +1,2554 @@
+<!DOCTYPE html><html lang="en" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="ISURLOG documentation — hardware, firmware, data integration, and troubleshooting">
+      
+      
+      
+        <link rel="canonical" href="https://docs.isurlog.isurki.com/hot-water-temperature-control/">
+      
+      
+        <link rel="prev" href="../enclosure/">
+      
+      
+      
+        
+          <link rel="alternate" href="./" hreflang="en">
+        
+          <link rel="alternate" href="../es/hot-water-temperature-control/" hreflang="es">
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>1. Hot-Water Temperature Control - ISURLOG Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  
+  
+
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-639QHEW68F"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-639QHEW68F",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-639QHEW68F",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+  <link href="../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#1-hot-water-temperature-control-legionella" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="ISURLOG Docs" class="md-header__button md-logo" aria-label="ISURLOG Docs" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            ISURLOG Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              1. Hot-Water Temperature Control
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom" aria-label="Switch to dark mode" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom" aria-label="Switch to light mode" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"></path></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../es/hot-water-temperature-control/" hreflang="es" class="md-select__link">
+              Español
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/isurki-tecnica/isurlog-firmware" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    isurki-tecnica/isurlog-firmware
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="ISURLOG Docs" class="md-nav__button md-logo" aria-label="ISURLOG Docs" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+
+    </a>
+    ISURLOG Docs
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/isurki-tecnica/isurlog-firmware" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    isurki-tecnica/isurlog-firmware
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../technical-specifications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical Specifications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3">
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🛠️ Module A - Use and Hardware
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    🛠️ Module A - Use and Hardware
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sensor-connections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Sensor Connections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../power-supply/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Power Supply Methods
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../communications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Communications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../installation-commissioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Installation and Commissioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../datalogger-operation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Datalogger Operation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6">
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. IsurDASH Platform
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    6. IsurDASH Platform
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../isurdash-platform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../isurdash-access-login/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6.1. Access and Login
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../isurdash-dashboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6.2. Dashboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../isurdash-devices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6.3. Devices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../isurdash-alarms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6.4. Alarms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../isurdash-events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6.5. Event Log
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../isurdash-users/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6.6. Users
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../isurdash-profiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6.7. Profiles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../isurdash-tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6.8. Tags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../isurdash-maintenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6.9. Device Maintenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference-parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Reference Configuration Parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4">
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    💻 Module B - Firmware Development
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    💻 Module B - Firmware Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../build-environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Build Environment Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Architecture Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../module-library-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.1. Module &amp; Library Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../flashing-application-upload/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Flashing and Application Upload
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gpio-mapping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. GPIO Mapping (Hardware-Software)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nbiot-modem-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Advanced NB-IoT Modem Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lorawan-modem-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Advanced LoRaWAN Modem Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contribution-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Contribution Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5">
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ☁️ Module C - Data Integration &amp; APIs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ☁️ Module C - Data Integration &amp; APIs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-access-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Data Access Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../historical-data-influxdb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Historical Data (InfluxDB)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../realtime-data-mqtt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Real-Time Data (MQTT)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../remote-configuration-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Remote Configuration API (Downlink)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chirpstack-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. LoRaWAN with a Self-Hosted ChirpStack Server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6">
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⚡ Module D - Power Consumption &amp; Battery Life
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ⚡ Module D - Power Consumption &amp; Battery Life
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../consumption-graphs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Consumption Graphs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../power-budget/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Power Budget Calculator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7">
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🩺 Module E - Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    🩺 Module E - Troubleshooting
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8">
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🧰 Module F - Parts and Accessories
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    🧰 Module F - Parts and Accessories
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../parts-and-accessories/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Parts and Accessories
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../enclosure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. The Enclosure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📘 Module G - Application Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    📘 Module G - Application Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Hot-Water Temperature Control
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Hot-Water Temperature Control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#11-how-the-system-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1. How the system works
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-what-is-needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2. What is needed
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3. Installation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.3. Installation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#131-where-each-device-goes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3.1. Where each device goes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#132-wire-the-as008-to-the-analog-inputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3.2. Wire the AS008 to the analog inputs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#133-connect-the-isurnode-and-the-valve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3.3. Connect the Isurnode and the valve
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#134-power-up-and-join-the-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3.4. Power up and join the network
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-configuration-in-isurdash" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4. Configuration in IsurDASH
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.4. Configuration in IsurDASH">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#141-sensors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4.1. Sensors
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#142-the-valve-and-its-condition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4.2. The valve and its condition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#143-visualization-and-manual-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4.3. Visualization and manual control
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://docs.isurlog.isurki.com/blog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📝 Blog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#11-how-the-system-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1. How the system works
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-what-is-needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2. What is needed
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3. Installation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.3. Installation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#131-where-each-device-goes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3.1. Where each device goes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#132-wire-the-as008-to-the-analog-inputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3.2. Wire the AS008 to the analog inputs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#133-connect-the-isurnode-and-the-valve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3.3. Connect the Isurnode and the valve
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#134-power-up-and-join-the-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3.4. Power up and join the network
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-configuration-in-isurdash" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4. Configuration in IsurDASH
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.4. Configuration in IsurDASH">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#141-sensors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4.1. Sensors
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#142-the-valve-and-its-condition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4.2. The valve and its condition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#143-visualization-and-manual-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4.3. Visualization and manual control
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="1-hot-water-temperature-control-legionella">1. Hot-Water Temperature Control (Legionella)</h1>
+<p>This guide describes how to install and configure an ISURLOG to watch the temperature of a hot-water recirculation branch and to correct it automatically. It is the step-by-step companion of the blog article on the pilot, which covers the problem, the results and the evaluation program.</p>
+<p>The system helps to keep the return temperature of a branch above a target (50 °C in the pilot) and to keep a timestamped record of it. It does not replace a Legionella control plan, maintenance or laboratory analysis.</p>
+<h2 id="11-how-the-system-works">1.1. How the system works</h2>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/hot-water/ring-diagram.png" data-desc-position="bottom"><img alt="Diagram of a hot-water branch with the ISURLOG, the Isurnode, the flow and temperature sensors and the valve" src="../images/hot-water/ring-diagram.png" width="800"></a></p>
+<p><em>Hot water rises through the building and goes round a branch (the horizontal U). The valve sits at the end of the branch, before the return to the plant.</em></p>
+<ul>
+<li>An <strong>Autosen AS008</strong> flow meter on the <strong>return</strong> measures the flow and the temperature of the water inside the pipe.</li>
+<li>A <strong>Hunter ICV-101-G</strong> valve with a latching DC solenoid sits on the return, in the position where a thermostatic valve would normally be.</li>
+<li>An optional second <strong>AS008</strong> on the <strong>supply</strong> reports the flow and the temperature on that side. It does not act on anything.</li>
+<li>An <strong>ISURLOG</strong> reads the sensors every measurement cycle (5 minutes in the pilot), and an <strong>Isurnode</strong> expansion module drives the valve over Modbus RTU.</li>
+<li>The control rule is a single condition: <strong>if the return temperature is below 50 °C, the valve opens</strong>, and the water recirculates through the branch. When the return is back above the threshold, the valve closes. The threshold is configured in IsurDASH.</li>
+</ul>
+<h2 id="12-what-is-needed">1.2. What is needed</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Item</th>
+<th style="text-align: left;">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">ISURLOG, LoRaWAN or NB-IoT version</td>
+<td style="text-align: left;">4× 4–20 mA analog inputs. The pilot uses the LoRaWAN version.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Isurnode expansion module</td>
+<td style="text-align: left;">Modbus RTU, 4 outputs for latching solenoids.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Autosen AS008 flow meter (1 or 2)</td>
+<td style="text-align: left;">Two 4–20 mA outputs: flow 3.5–50 l/min and temperature −25 to 125 °C. One on the return; a second one on the supply is optional.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hunter ICV-101-G valve (1" BSP) with latching DC solenoid</td>
+<td style="text-align: left;">One, on the return.</td>
+</tr>
+<tr>
+<td style="text-align: left;">5 V / 1 A wall power adapter (optional)</td>
+<td style="text-align: left;">Powers the ISURLOG through USB-C and allows Class C. See <a href="../parts-and-accessories/#16-external-power-mains">Parts and Accessories, 1.6</a>.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Enclosure and mount</td>
+<td style="text-align: left;">3D-printed enclosure and pole mount. See <a href="../enclosure/#25-print-it-yourself">The Enclosure</a>.</td>
+</tr>
+<tr>
+<td style="text-align: left;">LoRaWAN network, or an NB-IoT data contract</td>
+<td style="text-align: left;">See <a href="../chirpstack-integration/">LoRaWAN with a Self-Hosted ChirpStack Server</a>.</td>
+</tr>
+</tbody>
+</table>
+<p>For prices and the complete accessory list, see <a href="../parts-and-accessories/">Parts and Accessories</a>.</p>
+<h2 id="13-installation">1.3. Installation</h2>
+<h3 id="131-where-each-device-goes">1.3.1. Where each device goes</h3>
+<p>The supply and the return of a branch run side by side, so the whole installation fits in one spot: the AS008 flow meter and the valve go in line on the return pipe, and the ISURLOG and the Isurnode, each in its own enclosure, close by and within reach of a mains socket for the 5 V charger. In the pilot the pipes run above a false ceiling, so everything sits in the ceiling void.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/hot-water/isurlog-isurnode-installed-ceiling-void.jpg" data-desc-position="bottom"><img alt="The ISURLOG and the Isurnode, in their enclosures, installed in the ceiling void next to the pipes" src="../images/hot-water/isurlog-isurnode-installed-ceiling-void.jpg" width="700"></a></p>
+<p><em>The pilot installation: the ISURLOG and the Isurnode in the ceiling void, close to the pipes.</em></p>
+<p>The AS008 goes in line on its pipe. It has a DN 15 body with a G3/4 male thread and a flat gasket, and an IP65 rating (<a href="https://autosen.com/es/Sensores-de-proceso/Sensores-de-flujo-y-caudalimetros/Caudalimetro-Vortex-G3-4A-AS008">Autosen AS008</a>). The valve is a Hunter ICV-101-G (1" BSP) with a latching DC solenoid.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/hot-water/autosen-as008-installed-on-pipe.jpg" data-desc-position="bottom"><img alt="An Autosen AS008 flow meter installed in line on a hot-water pipe" src="../images/hot-water/autosen-as008-installed-on-pipe.jpg" width="700"></a></p>
+<p><em>An AS008 installed in line on a pipe.</em></p>
+<p>The enclosure of the ISURLOG fixes to a wall with four holes in a 125 × 125 mm square, or can be clipped onto a DIN rail or a pole without opening it. See <a href="../installation-commissioning/#42-physical-mounting">4.2 Physical Mounting</a>.</p>
+<h3 id="132-wire-the-as008-to-the-analog-inputs">1.3.2. Wire the AS008 to the analog inputs</h3>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/hot-water/installation-complete-on-bench.jpg" data-desc-position="bottom"><img alt="The complete installation connected on the bench: the ISURLOG, the AS008 flow meter, the Isurnode and the solenoid of the valve" src="../images/hot-water/installation-complete-on-bench.jpg" width="600"></a></p>
+<p><em>The complete installation, connected on the bench: the ISURLOG (bottom right), the AS008 flow meter, the Isurnode (top left) and the solenoid of the valve.</em></p>
+<p>Each AS008 has two 4–20 mA outputs, one for the flow and one for the temperature. With the optional supply meter, the two meters use the four analog inputs of the ISURLOG:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Input</th>
+<th style="text-align: left;">Signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">AIN0</td>
+<td style="text-align: left;">Supply temperature <em>(optional meter)</em></td>
+</tr>
+<tr>
+<td style="text-align: left;">AIN1</td>
+<td style="text-align: left;">Supply flow <em>(optional meter)</em></td>
+</tr>
+<tr>
+<td style="text-align: left;">AIN2</td>
+<td style="text-align: left;">Return temperature</td>
+</tr>
+<tr>
+<td style="text-align: left;">AIN3</td>
+<td style="text-align: left;">Return flow</td>
+</tr>
+</tbody>
+</table>
+<p>The ISURLOG powers the sensors (the AS008 accepts 10–33 V DC), so they are wired as passive sensors: the supply goes to <strong>VDC</strong> and each output goes to its <strong>AINx</strong> terminal. The general wiring of passive and active 4–20 mA sensors is in <a href="../sensor-connections/#11-analog-inputs-4-20ma">1.1 Analog Inputs</a>.</p>
+<p>The AS008 has a 4-pin M12 connector, and only three of its pins are used:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">M12 pin</th>
+<th style="text-align: left;">Wire</th>
+<th style="text-align: left;">AS008 signal</th>
+<th style="text-align: left;">ISURLOG terminal (supply meter)</th>
+<th style="text-align: left;">ISURLOG terminal (return meter)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">Brown</td>
+<td style="text-align: left;">Supply, 10–33 V DC (+)</td>
+<td style="text-align: left;">VDC</td>
+<td style="text-align: left;">VDC</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">White</td>
+<td style="text-align: left;">Temperature output, 4–20 mA</td>
+<td style="text-align: left;">AIN0</td>
+<td style="text-align: left;">AIN2</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">Black</td>
+<td style="text-align: left;">Flow output, 4–20 mA</td>
+<td style="text-align: left;">AIN1</td>
+<td style="text-align: left;">AIN3</td>
+</tr>
+</tbody>
+</table>
+<h3 id="133-connect-the-isurnode-and-the-valve">1.3.3. Connect the Isurnode and the valve</h3>
+<p>The Isurnode takes both its power and its communication from the ISURLOG, over a short cable with four wires:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">ISURLOG terminal</th>
+<th style="text-align: left;">Isurnode terminal</th>
+<th style="text-align: left;">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">VDC</td>
+<td style="text-align: left;">PIN <strong>+</strong></td>
+<td style="text-align: left;">Power</td>
+</tr>
+<tr>
+<td style="text-align: left;">GND</td>
+<td style="text-align: left;">PIN <strong>−</strong></td>
+<td style="text-align: left;">Power</td>
+</tr>
+<tr>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">Modbus RTU (RS485)</td>
+</tr>
+<tr>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">Modbus RTU (RS485)</td>
+</tr>
+</tbody>
+</table>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/hot-water/isurlog-wiring-as008-and-isurnode.jpg" data-desc-position="bottom"><img alt="Inside the ISURLOG: the AS008 cable on the VDC and analog input terminals, and the Isurnode cable with the power and the Modbus A and B wires" src="../images/hot-water/isurlog-wiring-as008-and-isurnode.jpg" width="600"></a></p>
+<p><em>Inside the ISURLOG: the sensor cable (black) on the analog terminals, and the cable to the Isurnode (grey), with its power wires and its Modbus A and B wires.</em></p>
+<p>The Isurnode accepts 3 to 17 V on its <strong>PIN</strong> input, but it cannot step the voltage up: it passes on the supply it receives from the ISURLOG, so the same voltage reaches the solenoid. The <strong>VDC</strong> output of the ISURLOG can be set to 9, 12, 18 or 24 V (<a href="../reference-parameters/">Sensor Supply Voltage</a>, ISURLOG v3.0 and later). The AS008 needs at least 10 V and the Isurnode accepts at most 17 V, so <strong>12 V</strong> is the only setting that suits both. The ISURLOG already has a 120 Ω termination resistor built in; the Isurnode has its own, enabled with a jumper, and it is enabled in the pilot, since the Isurnode is the last device on the bus (<a href="../sensor-connections/#13-modbus-input-rs485">1.3 Modbus Input</a>).</p>
+<p>The solenoid has two leads, red and black, and goes to Isurnode output <strong>0</strong>: the red lead to <strong>EV0+</strong> and the black lead to <strong>EV0−</strong> (any of the four outputs can be used).</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/hot-water/isurnode-wiring-one-valve-ev0.jpg" data-desc-position="bottom"><img alt="Inside the Isurnode: the power wires on the PIN terminal, the Modbus A and B wires, and the solenoid of the valve on the EV0 terminals" src="../images/hot-water/isurnode-wiring-one-valve-ev0.jpg" width="600"></a></p>
+<p><em>Inside the Isurnode: power on the PIN terminal (bottom left), communication on the MODBUS terminal block, and the valve on the EV0 terminals (top left, blue ferrules).</em></p>
+<p>Keep the polarity: a latching solenoid is switched by the direction of a short pulse, so swapped leads would invert open and closed. Once everything is wired, it is worth checking the valve once from IsurDASH with <strong>Force state</strong> before leaving it in automatic mode.</p>
+<h3 id="134-power-up-and-join-the-network">1.3.4. Power up and join the network</h3>
+<p>Before switching on, the 868 MHz LoRaWAN antenna must be connected to the U.FL socket. The 5 V adapter goes into the <strong>USB-C</strong> port (a mobile charger providing at least 1 A works), never together with the PIN terminals. The <strong>ON/OFF</strong> switch then moves from the left (OFF) to the right (ON). A few seconds later the STATUS LED starts flashing: see <a href="../installation-commissioning/#44-power-up-sequence">4.4 Power-Up Sequence</a>.</p>
+<p>The Isurnode powers up with the ISURLOG, and on every power-up it <strong>closes the valve</strong>, so the system always starts from a known state. In the video, the orange LEDs next to the EV terminals light up as the solenoids receive their closing pulse, and the blue LEDs blink whenever the ISURLOG and the Isurnode exchange Modbus messages (TX/RX).</p>
+<video controls="" muted="" loop="" playsinline="" width="360" src="../images/hot-water/isurnode-first-boot.mp4"></video>
+
+<p>The device is then registered in the LoRaWAN network server with its <strong>DEV EUI</strong>, <strong>APP EUI</strong> and <strong>APP KEY</strong> (OTAA), and it joins the network on its own. See the <a href="../reference-parameters/#lorawan">LoRaWAN parameters</a> and <a href="../chirpstack-integration/">LoRaWAN with a Self-Hosted ChirpStack Server</a>. From this point on, everything is configured from IsurDASH.</p>
+<h2 id="14-configuration-in-isurdash">1.4. Configuration in IsurDASH</h2>
+<p>The standard firmware of the ISURLOG lets every sensor and every actuator be configured from IsurDASH, and lets each output be tied to up to two conditions on the readings of the sensors. The configuration has two parts: telling the ISURLOG what its sensors are, and telling it what to do with what they say.</p>
+<h3 id="141-sensors">1.4.1. Sensors</h3>
+<p>In the configuration page of the device, the analog inputs are set up one by one. The return temperature goes on analog input <strong>2</strong>:</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/hot-water/isurdash-analog-2-return-temperature.png" data-desc-position="bottom"><img alt="IsurDASH sensor configuration for analog input 2, described as &quot;Temperatura retorno&quot;, in °C, with zero at −25 and full scale at 125" src="../images/hot-water/isurdash-analog-2-return-temperature.png" width="700"></a></p>
+<p><em>Analog input 2: the return temperature from the AS008, scaled from −25 to 125 °C.</em></p>
+<p>and the return flow on input <strong>3</strong>:</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/hot-water/isurdash-analog-3-return-flow.png" data-desc-position="bottom"><img alt="IsurDASH sensor configuration for analog input 3, described as &quot;Caudal retorno&quot;, in l/min, with zero at 0 and full scale at 50" src="../images/hot-water/isurdash-analog-3-return-flow.png" width="700"></a></p>
+<p><em>Analog input 3: the return flow from the same AS008, scaled from 0 to 50 l/min.</em></p>
+<p>With the optional supply meter, the supply temperature is configured on input <strong>0</strong> and the supply flow on input <strong>1</strong>, in the same way:</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/hot-water/isurdash-analog-0-supply-temperature.png" data-desc-position="bottom"><img alt="IsurDASH sensor configuration for analog input 0, described as &quot;Temperatura ida&quot;, in °C" src="../images/hot-water/isurdash-analog-0-supply-temperature.png" width="700"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/hot-water/isurdash-analog-1-supply-flow.png" data-desc-position="bottom"><img alt="IsurDASH sensor configuration for analog input 1, described as &quot;Caudal ida&quot;, in l/min" src="../images/hot-water/isurdash-analog-1-supply-flow.png" width="700"></a></p>
+<p>For each input, IsurDASH asks for the same few things (<a href="../reference-parameters/">Analog Sensor parameters</a>): the input number (0–3), a description, the units, the engineering value that corresponds to <strong>4 mA</strong> ("Zero") and to <strong>20 mA</strong> ("Full Scale"), and optional low and high alarms. For the AS008 the scaling comes from the sensor's own ranges:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Input</th>
+<th style="text-align: left;">Signal</th>
+<th style="text-align: left;">Units</th>
+<th style="text-align: left;">Zero (4 mA)</th>
+<th style="text-align: left;">Full Scale (20 mA)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">Supply temperature</td>
+<td style="text-align: left;">°C</td>
+<td style="text-align: left;">−25</td>
+<td style="text-align: left;">125</td>
+</tr>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">Supply flow</td>
+<td style="text-align: left;">l/min</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">50</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">Return temperature</td>
+<td style="text-align: left;">°C</td>
+<td style="text-align: left;">−25</td>
+<td style="text-align: left;">125</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">Return flow</td>
+<td style="text-align: left;">l/min</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">50</td>
+</tr>
+</tbody>
+</table>
+<p>The pre-acquisition time is set to 2000 ms: the ISURLOG powers the sensor and waits two seconds before taking the reading, so the AS008 has time to settle.</p>
+<p><strong>Alarms.</strong> Every input also has a low and a high threshold. When an alarm is enabled and a reading goes out of range, the platform records it and sends a notification by <strong>email, Telegram or SMS</strong>. The temperature alarms are the Legionella side of the job. The flow alarms are a second use of the same hardware: an unusually high flow in a hot-water ring can be a sign of a <strong>leak or a burst pipe</strong>.</p>
+<p>By default an alarm reaches the platform with the next scheduled transmission. Enabling the "alarm condition" options on an input makes the ISURLOG transmit immediately when that threshold is crossed, with the sending mode set to <em>Conditional</em> (<a href="../reference-parameters/">details</a>).</p>
+<p>In the pilot, the temperature alarms are set at <strong>45 °C</strong> (low) and <strong>55 °C</strong> (high), and the flow alarms at <strong>30 l/min</strong> (high). There are no low-flow alarms, since zero flow is normal when nobody is drawing water. The "alarm condition" options are left off: the ISURLOG measures and transmits every <strong>5 minutes</strong>, so an alarm reaches the platform with the next transmission, within about one cycle.</p>
+<h3 id="142-the-valve-and-its-condition">1.4.2. The valve and its condition</h3>
+<p>The outputs of the Isurnode are configured in their own section of the same page, <strong>Sensores Isurnode</strong> (<em>Isurnode sensors</em>), where the valve is an <strong>On/Off solenoid valve</strong>. The valve goes on output <strong>0</strong>:</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/hot-water/isurdash-valve-output-0-return-valve.png" data-desc-position="bottom"><img alt="IsurDASH Isurnode on/off solenoid valve configuration for output 0, described as &quot;Válvula retorno&quot;, with one activation condition: low activation threshold 50, enabled, and high threshold disabled" src="../images/hot-water/isurdash-valve-output-0-return-valve.png" width="700"></a></p>
+<p><em>Isurnode output 0, the return valve ("Válvula retorno"), with its activation condition: low threshold 50, high threshold disabled.</em></p>
+<p>Each output asks for its number, a description and a logical operator, plus a list of <strong>activation conditions</strong>: the rules that tell the valve when to act. The valve is <em>active</em> (state <strong>1</strong>, open) when the result is true, and inactive (state <strong>0</strong>, closed) when it is not.</p>
+<p>The control needs <strong>one condition</strong>: the return temperature sensor (analog input 2), with a <strong>low activation threshold of 50 °C</strong>. The valve opens whenever the return temperature is below 50 °C and closes again above it. Opening the valve makes the water circulate through the branch even when nobody is using it, and that circulation brings the temperature back up. Compared with a thermostatic valve, the threshold is typed in to the degree instead of dialed on a coarse scale, and the state of the valve is a value that can be read.</p>
+<p>The condition is evaluated on every measurement cycle (every <strong>5 minutes</strong> in the pilot, a period that is also configurable from IsurDASH) with the readings just taken, and a valve only receives a pulse when its state has to change. Being a latching valve, it then holds that position with no power at all. There is no hysteresis: the valve opens and closes around the threshold.</p>
+<p><strong>Control and alarm: two lines of defense.</strong> The valve acts at <strong>50 °C</strong>, and the temperature alarm only fires at <strong>45 °C</strong>. If the valve does its job, the temperature recovers and nothing sounds. If it keeps falling anyway, the alarm notifies a person.</p>
+<h3 id="143-visualization-and-manual-control">1.4.3. Visualization and manual control</h3>
+<p>Once the sensors and the valve are added, they appear in the <strong>Visualización</strong> tab (<em>Visualization</em>): every reading with the time of its last update, and the valve with its current state.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/hot-water/isurdash-visualization.png" data-desc-position="bottom"><img alt="IsurDASH Visualización tab listing the AS008 readings, the internal sensors and the valves" src="../images/hot-water/isurdash-visualization.png" width="700"></a></p>
+<p><em>The Visualización tab (illustrative values, lab capture). A reading outside its alarm thresholds is highlighted in red.</em></p>
+<ul>
+<li><strong>Readings</strong> show the latest value and how long ago it was taken.</li>
+<li><strong>The valve</strong> shows its state: <strong>1</strong> means open (water flows) and <strong>0</strong> means closed.</li>
+<li>Each valve has a <strong>Forzar estado</strong> (<em>Force state</em>) button. It moves the valve manually and <strong>switches the automatic logic off</strong>: the valve stays where it was forced, and the ISURLOG waits for a <strong>Clear</strong> order from IsurDASH before it goes back to operating on its own.</li>
+</ul>
+<p>Forcing and clearing both reach the ISURLOG as LoRaWAN <strong>downlinks</strong>, so how quickly they arrive depends on the device class, which is also set from IsurDASH. With mains power available, the ISURLOG runs in <strong>Class C</strong> and orders arrive with minimal latency (the pilot uses a mains-powered 5 V charger). With no mains power, it runs on batteries in <strong>Class A</strong>, and orders take longer to arrive. See the <a href="../chirpstack-integration/#52-device-profile">device profile notes</a>.</p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tracking", "navigation.indexes", "toc.follow", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>
