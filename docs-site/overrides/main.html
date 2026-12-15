@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+
+{% block scripts %}
+  {{ super() }}
+  {# Newsletter pop-up DISABLED until Brevo is ready (domain auth, phone, privacy policy).
+     To re-enable: restore the include below and the button in docs/blog/index.md.
+  {% include "partials/newsletter.html" %} #}
+{% endblock %}

@@ -7,3 +7,5 @@ title: Blog
 # Blog
 
 Notes on firmware development, hardware design decisions, and field deployment lessons from the ISURLOG project.
+
+<!-- Disabled until Brevo is ready: [Subscribe by email](#subscribe){: .md-button data-newsletter-open } -->
