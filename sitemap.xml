@@ -99,13 +99,6 @@
         <xhtml:link rel="alternate" hreflang="es" href="https://docs.isurlog.isurki.com/es/historical-data-influxdb/"/>
     </url>
     <url>
-        <loc>https://docs.isurlog.isurki.com/hot-water-temperature-control/</loc>
-        <lastmod>2026-12-15</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="https://docs.isurlog.isurki.com/hot-water-temperature-control/"/>
-        <xhtml:link rel="alternate" hreflang="es" href="https://docs.isurlog.isurki.com/es/hot-water-temperature-control/"/>
-    </url>
-    <url>
         <loc>https://docs.isurlog.isurki.com/installation-commissioning/</loc>
         <lastmod>2026-12-15</lastmod>
         <changefreq>daily</changefreq>
@@ -363,13 +356,6 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://docs.isurlog.isurki.com/es/historical-data-influxdb/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://docs.isurlog.isurki.com/historical-data-influxdb/"/>
-    </url>
-    <url>
-        <loc>https://docs.isurlog.isurki.com/es/hot-water-temperature-control/</loc>
-        <lastmod>2026-12-15</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="es" href="https://docs.isurlog.isurki.com/es/hot-water-temperature-control/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://docs.isurlog.isurki.com/hot-water-temperature-control/"/>
     </url>
     <url>
         <loc>https://docs.isurlog.isurki.com/es/installation-commissioning/</loc>
