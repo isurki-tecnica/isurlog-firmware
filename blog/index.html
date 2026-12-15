@@ -622,7 +622,7 @@
         <p><a class="md-button" href="https://docs.isurlog.isurki.com/">← Back to Docs</a></p>
 <h1 id="blog">Blog</h1>
 <p>Notes on firmware development, hardware design decisions, and field deployment lessons from the ISURLOG project.</p>
-<p><a class="md-button" data-newsletter-open="data-newsletter-open" href="#subscribe">Subscribe by email</a></p>
+<!-- Disabled until Brevo is ready: [Subscribe by email](#subscribe){: .md-button data-newsletter-open } -->
       </header>
       
         <article class="md-post md-post--excerpt">
@@ -830,106 +830,7 @@
       <script src="assets/javascripts/bundle.d7400e89.min.js"></script>
       
     
-  <style>
-  #newsletter-dialog {
-    border: 0;
-    border-radius: .4rem;
-    padding: 0;
-    width: 100%;
-    max-width: min(36rem, calc(100vw - 2rem));
-    max-height: calc(100vh - 2rem);
-    overflow: auto;
-    background: var(--md-default-bg-color);
-    color: var(--md-default-fg-color);
-    box-shadow: 0 .5rem 2rem rgba(0, 0, 0, .35);
-  }
-  #newsletter-dialog::backdrop { background: rgba(0, 0, 0, .55); }
-  #newsletter-dialog .nl-body { padding: 1.5rem; position: relative; }
-  #newsletter-dialog h2 { margin: 0 2rem .6rem 0; font-size: 1.25rem; }
-  #newsletter-dialog p { margin: 0 0 1.2rem; }
-  #newsletter-dialog .nl-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
-  #newsletter-dialog .nl-close {
-    position: absolute; top: .6rem; right: .8rem;
-    background: none; border: 0; cursor: pointer;
-    font-size: 1.6rem; line-height: 1; color: inherit;
-  }
-  #newsletter-dialog iframe {
-    display: block; width: 100%; max-width: 100%; height: min(680px, calc(100vh - 7rem)); border: 0; margin: 0 auto;
-  }
-</style>
-
-<dialog id="newsletter-dialog" aria-labelledby="newsletter-title">
-  <div class="nl-body md-typeset">
-    <button type="button" class="nl-close" data-newsletter-close="" aria-label="Close">×</button>
-
-    <div data-step="pitch">
-      <h2 id="newsletter-title">Get new posts by email</h2>
-      <p>Subscribe to the ISURLOG blog newsletter and we will email you whenever a new post is published. You can unsubscribe at any time.</p>
-      <div class="nl-actions">
-        <button type="button" class="md-button md-button--primary" data-newsletter-subscribe="">Subscribe</button>
-        <button type="button" class="md-button" data-newsletter-close="">Not now</button>
-      </div>
-    </div>
-
-    <div data-step="form" hidden="">
-      <iframe title="Subscribe to the ISURLOG blog newsletter" data-src="https://e53dd577.sibforms.com/v2/serve/MUIFABOIw8SUJwR6ZJkeTB7JOC2SKaYkbtd8Jt3k7vOwKccAcyxppovQ1EUdlmfke0MAppXO_5WcdspZqG74xc4iJlTSnykHoaJpjux46etZkybofOsDRmURTkX3SUPRc3sCcqzAeD8LCb6Ylrq8sMl0X3C759ZIyU8_OklYbzOmDDuO1fez02jAjm6x-kf82yRXqmfxDp2gF3ry_w==" frameborder="0" scrolling="auto" allowfullscreen=""></iframe>
-    </div>
-  </div>
-</dialog>
-
-<script>
-  (function () {
-    var KEY = "isurlog-newsletter-seen";
-    var DAYS = 30;
-    var DELAY_MS = 12000;
-
-    var dlg = document.getElementById("newsletter-dialog");
-    if (!dlg || typeof dlg.showModal !== "function") return;
-
-    var pitch = dlg.querySelector('[data-step="pitch"]');
-    var form = dlg.querySelector('[data-step="form"]');
-    var frame = dlg.querySelector("iframe");
-
-    function seenRecently() {
-      try {
-        var t = parseInt(localStorage.getItem(KEY) || "0", 10);
-        return t > 0 && (Date.now() - t) < DAYS * 864e5;
-      } catch (e) { return false; }
-    }
-    function remember() {
-      try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
-    }
-    function showForm() {
-      /* The form (and the Google/Brevo scripts inside it) loads only now,
-         when the visitor has chosen to subscribe. */
-      if (!frame.getAttribute("src")) frame.setAttribute("src", frame.getAttribute("data-src"));
-      pitch.hidden = true;
-      form.hidden = false;
-      remember();
-    }
-    function open(directToForm) {
-      if (!dlg.open) dlg.showModal();
-      if (directToForm) showForm();
-    }
-
-    dlg.querySelectorAll("[data-newsletter-close]").forEach(function (b) {
-      b.addEventListener("click", function () { dlg.close(); });
-    });
-    dlg.querySelector("[data-newsletter-subscribe]").addEventListener("click", showForm);
-    dlg.addEventListener("close", remember);
-    /* click on the backdrop closes the dialog */
-    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
-
-    /* any link or button marked data-newsletter-open reopens it on demand */
-    document.querySelectorAll("[data-newsletter-open]").forEach(function (el) {
-      el.addEventListener("click", function (e) { e.preventDefault(); open(true); });
-    });
-
-    if (!seenRecently()) {
-      setTimeout(function () { if (!dlg.open) open(false); }, DELAY_MS);
-    }
-  })();
-</script>
+  
 
   
 <script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
