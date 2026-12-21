@@ -1,8 +1,8 @@
-# 6.5. Registro de Eventos
+# 5. Registro de Eventos
 
-La página **Registro de eventos** es el historial de actividad de la flota: todo lo que les ocurre a los ISURLOG además de las alarmas. Incluye sincronizaciones, cambios de configuración, sensores añadidos o eliminados, actualizaciones de firmware, consolas remotas, eventos de conectividad y trabajos de mantenimiento manuales. Para las alarmas, ver [6.4. Alarmas](isurdash-alarms.md).
+La página **Registro de eventos** es el historial de actividad de la flota: todo lo que les ocurre a los ISURLOG además de las alarmas. Incluye sincronizaciones, cambios de configuración, sensores añadidos o eliminados, actualizaciones de firmware, consolas remotas, eventos de conectividad y trabajos de mantenimiento manuales. Para las alarmas, ver [4. Alarmas](isurdash-alarms.md).
 
-Los eventos de un solo dispositivo también están en su propia pestaña **Registros** (ver [6.3.5](isurdash-devices.md#635-registros-alarmas-y-eventos)). Esta página los muestra para todos los dispositivos a la vez.
+Los eventos de un solo dispositivo también están en su propia pestaña **Registros** (ver [3.5](isurdash-devices.md#35-registros-alarmas-y-eventos)). Esta página los muestra para todos los dispositivos a la vez.
 
 La página tiene dos pestañas: **Resumen** y **Listado De Eventos**. Como el resto de la plataforma, ambas siguen los **Filtros de tiempo** y los **Filtros de Tags** globales de la barra superior (ver [6. Plataforma IsurDASH](isurdash-platform.md)).
 
@@ -34,7 +34,7 @@ Debajo de los indicadores hay dos paneles:
 | **Sensores / Isurnodes** | Automático | Cambios en los sensores o en los Isurnodes del dispositivo. |
 | **Sensor añadido** | Automático | Se añadió un sensor al dispositivo. |
 | **Sensor eliminado** | Automático | Se eliminó un sensor del dispositivo. |
-| **Conexión REPL** | Automático | Se abrió una sesión REPL en el dispositivo (ver [6.9. Mantenimiento de Dispositivos](isurdash-maintenance.md)). |
+| **Conexión REPL** | Automático | Se abrió una sesión REPL en el dispositivo (ver [9. Mantenimiento de Dispositivos](isurdash-maintenance.md)). |
 | **Actualización de firmware** | Automático | Se actualizó el firmware del ESP32. |
 | **Firmware del modem** | Automático | Se actualizó el firmware del módem. |
 | **Archivos del dispositivo** | Automático | Actividad sobre los archivos del dispositivo. |
@@ -45,7 +45,7 @@ Debajo de los indicadores hay dos paneles:
 | **Calibración de sensor** | Manual | Una calibración de sensor, registrada a mano. |
 | **Cambio de batería** | Manual | Un cambio de batería, registrado a mano. |
 
-Los eventos manuales se crean desde la pestaña **Registros** del propio dispositivo, con el botón **Registrar evento manual** (ver [6.3.5](isurdash-devices.md#635-registros-alarmas-y-eventos)).
+Los eventos manuales se crean desde la pestaña **Registros** del propio dispositivo, con el botón **Registrar evento manual** (ver [3.5](isurdash-devices.md#35-registros-alarmas-y-eventos)).
 
 ## Listado De Eventos
 

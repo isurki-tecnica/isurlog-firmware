@@ -43,6 +43,6 @@ The MCP23008-based digital inputs — channels 1/2/3, alongside the native ULP-c
 
 ## Upgrading
 
-Update from **[6.8. Device Maintenance](https://docs.isurlog.isurki.com/isurdash-maintenance/#firmware-update)** in IsurDASH — over the air on FW v1.1.9+, or over USB for anything older — and pick the release marked **Latest**, not a pre-release. Manual flashing instructions are in **[Flashing and Application Upload](https://docs.isurlog.isurki.com/flashing-application-upload/)** if you're not going through IsurDASH.
+Update from **[9. Device Maintenance](https://docs.isurlog.isurki.com/isurdash-maintenance/#firmware-update)** in IsurDASH — over the air on FW v1.1.9+, or over USB for anything older — and pick the release marked **Latest**, not a pre-release. Manual flashing instructions are in **[Flashing and Application Upload](https://docs.isurlog.isurki.com/flashing-application-upload/)** if you're not going through IsurDASH.
 
 Full change history: [GitHub Releases](https://github.com/isurki-tecnica/isurlog-firmware/releases).

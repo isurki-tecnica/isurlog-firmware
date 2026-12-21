@@ -1,10 +1,10 @@
 *Part of [6. IsurDASH Platform](isurdash-platform.md).*
 
-# 6.3. Devices
+# 3. Devices
 
 This section serves as the control center for all ISURLOGs registered in the account. It allows users to obtain both a general overview of the fleet and to access detailed information and configuration settings for each device individually.
 
-## 6.3.1. Device List
+## 3.1. Device List
 
 By selecting the "**Isurlogs**" menu, a table listing all the dataloggers in the fleet is presented, with a search box to filter by ID or name. This view shows: ID, Name, Type (NB-IoT/LoRa), Status (Online/Offline), Battery, and Last transmission.
 
@@ -14,7 +14,7 @@ To access a specific **ISURLOG**, the user must click on the corresponding row i
 
 *The Isurlogs list.*
 
-## 6.3.2. Adding a New Device
+## 3.2. Adding a New Device
 
 To register a new **ISURLOG** datalogger on the platform, the user must follow these steps:
 
@@ -27,9 +27,9 @@ To register a new **ISURLOG** datalogger on the platform, the user must follow t
 
 *The Añadir Nuevo Dispositivo dialog.*
 
-## 6.3.3. Device Visualization and Status
+## 3.3. Device Visualization and Status
 
-Upon selecting a device, the user accesses its dedicated page, with the device's name and ID as the page title and a **gear** menu in the upper right corner (see [Device Actions](#device-actions-gear-menu)). The page has three tabs: **Visualización**, **Configuración** (see [6.3.4](#634-configuration-tab)), and **Registros** (see [6.3.5](#635-registros-alarms-and-events)).
+Upon selecting a device, the user accesses its dedicated page, with the device's name and ID as the page title and a **gear** menu in the upper right corner (see [Device Actions](#device-actions-gear-menu)). The page has three tabs: **Visualización**, **Configuración** (see [3.4](#34-configuration-tab)), and **Registros** (see [3.5](#35-registros-alarms-and-events)).
 
 ### Status Panel (Quick Overview)
 
@@ -45,8 +45,8 @@ At the top of the Visualización tab, a set of indicators offers a quick view of
 
 The **gear** menu in the upper right corner of the device page offers three actions:
 
-* **Conectar BLE:** connects to the ISURLOG over local Bluetooth (see [6.3.6](#636-local-bluetooth-connection)).
-* **REPL:** opens a MicroPython console over **Remoto** or **Serial port (USB)** — see [6.9. Device Maintenance](isurdash-maintenance.md) for details; note this is never available over Bluetooth.
+* **Conectar BLE:** connects to the ISURLOG over local Bluetooth (see [3.6](#36-local-bluetooth-connection)).
+* **REPL:** opens a MicroPython console over **Remoto** or **Serial port (USB)** — see [9. Device Maintenance](isurdash-maintenance.md) for details; note this is never available over Bluetooth.
 * **Despertar Isurlog:** sends a command to wake the datalogger from its low-power mode and force an immediate reading and transmission cycle. Only available for **ISURLOG** versions with **NB-IoT** technology, thanks to eDRX (extended Discontinuous Reception).
 
 ![Gear menu on a device page: Conectar BLE, REPL and Despertar Isurlog](images/7-device-gear-menu.png){width="250"}
@@ -102,7 +102,7 @@ Below that, an interactive chart area lets you analyze the evolution of sensor d
 
 *Tabla resumen — per-sensor statistics over the displayed time range.*
 
-## 6.3.4. Configuration Tab
+## 3.4. Configuration Tab
 
 The **Configuración** tab is organized as a left-hand sub-menu with five categories: **Configuración general**, **Comunicaciones inalámbricas**, **Sensores**, **Variables virtuales**, and **Sensores Isurnode**.
 
@@ -122,7 +122,7 @@ Shows the ISURLOG's general parameters: name, modem type, hardware/firmware vers
 Shows the connectivity parameters for this ISURLOG: MQTT broker (server, port, user, password, topic), and modem-specific settings — APN and SIM preference for NB-IoT/LTE-M devices, or the equivalent LoRaWAN parameters for LoRa devices.
 
 !!! warning "Important"
-    this section can only be edited **locally, over the Bluetooth connection** (see [6.3.6](#636-local-bluetooth-connection)) — it cannot be changed remotely, unlike the rest of the configuration.
+    this section can only be edited **locally, over the Bluetooth connection** (see [3.6](#36-local-bluetooth-connection)) — it cannot be changed remotely, unlike the rest of the configuration.
 
 ### Sensores
 
@@ -136,7 +136,7 @@ The platform allows users to create **virtual variables** in addition to the lis
 
 Lists the sensors/outputs connected via an Isurnode expansion unit, when one is paired with this ISURLOG.
 
-## 6.3.5. Registros (Alarms and Events)
+## 3.5. Registros (Alarms and Events)
 
 The **Registros** tab has two sub-sections:
 
@@ -147,7 +147,7 @@ The **Registros** tab has two sub-sections:
 
 *The Registros tab — Alarmas sub-section.*
 
-## 6.3.6. Local Bluetooth Connection
+## 3.6. Local Bluetooth Connection
 
 In addition to standard NB-IoT or LoRaWAN communication, the ISURLOG features a local **Bluetooth Low Energy (BLE)** connection mode. This functionality is extremely useful for tasks such as installation, maintenance, or sensor calibration, as it allows for continuous, real-time interaction with the device.
 

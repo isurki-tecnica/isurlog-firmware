@@ -1,8 +1,8 @@
-# 6.5. Event Log
+# 5. Event Log
 
-The **Registro de eventos** page is the activity history of the fleet: everything that happens to the ISURLOGs besides alarms. That includes synchronizations, configuration changes, sensors added or removed, firmware updates, remote consoles, connectivity events and manual maintenance work. For alarms, see [6.4. Alarms](isurdash-alarms.md).
+The **Registro de eventos** page is the activity history of the fleet: everything that happens to the ISURLOGs besides alarms. That includes synchronizations, configuration changes, sensors added or removed, firmware updates, remote consoles, connectivity events and manual maintenance work. For alarms, see [4. Alarms](isurdash-alarms.md).
 
-The events of a single device are also available in its own **Registros** tab (see [6.3.5](isurdash-devices.md#635-registros-alarms-and-events)). This page shows them for all devices at once.
+The events of a single device are also available in its own **Registros** tab (see [3.5](isurdash-devices.md#35-registros-alarms-and-events)). This page shows them for all devices at once.
 
 The page has two tabs: **Resumen** and **Listado De Eventos**. Like the rest of the platform, both follow the global **Filtros de tiempo** and **Filtros de Tags** in the top bar (see [6. IsurDASH Platform](isurdash-platform.md)).
 
@@ -34,7 +34,7 @@ Below the indicators there are two panels:
 | **Sensores / Isurnodes** | Automático | Changes in the sensors or the Isurnodes of the device. |
 | **Sensor añadido** | Automático | A sensor was added to the device. |
 | **Sensor eliminado** | Automático | A sensor was removed from the device. |
-| **Conexión REPL** | Automático | A REPL session was opened on the device (see [6.9. Device Maintenance](isurdash-maintenance.md)). |
+| **Conexión REPL** | Automático | A REPL session was opened on the device (see [9. Device Maintenance](isurdash-maintenance.md)). |
 | **Actualización de firmware** | Automático | The firmware of the ESP32 was updated. |
 | **Firmware del modem** | Automático | The firmware of the modem was updated. |
 | **Archivos del dispositivo** | Automático | Activity on the device's files. |
@@ -45,7 +45,7 @@ Below the indicators there are two panels:
 | **Calibración de sensor** | Manual | A sensor calibration, logged by hand. |
 | **Cambio de batería** | Manual | A battery change, logged by hand. |
 
-Manual events are created from a device's own **Registros** tab, with the **Registrar evento manual** button (see [6.3.5](isurdash-devices.md#635-registros-alarms-and-events)).
+Manual events are created from a device's own **Registros** tab, with the **Registrar evento manual** button (see [3.5](isurdash-devices.md#35-registros-alarms-and-events)).
 
 ## Listado De Eventos
 

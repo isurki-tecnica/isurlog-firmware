@@ -1,6 +1,6 @@
 *Parte de [6. Plataforma IsurDASH](isurdash-platform.md).*
 
-# 6.7. Perfiles
+# 7. Perfiles
 
 Para facilitar la gestión y configuración de múltiples dataloggers **ISURLOG**, la plataforma IsurDASH incorpora una potente funcionalidad de **Perfiles**.
 
@@ -11,7 +11,7 @@ Además, un perfil puede usarse como configuración base. Es posible aplicar un 
 !!! note "Nota sobre compatibilidad de firmware"
     IsurDASH muestra los parámetros configurables para la **última** versión de firmware del ISURLOG. Al aplicar un perfil a un datalogger concreto, algunos de esos parámetros pueden no estar soportados por la versión de firmware real de ese dispositivo — en ese caso, el parámetro no soportado simplemente se **descarta** para ese dispositivo, mientras que el resto del perfil se aplica con normalidad.
 
-## 6.7.1. Listado de Perfiles
+## 7.1. Listado de Perfiles
 
 Al acceder al menú "**Perfiles**", se presenta un listado de todas las plantillas de configuración creadas. La tabla muestra la siguiente información:
 
@@ -26,7 +26,7 @@ Al acceder al menú "**Perfiles**", se presenta un listado de todas las plantill
 
 *El listado de Perfiles.*
 
-## 6.7.2. Crear un Nuevo Perfil
+## 7.2. Crear un Nuevo Perfil
 
 Para crear una nueva plantilla de configuración, el usuario (con rol **Ingeniero**) debe seguir estos pasos:
 
@@ -41,7 +41,7 @@ Para crear una nueva plantilla de configuración, el usuario (con rol **Ingenier
 
 Al guardar, se creará un perfil base que, inicialmente, **no contiene ninguna configuración de sensores**.
 
-## 6.7.3. Gestionar y Aplicar un Perfil
+## 7.3. Gestionar y Aplicar un Perfil
 
 Al pulsar sobre un perfil ya creado en el listado, el usuario accede a su pantalla de gestión detallada — organizada igual que la pestaña de Configuración de un dispositivo, con **Configuración general** y **Sensores** en un submenú lateral. Desde aquí se pueden realizar dos acciones principales:
 

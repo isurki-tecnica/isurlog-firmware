@@ -1,6 +1,6 @@
 *Parte de [6. Plataforma IsurDASH](isurdash-platform.md).*
 
-# 6.1. Primeros Pasos: Acceso e Inicio de Sesión
+# 1. Primeros Pasos: Acceso e Inicio de Sesión
 
 El acceso a la plataforma IsurDASH se realiza a través de un navegador web estándar. El proceso de alta se inicia mediante una invitación por email, para garantizar la seguridad de la cuenta.
 

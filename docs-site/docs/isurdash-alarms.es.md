@@ -1,6 +1,6 @@
 *Parte de [6. Plataforma IsurDASH](isurdash-platform.md).*
 
-# 6.4. Alarmas
+# 4. Alarmas
 
 Esta sección ofrece un histórico completo y detallado de todos los eventos de alarma generados por la flota de dispositivos **ISURLOG**. A diferencia del panel de alarmas del Dashboard, que solo muestra los eventos más recientes/sin leer, aquí el usuario puede consultar, filtrar y analizar todo el histórico de alarmas. Tiene dos pestañas: **Resumen** y **Listado De Alarmas**.
 

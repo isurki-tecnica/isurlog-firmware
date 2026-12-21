@@ -1,6 +1,6 @@
 *Parte de [6. Plataforma IsurDASH](isurdash-platform.md).*
 
-# 6.2. Panel Principal de Control (Dashboard)
+# 2. Panel Principal de Control (Dashboard)
 
 El Dashboard es la pantalla principal a la que se dirige al usuario tras iniciar sesión. Su objetivo es ofrecer una visión rápida y global del estado completo de la flota de dispositivos **ISURLOG**.
 

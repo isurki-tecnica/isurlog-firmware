@@ -1,10 +1,10 @@
 *Parte de [6. Plataforma IsurDASH](isurdash-platform.md).*
 
-# 6.3. Dispositivos
+# 3. Dispositivos
 
 Esta sección actúa como el centro de control de todos los ISURLOG registrados en la cuenta. Permite a los usuarios obtener tanto una visión general de la flota como acceder a la información detallada y a los ajustes de configuración de cada dispositivo individualmente.
 
-## 6.3.1. Listado de Dispositivos
+## 3.1. Listado de Dispositivos
 
 Al seleccionar el menú "**Isurlogs**", se presenta una tabla con todos los dataloggers de la flota, con un cuadro de búsqueda para filtrar por ID o nombre. Esta vista muestra: ID, Nombre, Tipo (NB-IoT/LoRa), Estado (En línea/Fuera de línea), Batería, y Última transmisión.
 
@@ -14,7 +14,7 @@ Para acceder a un **ISURLOG** concreto, el usuario debe pulsar sobre la fila cor
 
 *El listado de Isurlogs.*
 
-## 6.3.2. Añadir un Nuevo Dispositivo
+## 3.2. Añadir un Nuevo Dispositivo
 
 Para registrar un nuevo datalogger **ISURLOG** en la plataforma, el usuario debe seguir estos pasos:
 
@@ -27,9 +27,9 @@ Para registrar un nuevo datalogger **ISURLOG** en la plataforma, el usuario debe
 
 *El diálogo Añadir Nuevo Dispositivo.*
 
-## 6.3.3. Visualización y Estado del Dispositivo
+## 3.3. Visualización y Estado del Dispositivo
 
-Al seleccionar un dispositivo, el usuario accede a su página dedicada, con el nombre e ID del dispositivo como título de página y un menú con forma de **engranaje** en la esquina superior derecha (ver [Acciones del Dispositivo](#acciones-del-dispositivo-menu-del-engranaje)). La página tiene tres pestañas: **Visualización**, **Configuración** (ver [6.3.4](#634-pestana-de-configuracion)), y **Registros** (ver [6.3.5](#635-registros-alarmas-y-eventos)).
+Al seleccionar un dispositivo, el usuario accede a su página dedicada, con el nombre e ID del dispositivo como título de página y un menú con forma de **engranaje** en la esquina superior derecha (ver [Acciones del Dispositivo](#acciones-del-dispositivo-menu-del-engranaje)). La página tiene tres pestañas: **Visualización**, **Configuración** (ver [3.4](#34-pestana-de-configuracion)), y **Registros** (ver [3.5](#35-registros-alarmas-y-eventos)).
 
 ### Panel de Estado (Vista Rápida)
 
@@ -45,8 +45,8 @@ En la parte superior de la pestaña Visualización, un conjunto de indicadores o
 
 El menú del **engranaje**, en la esquina superior derecha de la página del dispositivo, ofrece tres acciones:
 
-* **Conectar BLE:** conecta con el ISURLOG por Bluetooth local (ver [6.3.6](#636-conexion-local-por-bluetooth)).
-* **REPL:** abre una consola de MicroPython en modo **Remoto** o **Puerto serie (USB)** — ver [6.9. Mantenimiento de Dispositivos](isurdash-maintenance.md) para más detalles; nótese que esto nunca está disponible por Bluetooth.
+* **Conectar BLE:** conecta con el ISURLOG por Bluetooth local (ver [3.6](#36-conexion-local-por-bluetooth)).
+* **REPL:** abre una consola de MicroPython en modo **Remoto** o **Puerto serie (USB)** — ver [9. Mantenimiento de Dispositivos](isurdash-maintenance.md) para más detalles; nótese que esto nunca está disponible por Bluetooth.
 * **Despertar Isurlog:** envía un comando para despertar al datalogger de su modo de bajo consumo y forzar un ciclo de lectura y transmisión inmediato. Solo disponible para versiones de **ISURLOG** con tecnología **NB-IoT**, gracias al eDRX (recepción discontinua extendida).
 
 ![Menú del engranaje en la página de un dispositivo: Conectar BLE, REPL y Despertar Isurlog](images/7-device-gear-menu.png){width="250"}
@@ -102,7 +102,7 @@ Debajo, un área de gráficos interactivos permite analizar la evolución de los
 
 *Tabla resumen — estadísticas por sensor sobre el periodo visualizado.*
 
-## 6.3.4. Pestaña de Configuración
+## 3.4. Pestaña de Configuración
 
 La pestaña **Configuración** se organiza como un submenú lateral con cinco categorías: **Configuración general**, **Comunicaciones inalámbricas**, **Sensores**, **Variables virtuales**, y **Sensores Isurnode**.
 
@@ -122,7 +122,7 @@ Muestra los parámetros generales del ISURLOG: nombre, tipo de módem, versión 
 Muestra los parámetros de conectividad de este ISURLOG: broker MQTT (servidor, puerto, usuario, contraseña, topic), y los ajustes específicos del módem — APN y preferencia de SIM para dispositivos NB-IoT/LTE-M, o los parámetros LoRaWAN equivalentes para dispositivos LoRa.
 
 !!! warning "Importante"
-    esta sección solo puede editarse **localmente, a través de la conexión Bluetooth** (ver [6.3.6](#636-conexion-local-por-bluetooth)) — no puede modificarse de forma remota, a diferencia del resto de la configuración.
+    esta sección solo puede editarse **localmente, a través de la conexión Bluetooth** (ver [3.6](#36-conexion-local-por-bluetooth)) — no puede modificarse de forma remota, a diferencia del resto de la configuración.
 
 ### Sensores
 
@@ -136,7 +136,7 @@ La plataforma permite crear **variables virtuales** además del listado de senso
 
 Enumera los sensores/salidas conectados a través de una unidad de expansión Isurnode, cuando esta está emparejada con el ISURLOG.
 
-## 6.3.5. Registros (Alarmas y Eventos)
+## 3.5. Registros (Alarmas y Eventos)
 
 La pestaña **Registros** tiene dos subsecciones:
 
@@ -147,7 +147,7 @@ La pestaña **Registros** tiene dos subsecciones:
 
 *La pestaña Registros — subsección Alarmas.*
 
-## 6.3.6. Conexión Local por Bluetooth
+## 3.6. Conexión Local por Bluetooth
 
 Además de la comunicación estándar por NB-IoT o LoRaWAN, el ISURLOG dispone de un modo de conexión local por **Bluetooth Low Energy (BLE)**. Esta funcionalidad resulta muy útil para tareas como la instalación, el mantenimiento o la calibración de sensores, ya que permite una interacción continua y en tiempo real con el dispositivo.
 

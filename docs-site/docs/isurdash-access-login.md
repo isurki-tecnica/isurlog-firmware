@@ -1,6 +1,6 @@
 *Part of [6. IsurDASH Platform](isurdash-platform.md).*
 
-# 6.1. First Steps: Access and Login
+# 1. First Steps: Access and Login
 
 Access to the IsurDASH platform is done through a standard web browser. The sign-up process is initiated via an email invitation to guarantee account security.
 

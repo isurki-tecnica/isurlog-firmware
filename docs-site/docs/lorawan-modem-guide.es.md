@@ -96,7 +96,7 @@ Cada [release de firmware del ISURLOG](https://github.com/isurki-tecnica/isurlog
 
 ### Actualización desde IsurDASH
 
-La forma recomendada de actualizar el RAK3172 es desde **IsurDASH**, en la sección **Mantenimiento de Dispositivos** (ver [6.9 Mantenimiento de Dispositivos](isurdash-maintenance.md)), el mismo sitio desde el que se actualiza el **ESP32**. Disponible desde IsurDASH v2.2.0.
+La forma recomendada de actualizar el RAK3172 es desde **IsurDASH**, en la sección **Mantenimiento de Dispositivos** (ver [9 Mantenimiento de Dispositivos](isurdash-maintenance.md)), el mismo sitio desde el que se actualiza el **ESP32**. Disponible desde IsurDASH v2.2.0.
 
 ### Alternativa: Herramienta Web
 

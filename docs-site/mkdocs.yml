@@ -55,19 +55,26 @@ plugins:
             "3. Communications": "3. Comunicaciones"
             "4. Installation and Commissioning": "4. Instalación y Puesta en Marcha"
             "5. Datalogger Operation": "5. Funcionamiento del Datalogger"
-            "6. IsurDASH Platform": "6. Plataforma IsurDASH"
+            "6. Reference Configuration Parameters": "6. Referencia de Parámetros de Configuración"
+            "📊 Module B - IsurDASH Platform": "📊 Módulo B - Plataforma IsurDASH"
             Overview: "Visión General"
-            "6.1. Access and Login": "6.1. Acceso e Inicio de Sesión"
-            "6.2. Dashboard": "6.2. Dashboard"
-            "6.3. Devices": "6.3. Dispositivos"
-            "6.4. Alarms": "6.4. Alarmas"
-            "6.5. Event Log": "6.5. Registro de Eventos"
-            "6.6. Users": "6.6. Usuarios"
-            "6.7. Profiles": "6.7. Perfiles"
-            "6.8. Tags": "6.8. Tags"
-            "6.9. Device Maintenance": "6.9. Mantenimiento de Dispositivos"
-            "7. Reference Configuration Parameters": "7. Referencia de Parámetros de Configuración"
-            "💻 Module B - Firmware Development": "💻 Módulo B - Desarrollo de Firmware"
+            "1. Access and Login": "1. Acceso e Inicio de Sesión"
+            "2. Dashboard": "2. Dashboard"
+            "3. Devices": "3. Dispositivos"
+            "4. Alarms": "4. Alarmas"
+            "5. Event Log": "5. Registro de Eventos"
+            "6. Users": "6. Usuarios"
+            "7. Profiles": "7. Perfiles"
+            "8. Tags": "8. Tags"
+            "9. Device Maintenance": "9. Mantenimiento de Dispositivos"
+            "📈 Module C - SCADAs": "📈 Módulo C - SCADAs"
+            "1. Introduction": "1. Introducción"
+            "2. SCADA editor": "2. Editor de SCADAs"
+            "3. Widgets and elements": "3. Widgets y elementos"
+            "4. Control and devices": "4. Control y equipos"
+            "5. Water networks": "5. Redes de agua"
+            "6. Node-RED": "6. Node-RED"
+            "💻 Module D - Firmware Development": "💻 Módulo D - Desarrollo de Firmware"
             "1. Build Environment Setup": "1. Configuración del Entorno de Compilación"
             "2. Architecture Overview": "2. Visión General de la Arquitectura"
             "2.1. Module & Library Reference": "2.1. Referencia de Módulos y Librerías"
@@ -76,18 +83,18 @@ plugins:
             "5. Advanced NB-IoT Modem Guide": "5. Guía Avanzada del Módem NB-IoT"
             "6. Advanced LoRaWAN Modem Guide": "6. Guía Avanzada del Módem LoRaWAN"
             "7. Contribution Guide": "7. Guía de Contribución"
-            "☁️ Module C - Data Integration & APIs": "☁️ Módulo C - Integración de Datos y APIs"
+            "☁️ Module E - Data Integration & APIs": "☁️ Módulo E - Integración de Datos y APIs"
             "1. Data Access Overview": "1. Resumen de Acceso a Datos"
             "2. Historical Data (InfluxDB)": "2. Datos Históricos (InfluxDB)"
             "3. Real-Time Data (MQTT)": "3. Datos en Tiempo Real (MQTT)"
             "4. Remote Configuration API (Downlink)": "4. API de Configuración Remota (Downlink)"
             "5. LoRaWAN with a Self-Hosted ChirpStack Server": "5. LoRaWAN con Servidor ChirpStack Propio"
-            "⚡ Module D - Power Consumption & Battery Life": "⚡ Módulo D - Consumo de Energía y Vida de la Batería"
+            "⚡ Module F - Power Consumption & Battery Life": "⚡ Módulo F - Consumo de Energía y Vida de la Batería"
             "1. Consumption Graphs": "1. Gráficos de Consumo"
             "2. Power Budget Calculator": "2. Calculadora de Consumo de Energía"
-            "🩺 Module E - Troubleshooting": "🩺 Módulo E - Resolución de Problemas"
+            "🩺 Module G - Troubleshooting": "🩺 Módulo G - Resolución de Problemas"
             "1. Troubleshooting": "1. Resolución de Problemas"
-            "🧰 Module F - Parts and Accessories": "🧰 Módulo F - Piezas y Accesorios"
+            "🧰 Module H - Parts and Accessories": "🧰 Módulo H - Piezas y Accesorios"
             "1. Parts and Accessories": "1. Piezas y Accesorios"
             "2. The Enclosure": "2. La Caja"
 
@@ -100,19 +107,26 @@ nav:
       - 3. Communications: communications.md
       - 4. Installation and Commissioning: installation-commissioning.md
       - 5. Datalogger Operation: datalogger-operation.md
-      - 6. IsurDASH Platform:
-          - Overview: isurdash-platform.md
-          - 6.1. Access and Login: isurdash-access-login.md
-          - 6.2. Dashboard: isurdash-dashboard.md
-          - 6.3. Devices: isurdash-devices.md
-          - 6.4. Alarms: isurdash-alarms.md
-          - 6.5. Event Log: isurdash-events.md
-          - 6.6. Users: isurdash-users.md
-          - 6.7. Profiles: isurdash-profiles.md
-          - 6.8. Tags: isurdash-tags.md
-          - 6.9. Device Maintenance: isurdash-maintenance.md
-      - 7. Reference Configuration Parameters: reference-parameters.md
-  - 💻 Module B - Firmware Development:
+      - 6. Reference Configuration Parameters: reference-parameters.md
+  - 📊 Module B - IsurDASH Platform:
+      - Overview: isurdash-platform.md
+      - 1. Access and Login: isurdash-access-login.md
+      - 2. Dashboard: isurdash-dashboard.md
+      - 3. Devices: isurdash-devices.md
+      - 4. Alarms: isurdash-alarms.md
+      - 5. Event Log: isurdash-events.md
+      - 6. Users: isurdash-users.md
+      - 7. Profiles: isurdash-profiles.md
+      - 8. Tags: isurdash-tags.md
+      - 9. Device Maintenance: isurdash-maintenance.md
+  - 📈 Module C - SCADAs:
+      - 1. Introduction: scadas-introduction.md
+      - 2. SCADA editor: scadas-editor.md
+      - 3. Widgets and elements: scadas-widgets-and-elements.md
+      - 4. Control and devices: scadas-control-and-devices.md
+      - 5. Water networks: scadas-water-networks.md
+      - 6. Node-RED: scadas-nodered.md
+  - 💻 Module D - Firmware Development:
       - 1. Build Environment Setup: build-environment.md
       - 2. Architecture Overview: architecture-overview.md
       - 2.1. Module & Library Reference: module-library-reference.md
@@ -121,18 +135,18 @@ nav:
       - 5. Advanced NB-IoT Modem Guide: nbiot-modem-guide.md
       - 6. Advanced LoRaWAN Modem Guide: lorawan-modem-guide.md
       - 7. Contribution Guide: contribution-guide.md
-  - ☁️ Module C - Data Integration & APIs:
+  - ☁️ Module E - Data Integration & APIs:
       - 1. Data Access Overview: data-access-overview.md
       - 2. Historical Data (InfluxDB): historical-data-influxdb.md
       - 3. Real-Time Data (MQTT): realtime-data-mqtt.md
       - 4. Remote Configuration API (Downlink): remote-configuration-api.md
       - 5. LoRaWAN with a Self-Hosted ChirpStack Server: chirpstack-integration.md
-  - ⚡ Module D - Power Consumption & Battery Life:
+  - ⚡ Module F - Power Consumption & Battery Life:
       - 1. Consumption Graphs: consumption-graphs.md
       - 2. Power Budget Calculator: power-budget.md
-  - 🩺 Module E - Troubleshooting:
+  - 🩺 Module G - Troubleshooting:
       - 1. Troubleshooting: troubleshooting.md
-  - 🧰 Module F - Parts and Accessories:
+  - 🧰 Module H - Parts and Accessories:
       - 1. Parts and Accessories: parts-and-accessories.md
       - 2. The Enclosure: enclosure.md
   - 📝 Blog: https://docs.isurlog.isurki.com/blog/
