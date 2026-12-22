@@ -56,6 +56,9 @@ Aunque el método estándar usa `esptool.py`, la forma más sencilla en MicroPyt
 
 Después de grabar el `firmware.bin`, hay que subir los archivos de lógica de la aplicación de la carpeta `/app` al sistema de archivos del dispositivo.
 
+!!! warning "Primero, el PIN"
+    Hay que sustituir `"pin": null` en `config/static_config.json` por un PIN de 6 dígitos **antes** de cargarlo. Sin PIN, el equipo rechaza la consola serie tras el siguiente reinicio y hay que borrar la flash para volver a entrar. Ver [3.1. Aprovisionamiento de Seguridad en Fábrica](security-provisioning.md).
+
 Este proceso es más sencillo y **no** requiere la secuencia BOOT/RESET. Herramientas como **Thonny**, **rshell**, o los comandos estándar de MicroPython pueden usarse para copiar el contenido de la carpeta `/app` (incluyendo `main.py`, configuración y archivos auxiliares) en el sistema de archivos activo del ISURLOG, a través del conversor USB-UART.
 
 !!! note "Consejo"

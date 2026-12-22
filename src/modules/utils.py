@@ -39,6 +39,57 @@ def _get_log_level():
     return _LOG_LEVEL
 
 
+# --- Masking of sensitive data ---------------------------------------------
+# The UART prints the application log before the console asks for the PIN, and
+# customers send captured traces for support. Credentials and the GPS position
+# must therefore never be logged, at any level (EN 18031). Everything else is
+# kept, so the traces are still useful for diagnosis.
+_SECRET_KEYS = ("user", "passwd", "password", "app_key", "pin")
+_SECRET_TYPES = ("setMQTTUser", "setMQTTPasswd", "setWiFiPsswd", "setLoRaWANAppKey")
+_HEX_DIGITS = "0123456789abcdefABCDEF"
+
+def mask(value):
+    """Hides a value. The length of a string is kept: it shows an empty or truncated one."""
+    if value is None or value == "":
+        return value
+    return f"***({len(value)})" if isinstance(value, str) else "***"
+
+def mask_config(obj):
+    """Returns a copy of a configuration (nested dicts/lists) with the credentials hidden."""
+    if isinstance(obj, dict):
+        return {k: mask(v) if k in _SECRET_KEYS else mask_config(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [mask_config(v) for v in obj]
+    return obj
+
+def mask_entry(entry):
+    """Returns a decoded LPP entry ({'channel', 'name', 'value'}) with its value hidden if it's a credential."""
+    if entry.get("name") in _SECRET_TYPES:
+        return {"channel": entry.get("channel"), "name": entry["name"], "value": mask(entry.get("value"))}
+    return entry
+
+def mask_downlink(message):
+    """
+    Describes a received message for the log. Known plain commands are shown;
+    anything else (hex LPP configuration, remote console input) may carry
+    credentials, so only its length is.
+    """
+    if isinstance(message, (bytes, bytearray)):
+        try:
+            message = bytes(message).decode("utf-8")
+        except Exception:
+            return f"<{len(message)} bytes>"
+    if message in ("Wake", "REPL", "logout") or message.startswith("update "):
+        return message
+    if message[:2] in ("SD", "EV") and len(message) <= 16:
+        return message
+    return f"<{len(message)} chars>"
+
+def is_long_hex(text, min_len=16):
+    """True if text looks like a (piece of a) hex payload rather than a modem response."""
+    return len(text) >= min_len and all(c in _HEX_DIGITS for c in text)
+
+
 def log_message(level, message):
     """
     Logs a message with a specified level.

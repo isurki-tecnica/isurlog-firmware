@@ -26,6 +26,7 @@ telemetry_trigger = asyncio.ThreadSafeFlag()
 telemetry_idle.set()
 nb_iot_module = None # Shared modem instance (UART-safe)
 mqtt_client = None  # Shared MQTT instance
+MQTT_CA_FILE = "config/mqtt_ca.der"  # Broker CA (DER) for WiFi MQTT TLS, see docs-site/docs/security-provisioning.md
 lorawan_module = None  # Shared LoRaWAN modem instance
 rtc_memory = None
 eeprom_memory = None
@@ -104,9 +105,22 @@ def init_mqtt_client():
     """
     global mqtt_client
     if mqtt_client is None:
+        import ssl
         from modules.umqttsimple import MQTTClient
         mqtt_config, _ = get_mqtt_settings()
-        mqtt_client = MQTTClient(ser_num, mqtt_config.get("ip", ""), user=mqtt_config.get("user", ""), password=mqtt_config.get("passwd", ""), ssl=True)
+        broker = mqtt_config.get("ip", "")
+        # Broker CA certificate (DER), stored on flash at the factory. If it
+        # is missing, cadata stays None and umqttsimple refuses to connect
+        # (fail closed) instead of connecting without verifying the server.
+        ca_file = mqtt_config.get("ca_file", MQTT_CA_FILE)
+        cadata = None
+        try:
+            with open(ca_file, "rb") as f:
+                cadata = f.read()
+        except OSError as err:
+            utils.log_error(f"MQTT CA certificate {ca_file} not found ({err}): MQTT over WiFi disabled.")
+        ssl_params = {"cert_reqs": ssl.CERT_REQUIRED, "cadata": cadata, "server_hostname": broker}
+        mqtt_client = MQTTClient(ser_num, broker, user=mqtt_config.get("user", ""), password=mqtt_config.get("passwd", ""), ssl=True, ssl_params=ssl_params)
 
 def init_rtc_memory():
     """
@@ -1236,7 +1250,7 @@ async def establish_network_connection(force_hard_reset=False, max_retry_connect
             utils.log_error("Failed to configure MQTT keep-alive - aborting before connect.")
             return False
 
-        if not await nb_iot_module.mqtt_connect(mqtt_config.get("user", ""), mqtt_config.get("passwd", ""), mqtt_config.get("ip", ""), mqtt_config.get("port", 1883)):
+        if not await nb_iot_module.mqtt_connect(mqtt_config.get("user", ""), mqtt_config.get("passwd", ""), mqtt_config.get("ip", ""), mqtt_config.get("port", 1883), mqtt_config.get("sec_tag")):
             utils.log_error("Failed to establish MQTT Broker connection.")
             return False
 
@@ -1424,7 +1438,7 @@ async def run_telemetry_cycle():
                     
                     retry_attempt = 0
                     while not mqtt_connected and retry_attempt < max_retry_connection:
-                        await nb_iot_module.mqtt_connect(mqtt_config.get("user", ""), mqtt_config.get("passwd", ""), mqtt_config.get("ip", ""), mqtt_config.get("port", 1883))
+                        await nb_iot_module.mqtt_connect(mqtt_config.get("user", ""), mqtt_config.get("passwd", ""), mqtt_config.get("ip", ""), mqtt_config.get("port", 1883), mqtt_config.get("sec_tag"))
                         mqtt_connected = await nb_iot_module.mqtt_check_connection()
                         retry_attempt += 1
                         if not mqtt_connected:
@@ -1678,7 +1692,7 @@ async def _theft_alert_nbiot(nb_iot_module, ser_num):
         if not await nb_iot_module.mqtt_configure(ser_num, get_mqtt_keep_alive(), 0):
             utils.log_error("Failed to configure MQTT keep-alive - aborting theft alert publish.")
             return
-        if await nb_iot_module.mqtt_connect(mqtt_config.get("user", ""), mqtt_config.get("passwd", ""), mqtt_config.get("ip", ""), mqtt_config.get("port", 1883)):
+        if await nb_iot_module.mqtt_connect(mqtt_config.get("user", ""), mqtt_config.get("passwd", ""), mqtt_config.get("ip", ""), mqtt_config.get("port", 1883), mqtt_config.get("sec_tag")):
             base_topic = mqtt_config.get("base_topic", "isurlog")
             if gps_data != []:
                 lat = gps_data[0]
@@ -1692,7 +1706,7 @@ def process_ble_command(received_bytes):
     Processes commands received via BLE.
     It converts bytes to a hex string, decodes it, and applies the configuration.
     """
-    utils.log_info(f"BLE command received (raw bytes): {repr(received_bytes)}")
+    utils.log_info(f"BLE command received: {utils.mask_downlink(received_bytes)}")
     
     
     if b"SD" in received_bytes or b"EV" in received_bytes: #DIGITAL OUTPUT CONTROL  (SSR or LATCHING VALVE)
@@ -1705,7 +1719,6 @@ def process_ble_command(received_bytes):
         try:
             # 1. Convert the received bytes to a hexadecimal string
             hex_payload = binascii.hexlify(received_bytes).decode('ascii')
-            utils.log_info(f"Payload converted to hex: '{hex_payload}'")
             decoded_message = encoder.decode(hex_payload.upper())
 
             # 2. Call the function from your ConfigUpdater module to do the work
@@ -1716,7 +1729,12 @@ def process_ble_command(received_bytes):
 
 async def ble_mode_task():
     utils.log_info("Magnet wakeup detected. Starting BLE mode...")
-    
+
+    # Without a per-device PIN there is no default to fall back to: skip BLE.
+    if not ble_manager.has_pin():
+        utils.log_error("BLE PIN not configured: BLE mode disabled.")
+        return
+
     # Init Bluetooh manager
     ble = ble_manager.BLEManager(device_name=f"Isurlog-{ser_num}", command_callback=process_ble_command)
     ble_start = time.time()

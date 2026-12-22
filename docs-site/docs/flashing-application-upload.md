@@ -56,6 +56,9 @@ While the standard method uses `esptool.py`, the simplest way for MicroPython is
 
 After flashing the `firmware.bin`, you must upload the application logic files from the `/app` folder to the device's filesystem.
 
+!!! warning "Set the PIN first"
+    Replace `"pin": null` in `config/static_config.json` with a 6-digit PIN **before** uploading it. Without a PIN, the device refuses the serial console after the next reset, and the flash has to be erased to get back in. See [3.1. Factory Security Provisioning](security-provisioning.md).
+
 This process is simpler and **does not** require the BOOT/RESET sequence. Tools like **Thonny**, **rshell**, or standard MicroPython commands can be used to copy the contents of the `/app` folder (including `main.py`, configuration, and utility files) onto the live filesystem of the ISURLOG via the USB-UART converter.
 
 !!! note "Tip"

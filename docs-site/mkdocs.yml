@@ -72,6 +72,7 @@ plugins:
             "2. Architecture Overview": "2. Visión General de la Arquitectura"
             "2.1. Module & Library Reference": "2.1. Referencia de Módulos y Librerías"
             "3. Flashing and Application Upload": "3. Grabado del Firmware y Carga de la Aplicación"
+            "3.1. Factory Security Provisioning": "3.1. Aprovisionamiento de Seguridad en Fábrica"
             "4. GPIO Mapping (Hardware-Software)": "4. Mapeo de GPIO (Hardware-Software)"
             "5. Advanced NB-IoT Modem Guide": "5. Guía Avanzada del Módem NB-IoT"
             "6. Advanced LoRaWAN Modem Guide": "6. Guía Avanzada del Módem LoRaWAN"
@@ -117,6 +118,7 @@ nav:
       - 2. Architecture Overview: architecture-overview.md
       - 2.1. Module & Library Reference: module-library-reference.md
       - 3. Flashing and Application Upload: flashing-application-upload.md
+      - 3.1. Factory Security Provisioning: security-provisioning.md
       - 4. GPIO Mapping (Hardware-Software): gpio-mapping.md
       - 5. Advanced NB-IoT Modem Guide: nbiot-modem-guide.md
       - 6. Advanced LoRaWAN Modem Guide: lorawan-modem-guide.md

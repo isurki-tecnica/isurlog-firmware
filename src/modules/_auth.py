@@ -18,6 +18,7 @@ import uselect
 
 # Constants
 AUTH_FILE = 'auth'
+STATIC_CONFIG_FILE = 'config/static_config.json'  # must match ConfigManager's static_config_path
 BLOCK_SIZE = 16
 NULL_BYTE = b'\x00'
 
@@ -61,10 +62,27 @@ def get_encrypted_pin_secret():
     
 ENCRYPTED_SECRET = get_encrypted_pin_secret()
 
+def _is_unprovisioned():
+    """True only on a blank device: no static config uploaded yet (factory state)."""
+    try:
+        stat(STATIC_CONFIG_FILE)
+        return False
+    except OSError:
+        return True
+
 def run_authentication():
     if ENCRYPTED_SECRET is None:
-        print("Error: PIN not defined. Access granted (Skip).")
-        return
+        if _is_unprovisioned():
+            # Freshly flashed board with an empty filesystem: there is no
+            # application, configuration or credential on it yet, and the
+            # console is how the factory uploads them (including the PIN).
+            print(f"[ISURLOG] Device not provisioned (no {STATIC_CONFIG_FILE}). Console open for factory provisioning.")
+            return
+        # Configuration present but no PIN (missing, or config unreadable):
+        # never fall back to an open console.
+        print("Error: PIN not defined. Console access denied.")
+        time.sleep(1)
+        machine.reset()
 
     # Try to restore existing session
     try:

@@ -286,7 +286,8 @@ class ConfigManager:
         try:
             final_value = converter(value) if converter else value
         except (ValueError, IndexError, TypeError) as e:
-            utils.log_error(f"Invalid value {value} for {config_type}: {e}")
+            masked = utils.mask_entry({'name': config_type, 'value': value})
+            utils.log_error(f"Invalid value {masked['value']} for {config_type}: {type(e).__name__}")
             return None
 
         # Use a copy to avoid modifying the config directly before success
@@ -306,13 +307,13 @@ class ConfigManager:
         temp_config = self.dynamic_config
         
         for entry in decoded_data:
-            utils.log_info(f"Applying entry: {entry}")
+            utils.log_info(f"Applying entry: {utils.mask_entry(entry)}")
             
             # Apply update to the temporary config object
             updated_config = self.apply_single_update(entry['channel'], entry['name'], entry['value'])
             
             if updated_config is None:
-                utils.log_error(f"Failed to apply decoded data to config: {entry}")
+                utils.log_error(f"Failed to apply decoded data to config: {utils.mask_entry(entry)}")
                 # Optional: Decide if you want to stop on first error or continue
                 # return # Stop on first error
                 continue # Continue with next entry
@@ -322,7 +323,7 @@ class ConfigManager:
             utils.log_info(f"Configuration updated successfully for {entry['name']}")
             
         # Save the final configuration only once after all updates are applied
-        utils.log_info(f"Final dynamic config to be saved: {self.get_dynamic()}")
+        utils.log_info(f"Final dynamic config to be saved: {utils.mask_config(self.get_dynamic())}")
         self.save_dynamic_config_pretty()
 
     def save_dynamic_config(self):

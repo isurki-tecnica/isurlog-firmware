@@ -30,8 +30,9 @@ _secrets = {}
 _modified = False
 _path = None
 
-# Global variable to store the dynamic PIN
-_fixed_pin = 123456 
+# Global variable to store the dynamic PIN. No default: it must be set with
+# set_fixed_pin() from the per-device PIN, otherwise passkey requests are refused.
+_fixed_pin = None
 
 def set_fixed_pin(pin):
     """Update the global PIN used for BLE authentication."""
@@ -146,6 +147,11 @@ def _security_irq(event, data):
         # This PIN should be retrieved from your static_config.json in production
         # Remember: It must be a 6-digit integer
         current_pin = _fixed_pin
+
+        if current_pin is None:
+            # No PIN configured: do not answer, so pairing fails/times out.
+            log_warn("BLE Security: no PIN configured, passkey request refused")
+            return
 
         if action == _PASSKEY_ACTION_DISP:
             # The ESP32 acts as a display: shows this PIN to the central device (smartphone)

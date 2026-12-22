@@ -26,13 +26,39 @@ except NameError:
     class ConnectionAbortedError(Exception):
         pass
 
+# MQTT uses TLS only on this port and with communications.mqtt.sec_tag set in
+# dynamic_config.json: the modem security tag under which the broker CA was
+# stored with AT%CMNG (see docs-site/docs/security-provisioning.md).
+MQTT_TLS_PORT = 8883
+
 def _mask_credentials(command):
-    # AT#XMQTTCON=1,"<user>","<passwd>","<url>",<port>: url/port are split from the right so commas inside user/passwd can't leak.
+    # AT#XMQTTCON=1,"<user>","<passwd>","<url>",<port>[,<sec_tag>]: url/port/sec_tag are split from the right so commas inside user/passwd can't leak.
     if command.startswith("AT#XMQTTCON=1,"):
         head = command.split(",", 1)[0]
-        tail = command.rsplit(",", 2)[-2:]
+        tail = command.rsplit(",", 3)[-3:]
+        if not tail[1].isdigit():  # No sec_tag: tail is <passwd>,<url>,<port>
+            tail = tail[1:]
         return head + ',"***","***",' + ",".join(tail)
+    # Position sent with the vandalism alarm, and output of the remote console.
+    if command.startswith("AT#XMQTTPUB="):
+        parts = command.split('"', 3)
+        if len(parts) == 4 and ("/alarms/" in parts[1] or "/repl_out/" in parts[1]):
+            msg_len = len(parts[3].rsplit('"', 1)[0])
+            return f'AT#XMQTTPUB="{parts[1]}",<{msg_len} chars>'
+    if command.startswith("AT%LOCATION=2,"):
+        return "AT%LOCATION=2,***"
     return command
+
+def _mask_response(response):
+    """Hides the GPS position and stray pieces of a hex downlink in the modem's lines."""
+    lines = []
+    for line in response.split("\r\n"):
+        if line.startswith("#XGPS:") and line.count(",") >= 2:
+            line = "#XGPS: *** (position)"
+        elif utils.is_long_hex(line):
+            line = f"<{len(line)} chars>"
+        lines.append(line)
+    return "\r\n".join(lines)
 
 class NBIoT:
     def __init__(self, uart_id, tx_pin, rx_pin, baudrate=9600, timeout=1000):
@@ -87,7 +113,7 @@ class NBIoT:
         response = await self._wait_for_response(expected_response, timeout)
 
         if response:
-            utils.log_debug(f"Received response: {response}")
+            utils.log_debug(f"Received response: {_mask_response(response)}")
         else:
             utils.log_error(f"Timeout waiting for response to AT command: {_mask_credentials(command)}")
         return response
@@ -171,7 +197,7 @@ class NBIoT:
         self._pending_msg = None
         topic = topic.decode("utf-8", "ignore")
         message = message.decode("utf-8", "ignore")
-        utils.log_info(f"URC MQTT Message Received - Topic: {topic}, Message: {message}")
+        utils.log_info(f"URC MQTT Message Received - Topic: {topic}, Message: {utils.mask_downlink(message)}")
         self.received_messages.append({'topic': topic, 'message': message})
         return True
 
@@ -224,7 +250,7 @@ class NBIoT:
                 if expected_response in full_response_text:
                     return full_response_text
             else:
-                utils.log_debug(f"Discarding stale UART line: {line}")
+                utils.log_debug(f"Discarding stale UART line: {_mask_response(line)}")
 
     async def _wait_for_response(self, expected_response, timeout):
         """
@@ -254,7 +280,7 @@ class NBIoT:
             self._pending_msg = None
         if response_lines:
             received = "\r\n".join(response_lines)
-            utils.log_warning(f"Timeout waiting for '{expected_response}'. Received: {received}")
+            utils.log_warning(f"Timeout waiting for '{expected_response}'. Received: {_mask_response(received)}")
         return None
 
     async def poll_urcs(self, listen_ms=0):
@@ -377,7 +403,7 @@ class NBIoT:
                 
         except Exception as e:
             # Catch parsing errors to prevent crashing the main application loop
-            print(f"Error parsing GPS response: {e}")
+            print(f"Error parsing GPS response: {type(e).__name__}")
             
         return gps_data
     
@@ -414,7 +440,7 @@ class NBIoT:
             return False
                 
         gps_response = await self._wait_for_response("#XGPS", timeout=60000)
-        utils.log_info(f"GPS response: {gps_response}")
+        utils.log_info(f"GPS response: {_mask_response(gps_response) if gps_response else None}")
         
         if not await self.send_at_command_check("AT#XGPS=0"):
             utils.log_error("Failed to shutdown GPS stack.")
@@ -883,23 +909,37 @@ class NBIoT:
         utils.log_info("MQTT connection successfully configured.")
         return True
     
-    async def mqtt_connect(self, username, password, url, port):
+    async def mqtt_connect(self, username, password, url, port, sec_tag=None):
 
         """
-        Connect to the MQTT client.
+        Connect to the MQTT broker, over TLS if a sec_tag is configured and the
+        port is MQTT_TLS_PORT, or without encryption otherwise (devices deployed
+        before 2.0.8, with no CA in the modem).
+
+        The Serial LTE Modem enables TLS (with TLS_PEER_VERIFY_REQUIRED and the
+        broker hostname checked against its certificate) when it's given a sec_tag.
+        A failed TLS connection is never retried without TLS.
 
         Args:
             username: Indicates the MQTT client username.
             password: Indicates the MQTT client password in cleartext.
-            url: Indicates the MQTT broker hostname.
+            url: Indicates the MQTT broker hostname (with TLS, it must match the broker certificate).
             port: Indicates the MQTT broker port.
+            sec_tag: Modem security tag holding the broker CA certificate (provisioned
+                with AT%CMNG), or None if there isn't one.
 
         Returns:
             True if the connection was successful, False otherwise.
 
         """
 
-        if not await self.send_at_command_check(f'AT#XMQTTCON=1,"{username}","{password}","{url}",{port}', expected_response = "#XMQTTEVT: 0,0", retries=2, timeout = 30000):
+        command = f'AT#XMQTTCON=1,"{username}","{password}","{url}",{port}'
+        if sec_tag is not None and int(port) == MQTT_TLS_PORT:
+            command += f",{int(sec_tag)}"
+        else:
+            utils.log_warning(f"MQTT without TLS (port {port}, sec_tag {sec_tag}): TLS needs port {MQTT_TLS_PORT} and a sec_tag.")
+
+        if not await self.send_at_command_check(command, expected_response = "#XMQTTEVT: 0,0", retries=2, timeout = 30000):
             utils.log_error("Failed to configure MQTT connection.")
             return False
         
