@@ -10,7 +10,7 @@ A partir del firmware **2.0.8**, la configuración por defecto usa MQTT sobre TL
 
 ## 3.1.1 PIN propio de cada equipo
 
-Se debe fijar un `"pin"` único de 6 dígitos en `config/static_config.json` antes de cargar la carpeta `/app` ([3. Grabado del Firmware y Carga de la Aplicación](flashing-application-upload.md)). El PIN no puede ser un valor compartido entre equipos (no se debe usar el ejemplo `123456` del repositorio).
+Se debe fijar un `"pin"` único de 6 dígitos en `config/static_config.json` antes de cargar la carpeta `/app` ([3. Grabado del Firmware y Carga de la Aplicación](flashing-application-upload.md)). El PIN no puede ser un valor compartido entre equipos (la plantilla del repositorio no trae ninguno: `"pin": null`).
 
 * **Consola serie:** en un equipo en blanco (todavía sin `config/static_config.json` en el sistema de ficheros) la consola queda abierta para poder cargar la aplicación y la configuración. En cuanto existe `config/static_config.json`, la consola pide el PIN; si el fichero no tiene PIN (o no se puede leer) el acceso se **deniega** y el equipo se reinicia. La configuración con el PIN correcto debe cargarse en la misma sesión.
 * **BLE:** si no hay PIN configurado, el modo BLE no se inicia (ni anuncio ni emparejamiento).

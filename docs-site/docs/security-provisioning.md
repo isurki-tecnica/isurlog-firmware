@@ -10,7 +10,7 @@ From firmware **2.0.8**, the default configuration uses MQTT over TLS with the b
 
 ## 3.1.1 Per-device PIN
 
-Set a unique 6-digit `"pin"` in `config/static_config.json` before uploading the `/app` folder ([3. Flashing and Application Upload](flashing-application-upload.md)). The PIN must not be a value shared between devices (do not ship the `123456` example of the repository).
+Set a unique 6-digit `"pin"` in `config/static_config.json` before uploading the `/app` folder ([3. Flashing and Application Upload](flashing-application-upload.md)). The PIN must not be a value shared between devices (the repository template has none: `"pin": null`).
 
 * **Serial console:** on a blank device (no `config/static_config.json` on the filesystem yet) the console stays open so the application and configuration can be uploaded. As soon as `config/static_config.json` exists, the console asks for the PIN; if the file has no PIN (or cannot be read) access is **denied** and the device resets. Upload the configuration with the correct PIN in the same session.
 * **BLE:** if no PIN is configured, BLE mode is not started (no advertising, no pairing).
