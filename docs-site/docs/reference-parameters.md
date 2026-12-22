@@ -81,8 +81,8 @@ The fields shown depend on which communication module is fitted — NB-IoT/LTE-M
 
 ### MQTT (NB-IoT/LTE-M and Wi-Fi)
 
-* **Server (Servidor):** IP address or hostname of the MQTT broker. From firmware 2.0.8 MQTT always uses TLS and checks this name against the broker certificate, so use the hostname in the certificate.
-* **Port (Puerto):** MQTT broker port (TLS, 8883 by default). See [3.1 Factory Security Provisioning](security-provisioning.md) for the CA certificate each device needs.
+* **Server (Servidor):** IP address or hostname of the MQTT broker. With TLS (firmware 2.0.8 or later) this name is checked against the broker certificate, so use the hostname in the certificate.
+* **Port (Puerto):** MQTT broker port (8883 by default, with TLS). NB-IoT/LTE-M devices use TLS only with port 8883 and a `sec_tag` configured. See [3.1 Factory Security Provisioning](security-provisioning.md) for the CA certificate each device needs.
 * **Username (Usuario):** MQTT authentication username.
 * **Password (Contraseña):** MQTT authentication password.
 * **Topic:** Base MQTT topic the device publishes to.
