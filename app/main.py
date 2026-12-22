@@ -1250,7 +1250,7 @@ async def establish_network_connection(force_hard_reset=False, max_retry_connect
             utils.log_error("Failed to configure MQTT keep-alive - aborting before connect.")
             return False
 
-        if not await nb_iot_module.mqtt_connect(mqtt_config.get("user", ""), mqtt_config.get("passwd", ""), mqtt_config.get("ip", ""), mqtt_config.get("port", 8883), mqtt_config.get("sec_tag")):
+        if not await nb_iot_module.mqtt_connect(mqtt_config.get("user", ""), mqtt_config.get("passwd", ""), mqtt_config.get("ip", ""), mqtt_config.get("port", 1883), mqtt_config.get("sec_tag")):
             utils.log_error("Failed to establish MQTT Broker connection.")
             return False
 
@@ -1438,7 +1438,7 @@ async def run_telemetry_cycle():
                     
                     retry_attempt = 0
                     while not mqtt_connected and retry_attempt < max_retry_connection:
-                        await nb_iot_module.mqtt_connect(mqtt_config.get("user", ""), mqtt_config.get("passwd", ""), mqtt_config.get("ip", ""), mqtt_config.get("port", 8883), mqtt_config.get("sec_tag"))
+                        await nb_iot_module.mqtt_connect(mqtt_config.get("user", ""), mqtt_config.get("passwd", ""), mqtt_config.get("ip", ""), mqtt_config.get("port", 1883), mqtt_config.get("sec_tag"))
                         mqtt_connected = await nb_iot_module.mqtt_check_connection()
                         retry_attempt += 1
                         if not mqtt_connected:
@@ -1692,7 +1692,7 @@ async def _theft_alert_nbiot(nb_iot_module, ser_num):
         if not await nb_iot_module.mqtt_configure(ser_num, get_mqtt_keep_alive(), 0):
             utils.log_error("Failed to configure MQTT keep-alive - aborting theft alert publish.")
             return
-        if await nb_iot_module.mqtt_connect(mqtt_config.get("user", ""), mqtt_config.get("passwd", ""), mqtt_config.get("ip", ""), mqtt_config.get("port", 8883), mqtt_config.get("sec_tag")):
+        if await nb_iot_module.mqtt_connect(mqtt_config.get("user", ""), mqtt_config.get("passwd", ""), mqtt_config.get("ip", ""), mqtt_config.get("port", 1883), mqtt_config.get("sec_tag")):
             base_topic = mqtt_config.get("base_topic", "isurlog")
             if gps_data != []:
                 lat = gps_data[0]
@@ -1706,7 +1706,7 @@ def process_ble_command(received_bytes):
     Processes commands received via BLE.
     It converts bytes to a hex string, decodes it, and applies the configuration.
     """
-    utils.log_info(f"BLE command received (raw bytes): {repr(received_bytes)}")
+    utils.log_info(f"BLE command received: {utils.mask_downlink(received_bytes)}")
     
     
     if b"SD" in received_bytes or b"EV" in received_bytes: #DIGITAL OUTPUT CONTROL  (SSR or LATCHING VALVE)
@@ -1719,7 +1719,6 @@ def process_ble_command(received_bytes):
         try:
             # 1. Convert the received bytes to a hexadecimal string
             hex_payload = binascii.hexlify(received_bytes).decode('ascii')
-            utils.log_info(f"Payload converted to hex: '{hex_payload}'")
             decoded_message = encoder.decode(hex_payload.upper())
 
             # 2. Call the function from your ConfigUpdater module to do the work

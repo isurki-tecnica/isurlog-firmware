@@ -54,12 +54,12 @@ def is_manual_command(text):
 def apply_config(hex_text):
     """Decodes an LPP hex downlink and applies it as a new configuration.
     Return Downlink ID if present"""
-    utils.log_info(f"New downlink: {hex_text}")
+    utils.log_info(f"New downlink: {utils.mask_downlink(hex_text)}")
     decoded_downlink = encoder.decode(hex_text)
     downlink_id = next((item['value'] for item in decoded_downlink if item.get('channel') == 0 and item.get('name') == 'setDownlinkID'), None)
     if downlink_id is not None:
         decoded_downlink = [item for item in decoded_downlink if not (item.get('channel') == 0 and item.get('name') == 'setDownlinkID')]
-    utils.log_info(f"Decoded downlink: {decoded_downlink}")
+    utils.log_info(f"Decoded downlink: {[utils.mask_entry(item) for item in decoded_downlink]}")
     config_manager.apply_conf_update(decoded_downlink)
     return downlink_id
 
@@ -200,7 +200,7 @@ async def process_wifi_downlinks(mqtt_client, rtc_memory, wdt, ser_num, base_top
     downlink_IDs = []
     
     received_mqtt_messages = mqtt_client.check_msg()
-    utils.log_info(f"Received MQTT messages: {received_mqtt_messages}")
+    utils.log_info(f"Received MQTT messages: {len(received_mqtt_messages or [])}")
     if not received_mqtt_messages:
         return
 
@@ -208,7 +208,7 @@ async def process_wifi_downlinks(mqtt_client, rtc_memory, wdt, ser_num, base_top
     for topic, msg in received_mqtt_messages:
         msg = msg.decode('utf-8')
         utils.log_info(f"Processing message on topic: {topic}")
-        utils.log_info(f"Message content: {msg}")
+        utils.log_info(f"Message content: {utils.mask_downlink(msg)}")
 
         if msg == "Wake":
             pass

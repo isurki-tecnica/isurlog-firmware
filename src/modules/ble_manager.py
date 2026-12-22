@@ -160,7 +160,7 @@ class BLEManager:
                     utils.log_warning("Rejected command from unencrypted link")
                     continue
 
-                utils.log_info(f"BLE command: {data}")
+                utils.log_info(f"BLE command: {len(data)} bytes")
 
                 if self.command_callback:
                     self.command_callback(data)

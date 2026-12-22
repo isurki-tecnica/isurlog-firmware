@@ -351,7 +351,6 @@ class IsurlogLPPEncoder:
 
                     # Conversión del valor
                     value_int = int(value_hex, 16)
-                    utils.log_info(f"Decoded data 0: {value_int}")
                     
                     if sensor_info['signed']:  #Comprobar si es signed
                         # Convertir a entero con signo (complemento a 2)
@@ -365,10 +364,10 @@ class IsurlogLPPEncoder:
                     value_final = value_int
 
                 data.append({'channel': channel, 'name': sensor_type, 'value': value_final})
-                utils.log_info(f"Decoded data: {data}")
+                utils.log_info(f"Decoded data: {utils.mask_entry(data[-1])}")
                 
             except Exception as e:
-                utils.log_error(f"Error decoding payload at index {i} -->{payload[i:i+2]} error:{e}")
+                utils.log_error(f"Error decoding payload at index {i} error: {type(e).__name__}")
                 break #Break
 
         return data

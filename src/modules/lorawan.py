@@ -14,6 +14,26 @@ import json
 import asyncio
 from modules.config_manager import config_manager
 
+def _mask_at(text):
+    """
+    Hides the AppKey and the downlink data in the commands sent to the RAK3172
+    and in its responses. A hex downlink may be a configuration with credentials.
+    """
+    lines = []
+    for line in text.split("\r\n"):
+        if line.startswith("AT+APPKEY="):
+            line = "AT+APPKEY=***"
+        elif line.startswith("+EVT:RX"):
+            head, _, data = line.rpartition(":")
+            line = f"{head}:<{len(data)} chars>"
+        elif "DATA:" in line:
+            head, data = line.split("DATA:", 1)
+            line = f"{head}DATA:<{len(data)} chars>"
+        elif utils.is_long_hex(line, 32):
+            line = f"<{len(line)} chars>"
+        lines.append(line)
+    return "\r\n".join(lines)
+
 class LoRaWAN:
     def __init__(self, uart_id, tx_pin, rx_pin, baudrate=9600, timeout=1000):
         """
@@ -46,14 +66,14 @@ class LoRaWAN:
             The response string from the module, or None if a timeout occurs.
         """
         self.uart.write(command + "\r\n")
-        utils.log_debug(f"Sent AT command: {command}")
+        utils.log_debug(f"Sent AT command: {_mask_at(command)}")
 
         response = await self._wait_for_response(expected_response, timeout, wait_full_timeout = wait_full_timeout)
 
         if response:
-            utils.log_debug(f"Received response: {response}")
+            utils.log_debug(f"Received response: {_mask_at(response)}")
         else:
-            utils.log_error(f"Timeout waiting for response to AT command: {command}")
+            utils.log_error(f"Timeout waiting for response to AT command: {_mask_at(command)}")
         return response
     
     async def send_at_command_check(self, command, expected_response="OK", timeout=2000, retries=3):
@@ -75,7 +95,7 @@ class LoRaWAN:
                 return True
             utils.log_warning(f"AT command failed, retrying ({i+1}/{retries})...")
             await asyncio.sleep_ms(1000)  # Wait before retrying
-        utils.log_error(f"AT command '{command}' failed after {retries} retries.")
+        utils.log_error(f"AT command '{_mask_at(command)}' failed after {retries} retries.")
         return False
     
     def _parse_rx_evt_urc(self, line):
@@ -94,7 +114,7 @@ class LoRaWAN:
                     #utils.log_info(f"URC Downlink detected - Port: {port}, Data: {payload}")
                     self.downlinks_queue.append({'port': port, 'data': payload.upper()})
                 else:
-                    utils.log_debug(f"URC RX Event without payload or incomplete: {line}")
+                    utils.log_debug(f"URC RX Event without payload or incomplete: {_mask_at(line)}")
             except Exception as e:
                 utils.log_error(f"Error parsing RX URC: {e}")
 
@@ -147,12 +167,12 @@ class LoRaWAN:
         # Timeout: Return what was accumulated if it contains the response, otherwise None
         full_response_text = "\r\n".join(response_lines)
         if expected_response in full_response_text:
-            print(full_response_text)
+            print(_mask_at(full_response_text))
             return full_response_text
         else:
             # Log what was received if it's not the expected response
             if response_lines:
-                 utils.log_warning(f"Timeout waiting for '{expected_response}'. Received: {full_response_text}")
+                 utils.log_warning(f"Timeout waiting for '{expected_response}'. Received: {_mask_at(full_response_text)}")
             return None
 
     async def set_network_mode(self, mode=1):
@@ -428,10 +448,10 @@ class LoRaWAN:
                     port = parts[1].split(':')[1]
                     data = parts[2].split(':')[1].strip()
                     
-                    utils.log_info(f"Buffered Downlink detected - Port: {port}, Data: {data}")
+                    utils.log_info(f"Buffered Downlink detected - Port: {port}, Data: <{len(data)} chars>")
                     self.downlinks_queue.append({'port': port, 'data': data.upper()})
                 except Exception as e:
-                    utils.log_error(f"Error parsing buffered downlink line '{line}': {e}")
+                    utils.log_error(f"Error parsing buffered downlink line '{_mask_at(line)}': {e}")
 
     async def has_downlinks(self):
         """Checks if there are any pending downlinks in the queue."""
