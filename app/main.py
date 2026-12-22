@@ -4,6 +4,7 @@ from modules.power_manager import pm
 from modules import utils
 from modules.config_manager import config_manager
 from modules import downlink_manager
+from modules import capture
 from lib.IsurlogLPP import IsurlogLPPEncoder
 from modules.rtc_memory import RTC_Memory
 from modules.eeprom_memory import EEPROM_Memory
@@ -34,6 +35,7 @@ mcp_digital_input = None  # DigitalInputMCP23008 wrapping the shared mcp, set at
 modem_type = None  # Set once in __main__ from static_config (doesn't change at runtime)
 battery_voltage = None
 modem_lock = asyncio.Lock()           # Serializes ALL modem access between concurrent tasks
+modem_kept_awake = False              # NB-IoT modem left awake by a fast capture (see modem_sleep_unless_capturing())
 encoder = IsurlogLPPEncoder()
 wake_up_sources = []
 AUTH_FILE = 'auth'
@@ -42,6 +44,11 @@ AUTH_FILE = 'auth'
 # rounds to allow (processing one publishes a config_ack, which can bring more in).
 LATE_DOWNLINK_LISTEN_MS = 500
 LATE_DOWNLINK_PASSES = 3
+# Fast capture (see modules/capture.py): pause after each Modbus read (read_all_sensors
+# keeps its 100 ms), and how often the publishing task may wake run_telemetry_cycle()
+# up when it finds MQTT down.
+CAPTURE_CHANNEL_PAUSE_MS = 20
+CAPTURE_MQTT_DOWN_TRIGGER_MS = 5 * 60 * 1000
 
 #Enable WDT
 
@@ -292,6 +299,65 @@ def should_resync_rtc():
         return False
     return rtc_memory.rtc_resync_due(pm.rtc.get_unix_time(), interval_h * 3600)
 
+def create_modbus_module(modbus_config):
+    """ModbusSensor on the RS485 port, set up from modbus_config (baudrate, parity, data/stop bits)."""
+    from modules import modbus_sensor
+    baudrate_map = {0: 9600, 1: 19200, 2: 38400, 3: 57600, 4: 115200, 5: 4800}
+    parity_map = {0: None, 1: 0, 2: 1}
+    return modbus_sensor.ModbusSensor(
+        baudrate=baudrate_map[modbus_config.get("baudrate", 0)],
+        data_bits=modbus_config.get("data_bits", 8),
+        parity=parity_map[modbus_config.get("parity", 0)],
+        stop_bits=modbus_config.get("stop_bits", 1)
+    )
+
+def read_modbus_channel(modbus_module, channel_config):
+    """
+    Reads one Modbus input and converts it (decimals, offset, invert, is_FP,
+    byte_order, long_int, fc). Shared by read_all_sensors() and the fast capture.
+    Returns (lpp_type, value) -- "addModbusGenericInput" for fc 1/2 or long_int,
+    "addModbusInput" otherwise -- or None if the read failed.
+    """
+    byte_order_map = {0: "ABCD", 1: "CDAB", 2: "BADC", 3: "DCBA"}
+    slave_addr = channel_config.get("slave_address")
+    register_addr = channel_config.get("register_address")
+    fc = channel_config.get("fc")
+    is_fp = channel_config.get("is_FP", False)
+    byte_order_index = channel_config.get("byte_order", 0)
+    # An unknown index is passed through as-is: modbus_sensor logs it and skips only this channel.
+    byte_order = byte_order_map.get(byte_order_index, byte_order_index)
+    number_of_decimals = 10**channel_config.get("number_of_decimals", 0)
+    offset = channel_config.get("offset", 0.0)
+    invert = channel_config.get("invert", False)
+    long_int = channel_config.get("long_int", False)
+
+    value = modbus_module.read_modbus_data(slave_addr, fc, register_addr, is_fp, byte_order)
+    if value is None:
+        return None
+
+    if not is_fp:
+        value = value[0]
+
+    # Apply offsets
+    if fc == 3 or fc == 4:
+        if invert:
+            value = offset - value/number_of_decimals
+        else:
+            value = value/number_of_decimals - offset
+
+    if fc == 1 or fc == 2 or long_int:
+        return "addModbusGenericInput", value
+    return "addModbusInput", value
+
+def capture_sample_value(lpp_type, value):
+    """
+    Value of a single captured sample, as read_all_sensors() would send it after
+    averaging one reading: generic inputs rounded to int, the rest as float.
+    """
+    if lpp_type == "addModbusGenericInput":
+        return int(round(value / 1, 0))
+    return (0.0 + value) / 1
+
 async def read_all_sensors(upload_mode, ble = False, n_loop = 1, n_seconds = 10, isurnode_enabled = False):
     
     global battery_voltage
@@ -310,6 +376,13 @@ async def read_all_sensors(upload_mode, ble = False, n_loop = 1, n_seconds = 10,
     num_modbus_enabled = sum(ch.get("enable", False) for ch in modbus_config.get("inputs", [])) if modbus_config else 0
     num_analog_enabled = sum(ch.get("enable", False) for ch in analog_config.get("inputs", [])) if analog_config else 0
     pt100_enabled = pt100_config and pt100_config.get("enable", False)
+
+    # Fast capture active: it owns the RS485 port and the sensor power. Skip Modbus
+    # here (a new ModbusSensor would reconfigure the UART in use, and averages would
+    # mix with the 1 Hz series) and leave VDC/5V/active_vdc alone.
+    capture_active = (not ble) and capture.is_active()
+    if capture_active:
+        num_modbus_enabled = 0
 
     # Battery measurement
     
@@ -368,9 +441,9 @@ async def read_all_sensors(upload_mode, ble = False, n_loop = 1, n_seconds = 10,
                     alarm_condition = True
 
     reg_on_t = time.time()
-    
-    if not ble:
-            
+
+    if not ble and not capture_active:
+
         if num_modbus_enabled > 0 or num_analog_enabled > 0 or pt100_enabled:
             pm.control_vdc(1)
             await asyncio.sleep_ms(250)
@@ -553,15 +626,7 @@ async def read_all_sensors(upload_mode, ble = False, n_loop = 1, n_seconds = 10,
             utils.log_info("Analog pre-acquisition delay finished.")
 
     if num_modbus_enabled > 0:
-        from modules import modbus_sensor
-        baudrate_map = {0: 9600, 1: 19200, 2: 38400, 3: 57600, 4: 115200, 5: 4800}
-        parity_map = {0: None, 1: 0, 2: 1}
-        modbus_module = modbus_sensor.ModbusSensor(
-            baudrate=baudrate_map[modbus_config.get("baudrate", 0)],
-            data_bits=modbus_config.get("data_bits", 8),
-            parity=parity_map[modbus_config.get("parity", 0)],
-            stop_bits=modbus_config.get("stop_bits", 1)
-        )
+        modbus_module = create_modbus_module(modbus_config)
         # Init dictionaries
         for ch_cfg in modbus_config.get("inputs", []):
             if ch_cfg.get("enable", False):
@@ -608,41 +673,20 @@ async def read_all_sensors(upload_mode, ble = False, n_loop = 1, n_seconds = 10,
 
         # --- Modbus Inputs ---
         if num_modbus_enabled > 0 and modbus_module:
-            byte_order_map = {0: "ABCD", 1: "CDAB", 2: "BADC", 3: "DCBA"}
             for channel_config in modbus_config["inputs"]:
                 if not channel_config.get("enable", False):
                     continue # Skip disabled channels
 
                 channel = channel_config.get("channel")
-                slave_addr = channel_config.get("slave_address")
-                register_addr = channel_config.get("register_address")
-                fc = channel_config.get("fc")
-                is_fp = channel_config.get("is_FP", False)
-                byte_order_index = channel_config.get("byte_order", 0)
-                # An unknown index is passed through as-is: modbus_sensor logs it and skips only this channel.
-                byte_order = byte_order_map.get(byte_order_index, byte_order_index)
-                number_of_decimals = 10**channel_config.get("number_of_decimals", 0)
-                offset = channel_config.get("offset", 0.0)
-                invert = channel_config.get("invert", False)
-                long_int = channel_config.get("long_int", False)
-                
-                value = modbus_module.read_modbus_data(slave_addr, fc, register_addr, is_fp, byte_order)
+                result = read_modbus_channel(modbus_module, channel_config)
                 await asyncio.sleep_ms(100)
 
-                if value is not None:
-                    if not is_fp:
-                        value = value[0]
-                    
-                    # Apply offsets
-                    if fc == 3 or fc == 4:
-                        if invert:
-                            value = offset - value/number_of_decimals   
-                        else:
-                            value = value/number_of_decimals - offset
-                    
+                if result is not None:
+                    lpp_type, value = result
+
                     utils.log_info(f"  Loop {loop_counter}: Modbus Ch {channel}: {value}")
 
-                    if fc == 1 or fc == 2 or long_int:
+                    if lpp_type == "addModbusGenericInput":
                         sum_modbus_generic[channel] += value
                         count_modbus_generic[channel] += 1
                     else:
@@ -689,7 +733,8 @@ async def read_all_sensors(upload_mode, ble = False, n_loop = 1, n_seconds = 10,
             await asyncio.sleep_ms(5000)
                 
                 
-    if (not ble) and (not isurnode_enabled):
+    # Checked again (not capture_active): a capture may have started during this reading.
+    if (not ble) and (not isurnode_enabled) and not capture.is_active():
         pm.control_vdc(0)
         pm.control_5v(0)
         if output_config.get("active_vdc", False):
@@ -1086,7 +1131,7 @@ async def read_isurnode_data(upload_mode, data, alarm_condition, ble = False):
                         modbus_module.write_register(slave_address, close_addr, 1)
                         await asyncio.sleep_ms(150) #Sleep 150ms, STM32L4 with MicroPython is slow.
 
-    if (not ble):
+    if (not ble) and not capture.is_active():  # A capture may have started meanwhile: it owns the sensor power
         pm.control_vdc(0)
         pm.control_5v(0)
         if output_config.get("active_vdc", False):
@@ -1127,7 +1172,11 @@ async def sensor_reading_task():
                 n_loop_cycles = latency_s//5 + 1
 
             data, alarm_condition = await read_all_sensors(upload_mode, n_loop=n_loop_cycles, n_seconds=loop_seconds, isurnode_enabled=isurnode_config.get("enable", False))
-            data, alarm_condition = await read_isurnode_data(upload_mode, data, alarm_condition)
+            if capture.is_active():
+                # Isurnode shares the RS485 port with the capture and waits for seconds.
+                utils.log_info("Fast capture active: Isurnode reading skipped.")
+            else:
+                data, alarm_condition = await read_isurnode_data(upload_mode, data, alarm_condition)
 
             if alarm_condition:
                 # Known as soon as this cycle's reading is done, well before
@@ -1493,7 +1542,7 @@ async def run_telemetry_cycle():
                     connection_ok.clear()
                     utils.log_error(f"[TASK: TELEMETRY] No cellular connection after {max_retry_connection} retries. Will retry on the next wake-up.")
                     
-                await nb_iot_module.sleep()
+                await modem_sleep_unless_capturing()
 
         elif modem_type == "wifi":
             
@@ -1652,8 +1701,18 @@ async def battery_sleep_governor():
         if read_sensor_idle.is_set() and telemetry_idle.is_set() and not modem_lock.locked():
             rollback.cancel() #We can cancel rollback protection if program reaches this point.
             continuous_mode = config_manager.get_dynamic("general").get("continuous_mode", False)
-            if not continuous_mode:
-                
+            # A fast capture (or its data still to be published) keeps the device awake.
+            if not continuous_mode and not capture.keeps_awake():
+
+                if modem_kept_awake and modem_type == "nb-iot":
+                    # The capture is over: the modem was left awake, put it to sleep first.
+                    try:
+                        async with modem_lock:
+                            await modem_sleep_unless_capturing()  # Clears modem_kept_awake first
+                    except Exception as e:
+                        utils.log_error(f"Could not put the modem to sleep after the capture: {e}")
+                    continue  # Check the conditions again
+
                 if status_led.is_enabled():
                     if (battery_voltage < 3600):
                         status_led.set_ulp_pattern(pulse_num=1, n_micro_pulses=20, delay_on=5, delay_off=20, inter_delay=500, wake_up_period=20)
@@ -1664,6 +1723,241 @@ async def battery_sleep_governor():
                 pm.go_to_sleep()
 
         await asyncio.sleep_ms(500)
+
+async def capture_power_on(modbus_config):
+    """Sensor power for the fast capture, turned on as read_all_sensors() does, then pre_acquisition."""
+    output_config = config_manager.get_dynamic("output_config") or {}
+    pm.control_vdc(1)
+    await asyncio.sleep_ms(250)
+    pm.control_5v(1)
+    if output_config.get("active_vdc", False):
+        pm.control_digital_output(1)
+    pre_acquisition_time = modbus_config.get("pre_acquisition", 0)
+    if pre_acquisition_time > 0:
+        utils.log_info(f"[TASK: CAPTURE] Modbus pre-acquisition delay: {pre_acquisition_time} ms")
+        await asyncio.sleep_ms(pre_acquisition_time)
+
+def capture_power_off():
+    """Turns the sensor power off as at the end of read_all_sensors()."""
+    output_config = config_manager.get_dynamic("output_config") or {}
+    pm.control_vdc(0)
+    pm.control_5v(0)
+    if output_config.get("active_vdc", False):
+        pm.control_digital_output(0)
+
+async def _run_capture():
+    """
+    Samples the active capture until it ends (end reached, STOP, memory full).
+    Fixed schedule on ticks_ms; timestamps t0 + k * period (see capture.SlotTimer).
+    """
+    st = capture.get_state()
+    modbus_config = config_manager.get_dynamic("modbus_config") or {}
+    channel_configs = capture.channel_configs(modbus_config)
+    channels = st["channels"]
+    if len(channel_configs) != len(channels):
+        utils.log_error(f"[TASK: CAPTURE] Channels {channels} are no longer all enabled in modbus_config: samples will count as misses.")
+
+    await capture_power_on(modbus_config)
+    modbus_module = create_modbus_module(modbus_config)
+    end = st["end"]
+    rec_size = st["rec_size"]
+    period = st["period"]
+    timer = capture.SlotTimer(period, pm.rtc.get_unix_time(), capture.last_ts(), time.ticks_ms())
+    utils.log_info(f"[TASK: CAPTURE] Sampling channels {channels} every {period} s until {end}.")
+
+    while capture.is_active():
+        if wdt:
+            wdt.feed()
+        wait_ms = timer.ms_to_slot(time.ticks_ms())
+        if wait_ms > 0:
+            await asyncio.sleep_ms(wait_ms)
+            continue  # Check again that it's still active
+
+        lost = timer.skip_lost(time.ticks_ms())
+        if lost:
+            capture.add_misses(lost, "late")
+            capture.log_limited("late", f"[TASK: CAPTURE] {lost} sample slot(s) lost, the device was busy for over {lost * period} s (misses_late={capture.get_state().get('misses_late', 0)}).")
+        if timer.rtc_check_due(time.ticks_ms()):
+            diff = timer.resync(pm.rtc.get_unix_time(), time.ticks_ms())
+            if diff:
+                utils.log_warning(f"[TASK: CAPTURE] Timestamps were {diff} s off the RTC, realigned.")
+
+        ts = timer.ts()
+        if ts >= end:
+            capture.finish("done")
+            break
+        if not timer.accept(ts):
+            timer.advance()  # RTC behind the last record: skip slots until it's past it
+            continue
+
+        read_start = time.ticks_ms()
+        items = []
+        for channel_config in channel_configs:
+            try:
+                result = read_modbus_channel(modbus_module, channel_config)
+                if result is not None:
+                    lpp_type, value = result
+                    items.append([channel_config.get("channel"), lpp_type, capture_sample_value(lpp_type, value)])
+            except Exception as e:
+                result = None
+                capture.log_limited("read", f"[TASK: CAPTURE] Modbus read error: {e}")
+            await asyncio.sleep_ms(CAPTURE_CHANNEL_PAUSE_MS)
+            if result is None:
+                failed_channel = channel_config.get("channel")
+                capture.log_limited("miss", f"[TASK: CAPTURE] Failed Modbus read on channel {failed_channel}, sample not stored.")
+                items = None
+                break
+        capture.note_read_ms(time.ticks_diff(time.ticks_ms(), read_start))
+        if not capture.is_active():
+            break  # Stopped while reading
+
+        record = capture.encode_record(encoder, ts, items, rec_size) if items else None
+        if record is None:
+            capture.add_misses(1, "read")
+        else:
+            capture.append(record)
+            timer.last_ts = ts
+        timer.advance()
+        if capture.pending_records() >= capture.FLUSH_EVERY:
+            capture.flush()  # Ends the capture as 'full' if the flash is full
+
+async def capture_sampling_task():
+    """
+    Fast capture sampling (see modules/capture.py). Waits on capture.sampling_event
+    while there's no active capture; turns the sensor power off when it ends.
+    """
+    while True:
+        if not capture.is_active():
+            await capture.sampling_event.wait()
+            capture.sampling_event.clear()
+            continue
+        try:
+            await _run_capture()
+        except Exception as e:
+            try:
+                capture.finish("error", reason=f"{e}")
+            except Exception as e2:
+                utils.log_error(f"[TASK: CAPTURE] Could not close the capture: {e2}")
+                capture.get_state()["state"] = "error"
+        capture_power_off()
+
+async def _capture_publish_acks(ack_topic):
+    """Publishes the queued capture acks (CAPTURE END/FULL, UPLOAD DONE). False if one failed."""
+    for text in capture.pending_acks():
+        if not await nb_iot_module.mqtt_publish(ack_topic, text):
+            utils.log_error(f"[TASK: CAPTURE] Could not publish '{text}', will retry.")
+            return False
+        capture.ack_published(text)
+    return True
+
+async def capture_publish_window(base_topic):
+    """
+    One publishing window of the fast capture. Must be called under modem_lock.
+    Same sequence as run_telemetry_cycle(): wake up (just an "AT" if it's already
+    awake), check MQTT (no reconnection from here), publish, process downlinks,
+    sleep only if the capture no longer keeps the device awake. Returns False if
+    MQTT was down.
+    """
+    await nb_iot_module.wake_up()
+    if not await nb_iot_module.mqtt_check_connection():
+        await modem_sleep_unless_capturing()
+        return False
+
+    ack_topic = f"{base_topic}/capture_ack/{ser_num}"
+    data_topic = f"{base_topic}/datos/{ser_num}"
+    changed = bool(capture.pending_acks())
+    ok = await _capture_publish_acks(ack_topic)
+    sent = 0
+    while ok and sent < capture.BACKLOG_MSGS_PER_WINDOW:
+        chunk = capture.next_chunk()
+        if chunk is None:
+            break
+        kind, first, n = chunk
+        utils.log_info(f"[TASK: CAPTURE] Publishing {n} record(s) from #{first} ({kind}).")
+        if not await nb_iot_module.mqtt_publish(data_topic, capture.chunk_hex(first, n)):
+            utils.log_error(f"[TASK: CAPTURE] Publish failed, record #{first} onwards will be retried.")
+            ok = False
+            break
+        capture.chunk_published(kind, first, n)
+        sent += 1
+        changed = True
+    if ok:
+        await _capture_publish_acks(ack_topic)  # UPLOAD DONE queued by this window
+    if changed and not capture.is_active():
+        capture.save_state()  # While active, the next flush saves it
+
+    # Downlinks that arrived meanwhile (CAPTURE STOP and the like), as at the end of run_telemetry_cycle().
+    poll_urcs = getattr(nb_iot_module, "poll_urcs", None)
+    if poll_urcs is None:
+        await downlink_manager.process_nbiot_downlinks(nb_iot_module, rtc_memory, wdt, ser_num, base_topic)
+    for _ in range(LATE_DOWNLINK_PASSES if poll_urcs else 0):
+        if not await poll_urcs(LATE_DOWNLINK_LISTEN_MS):
+            break
+        await downlink_manager.process_nbiot_downlinks(nb_iot_module, rtc_memory, wdt, ser_num, base_topic)
+
+    await modem_sleep_unless_capturing()
+    return True
+
+async def modem_sleep_unless_capturing():
+    """
+    Puts the NB-IoT modem to sleep (AT#XSLEEP=2) at the end of a modem session,
+    except while a fast capture keeps the device awake: then it stays awake
+    between publishing windows, since waking it up every 30 s costs ~2 s of AT
+    timeouts for nothing. Downlinks that arrive meanwhile wait in the UART
+    buffer until the next window. battery_sleep_governor() puts it to sleep
+    before the ESP32 deep sleeps. Must be called under modem_lock.
+    """
+    global modem_kept_awake
+    if capture.keeps_awake():
+        modem_kept_awake = True
+        return True
+    modem_kept_awake = False
+    return await nb_iot_module.sleep()
+
+async def capture_publish_task():
+    """
+    Publishes the fast capture every capture.PUBLISH_WINDOW_MS while it's active or
+    there's something left (records, CAPTURE UPLOAD, acks). Waits on
+    capture.publish_event otherwise. If MQTT is down it doesn't reconnect: it wakes
+    run_telemetry_cycle() up (at most every 5 min) and retries on the next window.
+    """
+    last_trigger = None
+    next_window = None
+    while True:
+        if modem_type != "nb-iot" or not (capture.is_active() or capture.has_publish_work()):
+            await capture.publish_event.wait()
+            capture.publish_event.clear()
+            next_window = None
+            continue
+
+        if next_window is None:
+            next_window = time.ticks_add(time.ticks_ms(), capture.PUBLISH_WINDOW_MS)
+        wait_ms = time.ticks_diff(next_window, time.ticks_ms())
+        if wait_ms > 0:
+            await asyncio.sleep_ms(wait_ms)
+        if time.ticks_diff(time.ticks_ms(), next_window) >= capture.PUBLISH_WINDOW_MS:
+            next_window = time.ticks_ms()  # Fell behind (e.g. waiting for the modem): no burst
+        next_window = time.ticks_add(next_window, capture.PUBLISH_WINDOW_MS)
+        if wdt:
+            wdt.feed()  # Nothing else feeds it while publishing after the capture ended
+        if not capture.has_publish_work():
+            continue
+
+        mqtt_up = True
+        try:
+            _, base_topic = get_mqtt_settings()
+            async with modem_lock:
+                mqtt_up = await capture_publish_window(base_topic)
+        except Exception as e:
+            utils.log_error(f"[TASK: CAPTURE] Publishing window failed: {e}")
+
+        if not mqtt_up:
+            now = time.ticks_ms()
+            if last_trigger is None or time.ticks_diff(now, last_trigger) >= CAPTURE_MQTT_DOWN_TRIGGER_MS:
+                last_trigger = now
+                _trigger_send_telemetry("capture publish: MQTT down")
+            else:
+                utils.log_info("[TASK: CAPTURE] MQTT down, retrying on the next window.")
 
 async def _theft_alert_nbiot(nb_iot_module, ser_num):
     """Sends a one-off GPS alarm over NB-IoT when the accelerometer confirms
@@ -1765,13 +2059,24 @@ async def main():
         
     wake_up_pin = config_manager.static_config.get("pinout", {}).get("nb-iot", {}).get("esp_wake_up", 35)
     telemetry_pin = Pin(wake_up_pin, Pin.IN)
-    telemetry_pin.irq(trigger=Pin.IRQ_RISING, handler=_telemetry_pin_isr)        
+    telemetry_pin.irq(trigger=Pin.IRQ_RISING, handler=_telemetry_pin_isr)
+
+    # Fast capture: resume an active one after a reset (or close it if its end has
+    # passed) and pick up what's left to publish.
+    try:
+        capture.set_clock(pm.rtc.get_unix_time)
+        if capture.resume_on_boot(pm.rtc.get_unix_time()) == "ended":
+            capture_power_off()
+    except Exception as e:
+        utils.log_error(f"Could not resume the fast capture state: {e}")
 
     tasks = [
         scheduled_telemetry_task(),
         sensor_reading_task(),
         battery_sleep_governor(),
         telemetry_trigger_task(),
+        capture_sampling_task(),
+        capture_publish_task(),
     ]
 
     await asyncio.gather(*tasks)

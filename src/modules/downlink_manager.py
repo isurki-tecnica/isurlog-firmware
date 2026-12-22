@@ -36,6 +36,7 @@ from modules.config_manager import config_manager
 from modules.power_manager import pm
 from lib.IsurlogLPP import IsurlogLPPEncoder
 from lib.ota import rollback
+from modules import capture
 import asyncio
 import time
 
@@ -126,8 +127,9 @@ def process_sd_ev_manual_command(command, rtc_memory, ble=False):
             modbus_module.write_register(slave_address, close_addr, 1)
             time.sleep_ms(150)  # STM32L4 with MicroPython is slow.
 
-        pm.control_vdc(0)
-        pm.control_5v(0)
+        if not capture.is_active():  # An active fast capture needs the sensor power on
+            pm.control_vdc(0)
+            pm.control_5v(0)
 
     rtc_memory.set_manual_ev_flag(True)
 
@@ -188,6 +190,23 @@ async def _handle_ota_update(text, nb_iot_module, wdt, ser_num, base_topic):
         utils.log_error("Failed to publish response")
 
 
+async def _handle_capture_command(text, nb_iot_module, ser_num, base_topic):
+    """'CAPTURE ...' commands (fast capture, see modules/capture.py). Only from NB-IoT downlinks."""
+    utils.log_info(f"Capture command: {text}")
+    ctx = {
+        "now": pm.rtc.get_unix_time(),
+        "modbus_config": config_manager.get_dynamic("modbus_config"),
+        "modem_type": config_manager.static_config.get("modem", "nb-iot"),
+    }
+    try:
+        reply = capture.handle_command(text, ctx)
+    except Exception as e:
+        reply = f"ERROR {e}"
+    utils.log_info(f"Capture command reply: {reply}")
+    if not await nb_iot_module.mqtt_publish(f"{base_topic}/capture_ack/{ser_num}", reply):
+        utils.log_error("Failed to publish the capture command reply.")
+
+
 # --------------------------------------------------------------------------
 # Transport functions, each with different conditions.
 # --------------------------------------------------------------------------
@@ -236,8 +255,8 @@ async def process_wifi_downlinks(mqtt_client, rtc_memory, wdt, ser_num, base_top
 
 async def process_nbiot_downlinks(nb_iot_module, rtc_memory, wdt, ser_num, base_topic):
     """
-    Commands supported by NB-IoT: Wake, REPL, SD/EV, update (OTA), or
-    config (hex LPP).
+    Commands supported by NB-IoT: Wake, REPL, CAPTURE (fast capture), SD/EV,
+    update (OTA), or config (hex LPP).
     """
     
     downlink_IDs = []
@@ -260,6 +279,9 @@ async def process_nbiot_downlinks(nb_iot_module, rtc_memory, wdt, ser_num, base_
                 config_manager.dynamic_config["communications"]["cellular_iot"].get("preference", 0),
                 config_manager.get_dynamic("communications").get("mqtt")
             )
+
+        elif msg.startswith("CAPTURE"):
+            await _handle_capture_command(msg, nb_iot_module, ser_num, base_topic)
 
         elif is_manual_command(msg):
             utils.log_info("Processing manual command...")
