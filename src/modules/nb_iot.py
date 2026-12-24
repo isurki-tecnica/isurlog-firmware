@@ -567,6 +567,13 @@ class NBIoT:
             else:
                 utils.log_info(f"RAI already set correctly ({current_mode_val}). Skipping.")
                 
+            # --- Request DNS servers with PCO instead of ePCO ---
+            # With ePCO some networks give no DNS server on NB-IoT, and the MQTT broker hostname can't be resolved.
+            # Set before attaching. Not fatal: a broker configured by IP address doesn't need DNS.
+
+            if not await self.send_at_command_check("AT%XEPCO=0"):
+                utils.log_warning("Failed to select PCO, the network may not provide DNS servers.")
+
             # --- Configure eDRX mode ---
             if edrx:
 
