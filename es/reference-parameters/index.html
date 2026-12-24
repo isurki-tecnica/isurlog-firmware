@@ -333,6 +333,61 @@
   
   
   
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2">
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📋 Información del Producto
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    📋 Información del Producto
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../technical-specifications/" class="md-nav__link">
         
@@ -350,6 +405,70 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../regulatory-compliance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conformidad Normativa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Seguridad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -1418,6 +1537,8 @@
       
         
       
+        
+      
     
     
     
@@ -1557,6 +1678,34 @@
     
   
     3. Grabado del Firmware y Carga de la Aplicación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-provisioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.1. Aprovisionamiento de Seguridad en Fábrica
   
 
     
@@ -2800,8 +2949,8 @@
 <p>Los campos mostrados dependen de qué módulo de comunicación esté instalado — NB-IoT/LTE-M, LoRaWAN o Wi-Fi.</p>
 <h3 id="mqtt-nb-iotlte-m-y-wi-fi">MQTT (NB-IoT/LTE-M y Wi-Fi)</h3>
 <ul>
-<li><strong>Servidor:</strong> dirección IP o nombre de host del broker MQTT.</li>
-<li><strong>Puerto:</strong> puerto del broker MQTT.</li>
+<li><strong>Servidor:</strong> dirección IP o nombre de host del broker MQTT. Con TLS (firmware 2.0.8 o posterior) este nombre se comprueba contra el certificado del broker, por lo que debe usarse el nombre de host del certificado.</li>
+<li><strong>Puerto:</strong> puerto del broker MQTT (8883 por defecto, con TLS). Los equipos NB-IoT/LTE-M solo usan TLS con el puerto 8883 y <code>sec_tag</code> configurado. Ver <a href="../security-provisioning/">3.1 Aprovisionamiento de Seguridad en Fábrica</a> para el certificado de CA que necesita cada equipo.</li>
 <li><strong>Usuario:</strong> nombre de usuario para la autenticación MQTT.</li>
 <li><strong>Contraseña:</strong> contraseña para la autenticación MQTT.</li>
 <li><strong>Topic:</strong> topic base de MQTT en el que publica el dispositivo.</li>

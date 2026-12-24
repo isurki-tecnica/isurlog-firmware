@@ -333,6 +333,61 @@
   
   
   
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2">
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📋 Información del Producto
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    📋 Información del Producto
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../technical-specifications/" class="md-nav__link">
         
@@ -350,6 +405,70 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../regulatory-compliance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conformidad Normativa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Seguridad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -976,6 +1095,8 @@
       
         
       
+        
+      
     
     
     
@@ -1278,6 +1399,34 @@
     
   
     3. Grabado del Firmware y Carga de la Aplicación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-provisioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.1. Aprovisionamiento de Seguridad en Fábrica
   
 
     
@@ -2272,7 +2421,7 @@
 <h3 id="core-arranque">Core / Arranque</h3>
 <p><strong><code>utils.py</code></strong></p>
 <ul>
-<li>Propósito: logging centralizado (<code>log_debug</code>, <code>log_info</code>, <code>log_warning</code>, <code>log_error</code>) controlado por <code>static_config.log_level</code>, además de <code>get_datetime_string()</code> / <code>save_data_to_file()</code>.</li>
+<li>Propósito: logging centralizado (<code>log_debug</code>, <code>log_info</code>, <code>log_warning</code>, <code>log_error</code>) controlado por <code>static_config.log_level</code>, además de <code>get_datetime_string()</code> / <code>save_data_to_file()</code>. Las credenciales y la posición GPS nunca deben aparecer en el log: usar <code>mask()</code>, <code>mask_config()</code>, <code>mask_entry()</code> o <code>mask_downlink()</code> al registrar configuración o mensajes recibidos.</li>
 <li>Depende de: nada (módulo base — importado por casi todos los demás).</li>
 <li>Configuración: <code>static_config.log_level</code>, resuelto desde <code>config_manager</code> en el primer uso (una importación diferida — <code>config_manager.py</code> importa <code>utils</code> a nivel de módulo, así que importar de vuelta en <code>utils</code> a nivel de módulo sería circular).</li>
 </ul>

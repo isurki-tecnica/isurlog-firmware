@@ -333,6 +333,61 @@
   
   
   
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2">
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📋 Product Information
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    📋 Product Information
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../technical-specifications/" class="md-nav__link">
         
@@ -350,6 +405,70 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../regulatory-compliance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Regulatory Compliance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -1418,6 +1537,8 @@
       
         
       
+        
+      
     
     
     
@@ -1557,6 +1678,34 @@
     
   
     3. Flashing and Application Upload
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-provisioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.1. Factory Security Provisioning
   
 
     
@@ -2800,8 +2949,8 @@
 <p>The fields shown depend on which communication module is fitted — NB-IoT/LTE-M, LoRaWAN, or Wi-Fi.</p>
 <h3 id="mqtt-nb-iotlte-m-and-wi-fi">MQTT (NB-IoT/LTE-M and Wi-Fi)</h3>
 <ul>
-<li><strong>Server (Servidor):</strong> IP address or hostname of the MQTT broker.</li>
-<li><strong>Port (Puerto):</strong> MQTT broker port.</li>
+<li><strong>Server (Servidor):</strong> IP address or hostname of the MQTT broker. With TLS (firmware 2.0.8 or later) this name is checked against the broker certificate, so use the hostname in the certificate.</li>
+<li><strong>Port (Puerto):</strong> MQTT broker port (8883 by default, with TLS). NB-IoT/LTE-M devices use TLS only with port 8883 and a <code>sec_tag</code> configured. See <a href="../security-provisioning/">3.1 Factory Security Provisioning</a> for the CA certificate each device needs.</li>
 <li><strong>Username (Usuario):</strong> MQTT authentication username.</li>
 <li><strong>Password (Contraseña):</strong> MQTT authentication password.</li>
 <li><strong>Topic:</strong> Base MQTT topic the device publishes to.</li>

@@ -13,7 +13,7 @@
         <link rel="prev" href="../module-library-reference/">
       
       
-        <link rel="next" href="../gpio-mapping/">
+        <link rel="next" href="../security-provisioning/">
       
       
         
@@ -333,6 +333,61 @@
   
   
   
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2">
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📋 Información del Producto
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    📋 Información del Producto
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../technical-specifications/" class="md-nav__link">
         
@@ -350,6 +405,70 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../regulatory-compliance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conformidad Normativa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Seguridad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -976,6 +1095,8 @@
       
         
       
+        
+      
     
     
     
@@ -1259,6 +1380,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-provisioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.1. Aprovisionamiento de Seguridad en Fábrica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -2114,6 +2263,10 @@
 </ol>
 <h2 id="33-carga-del-codigo-de-la-aplicacion-capa-2">3.3 Carga del Código de la Aplicación (Capa 2)</h2>
 <p>Después de grabar el <code>firmware.bin</code>, hay que subir los archivos de lógica de la aplicación de la carpeta <code>/app</code> al sistema de archivos del dispositivo.</p>
+<div class="admonition warning">
+<p class="admonition-title">Primero, el PIN</p>
+<p>Hay que sustituir <code>"pin": null</code> en <code>config/static_config.json</code> por un PIN de 6 dígitos <strong>antes</strong> de cargarlo. Sin PIN, el equipo rechaza la consola serie tras el siguiente reinicio y hay que borrar la flash para volver a entrar. Ver <a href="../security-provisioning/">3.1. Aprovisionamiento de Seguridad en Fábrica</a>.</p>
+</div>
 <p>Este proceso es más sencillo y <strong>no</strong> requiere la secuencia BOOT/RESET. Herramientas como <strong>Thonny</strong>, <strong>rshell</strong>, o los comandos estándar de MicroPython pueden usarse para copiar el contenido de la carpeta <code>/app</code> (incluyendo <code>main.py</code>, configuración y archivos auxiliares) en el sistema de archivos activo del ISURLOG, a través del conversor USB-UART.</p>
 <div class="admonition note">
 <p class="admonition-title">Consejo</p>
