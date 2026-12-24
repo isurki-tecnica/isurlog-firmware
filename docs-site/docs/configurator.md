@@ -98,7 +98,7 @@ Pick your options below — the total updates as you go. This only includes item
 
   <div class="cfg-card">
     <h3>Enclosure &amp; Mounting</h3>
-    <div class="cfg-row"><input type="checkbox" id="cfg-enclosure"><label for="cfg-enclosure">3D-printed enclosure (PETG, IP66)</label><span class="pr">€35</span></div>
+    <div class="cfg-row"><input type="checkbox" id="cfg-enclosure"><label for="cfg-enclosure">3D-printed enclosure (PETG, IP67)</label><span class="pr">€35</span></div>
     <div class="cfg-row"><input type="checkbox" id="cfg-dinrail"><label for="cfg-dinrail">DIN rail mount</label><span class="pr">€28</span></div>
     <div class="cfg-row"><input type="checkbox" id="cfg-pole"><label for="cfg-pole">Pole mount</label><span class="pr">€18</span></div>
     <div class="cfg-row"><input type="checkbox" id="cfg-er34615holder"><label for="cfg-er34615holder">ER34615 battery holder/adapter<span class="sub">Required to use Li-SOCl2 batteries</span></label><span class="pr">€20</span></div>
@@ -146,7 +146,7 @@ Pick your options below — the total updates as you go. This only includes item
     resin:    {label:"Resin potting", price:80}
   };
   var ADDONS = [
-    {id:"cfg-enclosure", label:"3D-printed enclosure (PETG, IP66)", price:35},
+    {id:"cfg-enclosure", label:"3D-printed enclosure (PETG, IP67)", price:35},
     {id:"cfg-dinrail", label:"DIN rail mount", price:28},
     {id:"cfg-pole", label:"Pole mount", price:18},
     {id:"cfg-er34615holder", label:"ER34615 battery holder/adapter", price:20},
@@ -244,7 +244,7 @@ Pick your options below — the total updates as you go. This only includes item
 
     var warnAntennaEl = document.getElementById("cfg-warn-antenna");
     if (extCheckbox.checked && document.getElementById("cfg-enclosure").checked){
-      warnAntennaEl.innerHTML = "<p>⚠️ Mounting the antenna outside the 3D-printed enclosure means drilling through it — this breaks its IP66 rating unless the passthrough is properly sealed.</p>";
+      warnAntennaEl.innerHTML = "<p>⚠️ Mounting the antenna outside the 3D-printed enclosure means drilling through it — this breaks its IP67 rating unless the passthrough is properly sealed.</p>";
       warnAntennaEl.classList.add("show");
     } else {
       warnAntennaEl.classList.remove("show");

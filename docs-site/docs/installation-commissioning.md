@@ -4,7 +4,7 @@ This section covers the physical installation, safety warnings, and the final po
 
 ## 4.1. Safety Warnings (Lithium Batteries)
 
-The ISURLOG is powered by lithium batteries. Manipulation, installation, and disposal must adhere to current European standards (Directive 2006/66/CE, Regulation (EU) 2019/1020).
+The ISURLOG is powered by lithium batteries. Manipulation, installation, and disposal must adhere to current European standards (Regulation (EU) 2023/1542 concerning batteries and waste batteries — see [Regulatory Compliance](regulatory-compliance.md#disposal-and-recycling)).
 
 !!! warning "Key Safety Instructions"
     * **Battery Type:** Use only the battery type and model specified by the manufacturer.
@@ -17,7 +17,7 @@ The ISURLOG is powered by lithium batteries. Manipulation, installation, and dis
 
 ## 4.2. Physical Mounting
 
-The ISURLOG's IP66 enclosure offers two methods for wall fixation.
+The ISURLOG's IP67 enclosure offers two methods for wall fixation.
 
 ### Standard Mounting
 
@@ -28,7 +28,7 @@ This method uses the four mounting holes provided inside the enclosure.
 
 ### External Mounting Accessories (Optional)
 
-Two accessories allow mounting and dismounting the ISURLOG without ever opening the IP66 enclosure, for simpler installation and maintenance:
+Two accessories allow mounting and dismounting the ISURLOG without ever opening the IP67 enclosure, for simpler installation and maintenance:
 
 1. **DIN rail mount** — attaches the ISURLOG to a DIN rail. Two variants are available:
     * Direct mounting onto a **standard DIN rail**.

@@ -29,7 +29,7 @@ Para más detalles sobre el encapsulado en resina, [contacta con Isurki](mailto:
 
 | Elemento | Desde Isurki | Consíguelo tú mismo |
 | :--- | :--- | :--- |
-| **Carcasa impresa en 3D** (PETG, IP66) | **€35** | [Imprímela tú](enclosure.md#25-imprimela-tu) |
+| **Carcasa impresa en 3D** (PETG, IP67) | **€35** | [Imprímela tú](enclosure.md#25-imprimela-tu) |
 | **Soporte de carril DIN** — directo, o mediante una pieza impresa en 3D independiente fijada a la pared | **€28** | [Imprímelo tú](enclosure.md#25-imprimela-tu) |
 | **Soporte de poste** | **€18** | [Imprímelo tú](enclosure.md#25-imprimela-tu) |
 | **Soporte/adaptador de baterías ER34615** — pequeña PCB que toma la alimentación de hasta 2 celdas ER34615 y la combina en una única salida que alimenta al ISURLOG. Necesario para usar [baterías Li-SOCl2](#14-baterias). | **€20** | 💬 En debate |
@@ -60,8 +60,8 @@ Si hace falta una antena externa de mayor ganancia, las antenas de arriba — qu
 | **Antena externa LoRaWAN** (SMA macho, 868 MHz) | **€10** | [RS Online — Antena de telemetría 868 MHz](https://es.rs-online.com/web/p/antenas-de-telemetria/2150982), o cualquier otra antena SMA de 868 MHz con impedancia de 50 Ω |
 | **Antena multibanda remota, cable de 5 m** — para NB-IoT/LTE-M y LoRaWAN. No se monta en la carcasa: se coloca lejos del ISURLOG, con su pequeña escuadra, y el cable de 5 m vuelve hasta el equipo. Tiene un conector SMA macho, así que se conecta al pigtail U.FL a SMA-hembra de arriba. | **€66** | [Siretta OSCAR1A/5M/SMAM/S/S/31](https://es.rs-online.com/web/p/antenas-multibanda/1248874) |
 
-!!! warning "Pierde la Protección IP66"
-    Montar la antena fuera de la [carcasa impresa en 3D](#12-carcasa-y-montaje) implica taladrarla para pasar el pigtail — esto rompe su protección **IP66** a menos que el paso quede correctamente sellado (por ejemplo, con un prensaestopas o un conector SMA de panel con junta).
+!!! warning "Pierde la Protección IP67"
+    Montar la antena fuera de la [carcasa impresa en 3D](#12-carcasa-y-montaje) implica taladrarla para pasar el pigtail — esto rompe su protección **IP67** a menos que el paso quede correctamente sellado (por ejemplo, con un prensaestopas o un conector SMA de panel con junta).
 
 ## 1.4 Baterías
 

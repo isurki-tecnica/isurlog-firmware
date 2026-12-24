@@ -8,10 +8,10 @@ A single-page reference for the ISURLOG's hardware specifications. For how to wi
 | :--- | :--- |
 | **Dimensions** | 144 × 145 × 80 mm |
 | **Weight** | ~540 g (without batteries or DIN mounting accessories) |
-| **Enclosure** | 3D-printed PETG, **IP66** |
+| **Enclosure** | 3D-printed PETG, **IP67** |
 | **Mounting** | Wall (125 × 125 mm hole pattern) or DIN rail — see [4.2. Physical Mounting](installation-commissioning.md#42-physical-mounting) |
-| **Operating temperature** | -20 °C to +60 °C |
-| **Certification** | CE. Designed following the requirements of the Cyber Resilience Act (CRA) |
+| **Operating temperature** | -20 °C to +50 °C |
+| **Certification** | CE (RED 2014/53/EU, including the cybersecurity requirements of EN 18031; RoHS) — see [Regulatory Compliance](regulatory-compliance.md). Designed following the requirements of the Cyber Resilience Act (CRA) — see [Security](security.md) |
 
 ## Power
 

@@ -169,9 +169,9 @@ El sensor magnético está ubicado en la **esquina inferior izquierda** de la pl
 
 *El sensor de efecto Hall, esquina inferior izquierda de la PCB.*
 
-!!! note "Nota para Carcasa IP66"
-    En los dataloggers ISURLOG equipados con carcasa IP66, **no es necesario abrir la carcasa** para la activación. El sensor está diseñado para accionarse desde el exterior, acercando un imán a la **parte inferior del panel lateral izquierdo** de la carcasa.
+!!! note "Nota para Carcasa IP67"
+    En los dataloggers ISURLOG equipados con carcasa IP67, **no es necesario abrir la carcasa** para la activación. El sensor está diseñado para accionarse desde el exterior, acercando un imán a la **parte inferior del panel lateral izquierdo** de la carcasa.
 
-![Activación del modo Bluetooth con un imán desde el exterior de una carcasa IP66](images/2-ip67-magnet-activation.jpg){width="238" height="270"}
+![Activación del modo Bluetooth con un imán desde el exterior de una carcasa IP67](images/2-ip67-magnet-activation.jpg){width="238" height="270"}
 
-*Activación del sensor Hall desde el exterior de una carcasa IP66.*
+*Activación del sensor Hall desde el exterior de una carcasa IP67.*

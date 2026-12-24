@@ -4,7 +4,7 @@ Esta sección cubre la instalación física, las advertencias de seguridad y la 
 
 ## 4.1. Advertencias de Seguridad (Baterías de Litio)
 
-El ISURLOG se alimenta con baterías de litio. Su manipulación, instalación y desecho deben ajustarse a la normativa europea vigente (Directiva 2006/66/CE, Reglamento (UE) 2019/1020).
+El ISURLOG se alimenta con baterías de litio. Su manipulación, instalación y desecho deben ajustarse a la normativa europea vigente (Reglamento (UE) 2023/1542 relativo a las pilas y baterías y sus residuos — ver [Conformidad Normativa](regulatory-compliance.md#desecho-y-reciclaje)).
 
 !!! warning "Instrucciones Clave de Seguridad"
     * **Tipo de batería:** usar únicamente el tipo y modelo de batería especificado por el fabricante.
@@ -17,7 +17,7 @@ El ISURLOG se alimenta con baterías de litio. Su manipulación, instalación y 
 
 ## 4.2. Montaje Físico
 
-La carcasa IP66 del ISURLOG ofrece dos métodos de fijación a pared.
+La carcasa IP67 del ISURLOG ofrece dos métodos de fijación a pared.
 
 ### Montaje Estándar
 
@@ -28,7 +28,7 @@ Este método utiliza los cuatro orificios de montaje previstos en el interior de
 
 ### Accesorios de Montaje Externo (Opcionales)
 
-Dos accesorios permiten montar y desmontar el ISURLOG sin necesidad de abrir nunca la carcasa IP66, simplificando la instalación y el mantenimiento:
+Dos accesorios permiten montar y desmontar el ISURLOG sin necesidad de abrir nunca la carcasa IP67, simplificando la instalación y el mantenimiento:
 
 1. **Soporte de carril DIN** — fija el ISURLOG a un carril DIN. Hay dos variantes disponibles:
     * Montaje directo sobre un **carril DIN estándar**.

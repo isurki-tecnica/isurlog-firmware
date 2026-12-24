@@ -8,10 +8,10 @@ Referencia de una sola página con las especificaciones de hardware del ISURLOG.
 | :--- | :--- |
 | **Dimensiones** | 144 × 145 × 80 mm |
 | **Peso** | ~540 g (sin baterías ni accesorios de montaje DIN) |
-| **Carcasa** | Impresa en 3D en PETG, **IP66** |
+| **Carcasa** | Impresa en 3D en PETG, **IP67** |
 | **Montaje** | Pared (patrón de agujeros 125 × 125 mm) o carril DIN — ver [4.2. Montaje Físico](installation-commissioning.md#42-montaje-fisico) |
-| **Temperatura de funcionamiento** | -20 °C a +60 °C |
-| **Certificación** | CE. Diseñado siguiendo los requisitos del Cyber Resilience Act (CRA) |
+| **Temperatura de funcionamiento** | -20 °C a +50 °C |
+| **Certificación** | CE (RED 2014/53/UE, incluidos los requisitos de ciberseguridad de EN 18031; RoHS) — ver [Conformidad Normativa](regulatory-compliance.md). Diseñado siguiendo los requisitos del Cyber Resilience Act (CRA) — ver [Seguridad](security.md) |
 
 ## Alimentación
 

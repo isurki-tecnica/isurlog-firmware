@@ -169,9 +169,9 @@ The magnetic sensor is positioned on the **lower left corner** of the PCB board,
 
 *The Hall effect sensor, lower left corner of the PCB.*
 
-!!! note "Note for IP66 Enclosure"
-    For ISURLOG dataloggers equipped with the IP66 enclosure, it is **not necessary to open the casing** for activation. The sensor is designed to be operated from the exterior by approaching a magnet to the **lower part of the left side panel** of the enclosure.
+!!! note "Note for IP67 Enclosure"
+    For ISURLOG dataloggers equipped with the IP67 enclosure, it is **not necessary to open the casing** for activation. The sensor is designed to be operated from the exterior by approaching a magnet to the **lower part of the left side panel** of the enclosure.
 
-![Activating Bluetooth mode with a magnet from outside an IP66 enclosure](images/2-ip67-magnet-activation.jpg){width="238" height="270"}
+![Activating Bluetooth mode with a magnet from outside an IP67 enclosure](images/2-ip67-magnet-activation.jpg){width="238" height="270"}
 
-*Activating the Hall sensor from outside an IP66 enclosure.*
+*Activating the Hall sensor from outside an IP67 enclosure.*

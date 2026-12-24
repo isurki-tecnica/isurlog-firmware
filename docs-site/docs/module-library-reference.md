@@ -45,7 +45,7 @@ This page complements **[2. Architecture Overview](architecture-overview.md)**: 
 
 **`utils.py`**
 
-- Purpose: centralized logging (`log_debug`, `log_info`, `log_warning`, `log_error`) gated by `static_config.log_level`, plus `get_datetime_string()` / `save_data_to_file()`.
+- Purpose: centralized logging (`log_debug`, `log_info`, `log_warning`, `log_error`) gated by `static_config.log_level`, plus `get_datetime_string()` / `save_data_to_file()`. Credentials and the GPS position must never be logged: use `mask()`, `mask_config()`, `mask_entry()` or `mask_downlink()` when logging configuration or received messages.
 - Depends on: nothing (base module — imported by nearly every other module).
 - Config: `static_config.log_level`, resolved from `config_manager` on first use (a deferred import — `config_manager.py` imports `utils` at module level, so importing back at `utils`' module level would be circular).
 

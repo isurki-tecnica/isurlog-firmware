@@ -98,7 +98,7 @@ Elige tus opciones abajo — el total se actualiza a medida que avanzas. Esto so
 
   <div class="cfg-card">
     <h3>Carcasa y Montaje</h3>
-    <div class="cfg-row"><input type="checkbox" id="cfg-enclosure"><label for="cfg-enclosure">Carcasa impresa en 3D (PETG, IP66)</label><span class="pr">€35</span></div>
+    <div class="cfg-row"><input type="checkbox" id="cfg-enclosure"><label for="cfg-enclosure">Carcasa impresa en 3D (PETG, IP67)</label><span class="pr">€35</span></div>
     <div class="cfg-row"><input type="checkbox" id="cfg-dinrail"><label for="cfg-dinrail">Soporte de carril DIN</label><span class="pr">€28</span></div>
     <div class="cfg-row"><input type="checkbox" id="cfg-pole"><label for="cfg-pole">Soporte de poste</label><span class="pr">€18</span></div>
     <div class="cfg-row"><input type="checkbox" id="cfg-er34615holder"><label for="cfg-er34615holder">Soporte/adaptador de baterías ER34615<span class="sub">Necesario para usar baterías Li-SOCl2</span></label><span class="pr">€20</span></div>
@@ -146,7 +146,7 @@ Elige tus opciones abajo — el total se actualiza a medida que avanzas. Esto so
     resin:    {label:"Encapsulado en resina", price:80}
   };
   var ADDONS = [
-    {id:"cfg-enclosure", label:"Carcasa impresa en 3D (PETG, IP66)", price:35},
+    {id:"cfg-enclosure", label:"Carcasa impresa en 3D (PETG, IP67)", price:35},
     {id:"cfg-dinrail", label:"Soporte de carril DIN", price:28},
     {id:"cfg-pole", label:"Soporte de poste", price:18},
     {id:"cfg-er34615holder", label:"Soporte/adaptador de baterías ER34615", price:20},
@@ -244,7 +244,7 @@ Elige tus opciones abajo — el total se actualiza a medida que avanzas. Esto so
 
     var warnAntennaEl = document.getElementById("cfg-warn-antenna");
     if (extCheckbox.checked && document.getElementById("cfg-enclosure").checked){
-      warnAntennaEl.innerHTML = "<p>⚠️ Montar la antena fuera de la carcasa impresa en 3D implica taladrarla — esto rompe su protección IP66 a menos que el paso quede correctamente sellado.</p>";
+      warnAntennaEl.innerHTML = "<p>⚠️ Montar la antena fuera de la carcasa impresa en 3D implica taladrarla — esto rompe su protección IP67 a menos que el paso quede correctamente sellado.</p>";
       warnAntennaEl.classList.add("show");
     } else {
       warnAntennaEl.classList.remove("show");

@@ -29,7 +29,7 @@ For more details on resin potting, [contact Isurki](mailto:tecnica@isurki.com).
 
 | Item | From Isurki | Bring your own |
 | :--- | :--- | :--- |
-| **3D-printed enclosure** (PETG, IP66) | **€35** | [Print it yourself](enclosure.md#25-print-it-yourself) |
+| **3D-printed enclosure** (PETG, IP67) | **€35** | [Print it yourself](enclosure.md#25-print-it-yourself) |
 | **DIN rail mount** — direct, or via a separate 3D-printed piece fixed to the wall | **€28** | [Print it yourself](enclosure.md#25-print-it-yourself) |
 | **Pole mount** | **€18** | [Print it yourself](enclosure.md#25-print-it-yourself) |
 | **ER34615 battery holder/adapter** — small PCB that takes power from up to 2 ER34615 cells and combines it into a single output feeding the ISURLOG. Required to use [Li-SOCl2 batteries](#14-batteries). | **€20** | 💬 In discussion |
@@ -60,8 +60,8 @@ If a higher-gain external antenna is needed, the antennas above — which mount 
 | **External LoRaWAN antenna** (SMA male, 868 MHz) | **€10** | [RS Online — 868 MHz telemetry antenna](https://es.rs-online.com/web/p/antenas-de-telemetria/2150982), or any other 868 MHz SMA antenna with 50 Ω impedance |
 | **Multiband remote antenna, 5 m cable** — for NB-IoT/LTE-M and LoRaWAN. It does not mount on the enclosure: it is placed away from the ISURLOG, on its small bracket, and the 5 m cable runs back to the unit. It has an SMA male connector, so it connects to the U.FL to SMA-female pigtail above. | **€66** | [Siretta OSCAR1A/5M/SMAM/S/S/31](https://es.rs-online.com/web/p/antenas-multibanda/1248874) |
 
-!!! warning "Breaks the IP66 Seal"
-    Mounting the antenna outside the [3D-printed enclosure](#12-enclosure-mounting) means drilling a hole through it for the pigtail — this breaks its **IP66** rating unless the passthrough is properly sealed (e.g. with a cable gland or a panel-mount SMA bulkhead connector and gasket).
+!!! warning "Breaks the IP67 Seal"
+    Mounting the antenna outside the [3D-printed enclosure](#12-enclosure-mounting) means drilling a hole through it for the pigtail — this breaks its **IP67** rating unless the passthrough is properly sealed (e.g. with a cable gland or a panel-mount SMA bulkhead connector and gasket).
 
 ## 1.4 Batteries
 
