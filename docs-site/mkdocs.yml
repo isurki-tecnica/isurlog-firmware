@@ -48,6 +48,7 @@ plugins:
           build: true
           nav_translations:
             Home: Inicio
+            "📋 Product Information": "📋 Información del Producto"
             Technical Specifications: Ficha Técnica
             Regulatory Compliance: Conformidad Normativa
             Security: Seguridad
@@ -96,9 +97,10 @@ plugins:
 
 nav:
   - Home: index.md
-  - Technical Specifications: technical-specifications.md
-  - Regulatory Compliance: regulatory-compliance.md
-  - Security: security.md
+  - 📋 Product Information:
+      - Technical Specifications: technical-specifications.md
+      - Regulatory Compliance: regulatory-compliance.md
+      - Security: security.md
   - 🛠️ Module A - Use and Hardware:
       - 1. Sensor Connections: sensor-connections.md
       - 2. Power Supply Methods: power-supply.md
