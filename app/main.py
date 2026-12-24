@@ -953,7 +953,7 @@ async def read_isurnode_data(upload_mode, data, alarm_condition, ble = False):
                 lpp_type, sensor_channel = SENSOR_MAP[sensor1_id]
                 
                 # Search for the sensor's value in the main 'data' list
-                sensor_value1 = None
+                sensor1_value = None
                 for item in data:
                     # item format is [channel, lpp_type_string, value]
                     if item[0] == sensor_channel and item[1] == lpp_type:
@@ -1000,7 +1000,7 @@ async def read_isurnode_data(upload_mode, data, alarm_condition, ble = False):
                             condition_results.append(False)
                         
                     if output_channel.get("high2_cond", False):
-                        if sensor1_value > output_channel.get("high2", 0):
+                        if sensor2_value > output_channel.get("high2", 0):
                             utils.log_warning(f"  - High condition 2 is TRUE.")
                             condition_results.append(True)
                         else:

@@ -20,5 +20,6 @@ Security changes for RED Delegated Regulation (EU) 2022/30 / EN 18031. Devices n
 
 ### Other
 
+- Isurnode digital outputs: the high condition of sensor 2 compared the value of sensor 1, and a missing sensor 1 value could reuse the one of another output.
 - NB-IoT/LTE-M: the modem requests DNS servers with PCO instead of ePCO (`AT%XEPCO=0`). With ePCO some networks gave none, and the broker hostname could not be resolved.
 - `src/modules/version.py` set to 2.0.8 (it still read 2.0.6 in the 2.0.7 tag).
