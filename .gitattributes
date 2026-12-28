@@ -29,3 +29,8 @@ ports/cc3200/hal/des.c -text
 ports/cc3200/hal/i2s.c -text
 ports/cc3200/hal/i2s.h -text
 ports/cc3200/version.h -text
+
+# Web assets of the docs site: binary, never convert line endings.
+*.glb binary
+*.mp4 binary
+*.webp binary
