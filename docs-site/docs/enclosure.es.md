@@ -115,10 +115,14 @@ Elige una pieza para inspeccionarla. Todas se pueden girar y ampliar.
     <figure><a class="glightbox" href="/enclosure/video/05-battery.mp4" data-type="video" data-title="Portapilas" data-desc-position="bottom"><video autoplay loop muted playsinline preload="metadata"><source src="/enclosure/video/05-battery.mp4" type="video/mp4"></video></a><figcaption><b>Portapilas</b></figcaption></figure>
     <figure><a class="glightbox" href="/enclosure/video/06-din.mp4" data-type="video" data-title="Soporte para carril DIN" data-desc-position="bottom"><video autoplay loop muted playsinline preload="metadata"><source src="/enclosure/video/06-din.mp4" type="video/mp4"></video></a><figcaption><b>Soporte para carril DIN</b></figcaption></figure>
     <figure><a class="glightbox" href="/enclosure/video/07-pole.mp4" data-type="video" data-title="Soporte de poste" data-desc-position="bottom"><video autoplay loop muted playsinline preload="metadata"><source src="/enclosure/video/07-pole.mp4" type="video/mp4"></video></a><figcaption><b>Soporte de poste</b></figcaption></figure>
+    <figure><a class="glightbox" href="/enclosure/video/10-solar-pole.mp4" data-type="video" data-title="Panel solar en poste" data-desc-position="bottom"><video autoplay loop muted playsinline preload="metadata"><source src="/enclosure/video/10-solar-pole.mp4" type="video/mp4"></video></a><figcaption><b>Panel solar en poste</b></figcaption></figure>
+    <figure><a class="glightbox" href="/enclosure/video/11-solar-din.mp4" data-type="video" data-title="Panel solar en carril DIN" data-desc-position="bottom"><video autoplay loop muted playsinline preload="metadata"><source src="/enclosure/video/11-solar-din.mp4" type="video/mp4"></video></a><figcaption><b>Panel solar en carril DIN</b></figcaption></figure>
   </div>
 </div>
 
 Haz clic en un vídeo para ampliarlo.
+
+**Panel solar (opcional).** Un soporte impreso va entre la caja y el soporte DIN o de poste, y sujeta el brazo de un [panel solar de 5 V](power-supply.md). Se monta con 4 tornillos M6 × 20. El panel debe quedar inclinado 30° o más respecto a la vertical; para abrir la tapa con el panel puesto, 45° o más. Este soporte todavía no está incluido en los archivos de MakerWorld.
 
 ## 2.4 Por qué una caja impresa
 

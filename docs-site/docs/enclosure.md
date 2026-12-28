@@ -115,10 +115,14 @@ Pick a piece to inspect it. Each one can be rotated and zoomed.
     <figure><a class="glightbox" href="/enclosure/video/05-battery.mp4" data-type="video" data-title="Battery holder" data-desc-position="bottom"><video autoplay loop muted playsinline preload="metadata"><source src="/enclosure/video/05-battery.mp4" type="video/mp4"></video></a><figcaption><b>Battery holder</b></figcaption></figure>
     <figure><a class="glightbox" href="/enclosure/video/06-din.mp4" data-type="video" data-title="DIN rail mount" data-desc-position="bottom"><video autoplay loop muted playsinline preload="metadata"><source src="/enclosure/video/06-din.mp4" type="video/mp4"></video></a><figcaption><b>DIN rail mount</b></figcaption></figure>
     <figure><a class="glightbox" href="/enclosure/video/07-pole.mp4" data-type="video" data-title="Pole mount" data-desc-position="bottom"><video autoplay loop muted playsinline preload="metadata"><source src="/enclosure/video/07-pole.mp4" type="video/mp4"></video></a><figcaption><b>Pole mount</b></figcaption></figure>
+    <figure><a class="glightbox" href="/enclosure/video/10-solar-pole.mp4" data-type="video" data-title="Solar panel on a pole" data-desc-position="bottom"><video autoplay loop muted playsinline preload="metadata"><source src="/enclosure/video/10-solar-pole.mp4" type="video/mp4"></video></a><figcaption><b>Solar panel on a pole</b></figcaption></figure>
+    <figure><a class="glightbox" href="/enclosure/video/11-solar-din.mp4" data-type="video" data-title="Solar panel on a DIN rail" data-desc-position="bottom"><video autoplay loop muted playsinline preload="metadata"><source src="/enclosure/video/11-solar-din.mp4" type="video/mp4"></video></a><figcaption><b>Solar panel on a DIN rail</b></figcaption></figure>
   </div>
 </div>
 
 Click a video to enlarge it.
+
+**Solar panel (optional).** A printed bracket goes between the enclosure and the DIN or pole mount, and holds the arm of a [5 V solar panel](power-supply.md). It is fitted with 4 M6 × 20 screws. The panel must be tilted 30° or more from vertical; to open the lid with the panel fitted, 45° or more. This bracket is not yet included in the MakerWorld files.
 
 ## 2.4 Why a printed enclosure
 
