@@ -2393,7 +2393,7 @@
       if (def.powered){
         adv.appendChild(makeField("Corriente", s.current, "mA", 5, 80, 1, function(v){ s.current = v; }));
         adv.appendChild(makeSelectField("Tensión", s.voltage, [9,12,18,24], "V", function(v){ s.voltage = v; }));
-        adv.appendChild(makeField("Tiempo de preadquisición", s.preAcq, "ms", 0, 20000, 50, function(v){ s.preAcq = v; }));
+        adv.appendChild(makeField("Tiempo de preadquisición", s.preAcq, "ms", 0, 20000, 100, function(v){ s.preAcq = v; }));
       } else {
         adv.appendChild(makeField("Corriente", s.current, "mA", 0.1, 50, 0.1, function(v){ s.current = v; }));
         adv.appendChild(makeField("Duración activa", s.duration, "ms", 5, 5000, 5, function(v){ s.duration = v; }));
