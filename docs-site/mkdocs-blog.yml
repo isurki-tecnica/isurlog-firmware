@@ -7,6 +7,8 @@ nav:
   - Home: https://docs.isurlog.isurki.com/
   - Blog: index.md
 
+copyright: '<a href="#__consent">Cookie settings</a>'
+
 theme:
   name: material
   custom_dir: overrides
@@ -53,6 +55,16 @@ markdown_extensions:
   - pymdownx.superfences
 
 extra:
+  scope: /
+  consent:
+    title: Cookies
+    description: >-
+      This site uses Google Analytics cookies to see which pages are visited
+      and improve the documentation. They are only enabled if accepted.
+    actions:
+      - accept
+      - reject
+      - manage
   homepage: https://docs.isurlog.isurki.com/
   analytics:
     provider: google

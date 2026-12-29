@@ -10,6 +10,8 @@ repo_name: isurki-tecnica/isurlog-firmware
 exclude_docs: |
   blog/**
 
+copyright: '<a href="#__consent">Cookie settings</a>'
+
 theme:
   name: material
   palette:
@@ -46,6 +48,17 @@ plugins:
         - locale: es
           name: Español
           build: true
+          copyright: '<a href="#__consent">Ajustes de cookies</a>'
+          extra:
+            consent:
+              title: Cookies
+              description: >-
+                Este sitio usa cookies de Google Analytics para conocer qué páginas
+                se consultan y mejorar la documentación. Solo se activan si se aceptan.
+              actions:
+                - accept
+                - reject
+                - manage
           nav_translations:
             Home: Inicio
             "📋 Product Information": "📋 Información del Producto"
@@ -159,6 +172,16 @@ markdown_extensions:
           format: !!python/name:pymdownx.superfences.fence_code_format
 
 extra:
+  scope: /
+  consent:
+    title: Cookies
+    description: >-
+      This site uses Google Analytics cookies to see which pages are visited
+      and improve the documentation. They are only enabled if accepted.
+    actions:
+      - accept
+      - reject
+      - manage
   analytics:
     provider: google
     property: G-639QHEW68F

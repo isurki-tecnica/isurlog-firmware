@@ -9,14 +9,6 @@ comments: true
 
 # Catching Legionella Risk Before It Becomes a Case: Hot-Water Temperature Control with a Single ISURLOG
 
-<!--
-  ESQUELETO DEL POST (borrador). Quitar `draft: true` para publicarlo.
-  Título provisional (hay alternativas pendientes de elegir). Estructura calcada de ntn-nrf9151-satellite-iot.md.
-  Los [TODO] son datos o texto pendientes.
-  Redacción: "ayuda a / aporta evidencia", nunca "evita la legionela" ni "garantiza el cumplimiento".
-  Cifras y normativa (límites de temperatura, frecuencia de controles): solo con la fuente enlazada y el texto delante.
--->
-
 ![Cover: the pilot installation, with the flow and temperature sensor on a hot-water pipe, the Isurnode with the Hunter valves, the ISURLOG in the false ceiling and the temperature chart](../images/legionella/portada.webp){width="700"}
 
 ## Why
@@ -217,20 +209,6 @@ This is a pilot, not a finished product, so it is worth being upfront about the 
 **A record that can be shown to an inspector.** RD 487/2022 asks for daily temperature checks and for the records to be kept for at least five years, preferably in electronic form. In the pilot, every 5-minute reading and the state of the valve is stored as a timestamped series that can be retrieved fully decoded through the [InfluxDB API](https://docs.isurlog.isurki.com/historical-data-influxdb/). It is documentation that helps show how the ring actually behaved; it does not replace the maintenance plan or the laboratory analysis.
 
 **A leak alert.** A flow alarm is configured with a high threshold of 30 l/min, and it is notified by email, Telegram or SMS like the temperature alarms. In the week shown above, on 4 December at around 03:10, the pilot recorded a single reading of about 41 l/min on the supply and about 38 l/min on the return, far above the usual peaks of up to about 25 l/min. With one reading every five minutes it is not possible to say what caused it: a flush, cleaning work or a leak. It is the kind of event those alarms exist for: it gets flagged, and someone can go and check.
-
-<!--
-  FUENTES Y VERIFICACIÓN (qué se leyó directamente y dónde):
-  - ECDC AER 2024 (PDF leído): 15 362 casos / 29 países / 3,4 por 100 000 (2023: 3,2; 2020: 8 432 casos, 1,9); 1 117 de 12 041 con desenlace conocido = 9 %;
-    España 2 164 casos, 4,5 por 100 000; FR+DE+IT+ES = 71 % con ~50 % de la población; fuente hallada en 5 de 31 brotes; "important cause of preventable morbidity and mortality in Europe".
-  - BOE RD 487/2022 consolidado (PDF leído): Anexo III I.A.7.f ("por encima de 50 ºC ... utilizando un equilibrado por temperatura"; 70 ºC); Anexo IV B.2 (control diario en depósitos finales ≥60 ºC y retorno ≥50 ºC; mensual en grifos, muestra rotatoria);
-    art. 8 (registros preferentemente informáticos, conservar ≥5 años); Anexo V Tabla 3 nota (2) ("preferentemente con lectura automática en continuo"). No exige medida continua.
-    Pendiente: confirmar que el texto consolidado vigente incluye el RD 614/2024 en esos apartados.
-    Ambigüedad: la frase de Anexo IV B.2 sugiere control diario también en el circuito de retorno, pero el texto no lo separa de forma explícita.
-  - van der Schee & Scheffer, CIB W062 2018 (PDF leído): ±2 K, escala de 2 °C con ranuras de 1 °C, 60,87 °C "quite a challenge", hotel de 29 bucles, 39 °C (−23 °C) a las 14:00, muestreo < 100 kve/l (= CFU/L), conclusiones. Es un caso de estudio (lo dicen los autores) y de un solo modelo de válvula.
-  - Caleffi ficha 01325, series 1161/1162 (PDF leído): 35–60 °C (DN15–20), calibración de fábrica 52 °C, "al bloquear la regulación se pierde la referencia de las temperaturas en el mando", termómetro cód. 116010 y vaina Ø10 mm; no declara tolerancia de temperatura (solo Kv mín ±20 %).
-  - CDC (resultado de búsqueda, NO leída la página completa): crece mejor 25–45 °C, puede crecer desde 20 °C; almacenar >60 °C y recircular >49 °C.
-  NO ENCONTRADO: ningún estudio independiente a gran escala que cuantifique deriva o desajuste de válvulas termostáticas de retorno. Lo de la cal y la deriva no se ha podido sostener con fuente; no se afirma en el texto.
--->
 
 ## Want to Run a Pilot?
 
