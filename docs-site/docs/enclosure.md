@@ -122,7 +122,7 @@ Pick a piece to inspect it. Each one can be rotated and zoomed.
 
 Click a video to enlarge it.
 
-**Solar panel (optional).** A printed bracket goes between the enclosure and the DIN or pole mount, and holds the arm of a [5 V solar panel](power-supply.md). It is fitted with 4 M6 × 20 screws. The panel must be tilted 30° or more from vertical; to open the lid with the panel fitted, 45° or more. This bracket is not yet included in the MakerWorld files.
+**Solar panel (optional).** A printed bracket goes between the enclosure and the DIN or pole mount, and holds the arm of a [5 V solar panel](power-supply.md). It is fitted with 4 M6 × 16 screws. The panel must be tilted 30° or more from vertical; to open the lid with the panel fitted, 45° or more. This bracket is not yet included in the MakerWorld files.
 
 ## 2.4 Why a printed enclosure
 

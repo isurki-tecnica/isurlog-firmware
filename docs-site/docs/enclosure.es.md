@@ -122,7 +122,7 @@ Elige una pieza para inspeccionarla. Todas se pueden girar y ampliar.
 
 Haz clic en un vídeo para ampliarlo.
 
-**Panel solar (opcional).** Un soporte impreso va entre la caja y el soporte DIN o de poste, y sujeta el brazo de un [panel solar de 5 V](power-supply.md). Se monta con 4 tornillos M6 × 20. El panel debe quedar inclinado 30° o más respecto a la vertical; para abrir la tapa con el panel puesto, 45° o más. Este soporte todavía no está incluido en los archivos de MakerWorld.
+**Panel solar (opcional).** Un soporte impreso va entre la caja y el soporte DIN o de poste, y sujeta el brazo de un [panel solar de 5 V](power-supply.md). Se monta con 4 tornillos M6 × 16. El panel debe quedar inclinado 30° o más respecto a la vertical; para abrir la tapa con el panel puesto, 45° o más. Este soporte todavía no está incluido en los archivos de MakerWorld.
 
 ## 2.4 Por qué una caja impresa
 
