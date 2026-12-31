@@ -5,6 +5,7 @@
 - **Low battery cutoff for Li-SOCl2 batteries**, which bypass the hardware one. With `"battery": {"type": "lisocl2", "cutoff_mv": 2600}` in `static_config.json`, a device that starts below the cutoff goes back to deep sleep for 6 hours, with the modem asleep, and resumes 200 mV above it. Devices without the `battery` block are not affected.
 - Status LED: the low battery pattern starts at 3200 mV instead of 3600 mV with Li-SOCl2 batteries.
 - NB-IoT/LTE-M: the network scan (`AT+COPS=?`) waits up to 6 minutes instead of 5.
+- Theft alert: the status LED pattern used after a confirmed alarm kept the ULP coprocessor running for hours, raising the deep sleep current until the next reset (only with the debug LED enabled).
 
 ## 2.0.8 - Unreleased
 

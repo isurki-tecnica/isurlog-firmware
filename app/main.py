@@ -1717,7 +1717,8 @@ def sleep_if_battery_cutoff():
         pm.control_digital_output(0)
 
     if status_led.is_enabled():
-        status_led.set_ulp_pattern(pulse_num=0, n_micro_pulses=20, delay_on=5, delay_off=20, inter_delay=5000, wake_up_period=10) #Disable status LED.
+        # Same pattern as a normal sleep with low battery
+        status_led.set_ulp_pattern(pulse_num=1, n_micro_pulses=20, delay_on=5, delay_off=20, inter_delay=500, wake_up_period=20)
 
     rollback.cancel()  # A new firmware that gets here works: don't roll it back
     pm.configure_magnet_wakeup()
@@ -1907,7 +1908,9 @@ if __name__ == "__main__":
             if theft_confirmed and modem_type == "nb-iot" and config_manager.static_config.get("isurreach", False):
                 
                 if status_led.is_enabled():
-                    status_led.set_ulp_pattern(pulse_num=0, n_micro_pulses=20, delay_on=5, delay_off=20, inter_delay=5000, wake_up_period=10) #Disable status LED.
+                    # Almost off: a single 5us flash every 10s. Never use pulse_num=0: the ULP
+                    # program would loop 65536 times (hours) without halting, drawing ~400uA more.
+                    status_led.set_ulp_pattern(pulse_num=1, n_micro_pulses=1, delay_on=5, delay_off=20, inter_delay=500, wake_up_period=10)
                     
                 init_nb_iot_module()
                 asyncio.run(_theft_alert_nbiot(nb_iot_module, ser_num))
