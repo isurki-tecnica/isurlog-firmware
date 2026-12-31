@@ -8,8 +8,81 @@
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 
+import time
 from machine import ADC, Pin
 from modules import utils
+from modules.config_manager import config_manager
+
+# Software cutoff for non-rechargeable Li-SOCl2 batteries, which bypass the
+# hardware one (DW01A). Configured in static_config.json:
+#   "battery": {"type": "lisocl2", "cutoff_mv": 2600}
+CUTOFF_DEFAULT_MV = 2600
+CUTOFF_MIN_MV = 2600        # The MAX17048 only works down to 2.5V
+CUTOFF_MAX_MV = 3300        # Above this, a healthy battery (3.6V) could be cut off
+CUTOFF_HYSTERESIS_MV = 200  # The battery recovers at rest: extra voltage required to resume
+CUTOFF_SLEEP_S = 6 * 3600   # Time between checks while cut off
+CUTOFF_READINGS = 3
+VALID_READING_MIN_MV = 1800 # The board can't run below this: a lower value is a bad reading
+
+def is_lisocl2():
+    """True if the device runs on non-rechargeable Li-SOCl2 batteries."""
+    return config_manager.get_static("battery", "type") == "lisocl2"
+
+def get_cutoff_mv():
+    """Configured cutoff voltage, or the default one if missing or out of range."""
+    cutoff = config_manager.get_static("battery", "cutoff_mv", default=CUTOFF_DEFAULT_MV)
+    if isinstance(cutoff, (int, float)) and CUTOFF_MIN_MV <= cutoff <= CUTOFF_MAX_MV:
+        return cutoff
+    utils.log_error(f"Invalid battery cutoff_mv: {cutoff}. Using {CUTOFF_DEFAULT_MV}mV.")
+    return CUTOFF_DEFAULT_MV
+
+def battery_cutoff_active(rtc_memory):
+    """
+    Decides at boot whether the battery is too low to run. Always False unless
+    the battery type is "lisocl2".
+
+    Only the MAX17048 is used: the ADC fallback pin (39) is a digital input on
+    current boards. Without a valid reading the previous state is kept, so a
+    fuel gauge failure never stops a device that was running.
+
+    Returns:
+        True if the device must go back to sleep, False otherwise.
+    """
+    if not is_lisocl2():
+        return False
+
+    was_cut_off = rtc_memory.get_battery_cutoff_flag()
+    threshold = get_cutoff_mv() + (CUTOFF_HYSTERESIS_MV if was_cut_off else 0)
+
+    from lib.max1704x import max1704x
+    gauge = max1704x()
+    voltage = None
+
+    # A single good reading is enough to run: a Li-SOCl2 cell can drop briefly
+    # after a long rest (passivation).
+    for i in range(CUTOFF_READINGS):
+        if i:
+            time.sleep_ms(500)
+        try:
+            reading = gauge.getVCell()
+        except OSError:
+            continue
+        if reading < VALID_READING_MIN_MV:
+            continue
+        voltage = reading if voltage is None else max(voltage, reading)
+        if voltage >= threshold:
+            break
+
+    if voltage is None:
+        utils.log_error("Battery cutoff: no valid voltage reading, keeping the previous state.")
+        return was_cut_off
+
+    cut_off = voltage < threshold
+    if cut_off != was_cut_off:
+        rtc_memory.set_battery_cutoff_flag(cut_off)
+    if cut_off:
+        utils.log_warning(f"Battery cutoff: {voltage:.0f}mV is below {threshold}mV.")
+    return cut_off
 
 class BatteryMonitor:
     """

@@ -600,7 +600,7 @@ class NBIoT:
             utils.log_info("Starting smart network selection...")
             is_connected = False
 
-            scan_response = await self.send_at_command('AT+COPS=?', timeout=300000)
+            scan_response = await self.send_at_command('AT+COPS=?', timeout=360000)
             
             if scan_response and "+COPS:" in scan_response:
                 

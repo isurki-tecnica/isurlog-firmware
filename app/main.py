@@ -8,6 +8,7 @@ from lib.IsurlogLPP import IsurlogLPPEncoder
 from modules.rtc_memory import RTC_Memory
 from modules.eeprom_memory import EEPROM_Memory
 from modules.led_manager import LEDManagerULP
+from modules import battery_monitor
 from lib.ota import rollback
 from lib.mcp4017 import MCP4017
 from modules.accel_manager import Accelerometer
@@ -350,7 +351,6 @@ async def read_all_sensors(upload_mode, ble = False, n_loop = 1, n_seconds = 10,
 
     else:
     
-        from modules import battery_monitor
         batt_monitor = battery_monitor.BatteryMonitor()
         battery_voltage = batt_monitor.read_voltage()
         Pin(39, Pin.IN, Pin.PULL_UP, hold=False)
@@ -1669,7 +1669,9 @@ async def battery_sleep_governor():
             if not continuous_mode:
                 
                 if status_led.is_enabled():
-                    if (battery_voltage < 3600):
+                    # 3600mV is the nominal voltage of a Li-SOCl2 battery
+                    low_battery_mv = 3200 if battery_monitor.is_lisocl2() else 3600
+                    if (battery_voltage < low_battery_mv):
                         status_led.set_ulp_pattern(pulse_num=1, n_micro_pulses=20, delay_on=5, delay_off=20, inter_delay=500, wake_up_period=20)
                     else:
                         status_led.set_ulp_pattern(pulse_num=1, n_micro_pulses=20, delay_on=5, delay_off=20, inter_delay=500,  wake_up_period=10)
@@ -1678,6 +1680,48 @@ async def battery_sleep_governor():
                 pm.go_to_sleep()
 
         await asyncio.sleep_ms(500)
+
+async def _sleep_modem():
+    """Leaves the modem asleep, as at the end of a telemetry cycle."""
+    if modem_type == "nb-iot":
+        init_nb_iot_module()
+        await nb_iot_module.wake_up()
+        await nb_iot_module.sleep()
+    elif modem_type == "lorawan":
+        init_lorawan_module()
+        await asyncio.sleep(1)  # Modem boot time
+        await lorawan_module.sleep()
+
+def sleep_if_battery_cutoff():
+    """
+    Li-SOCl2 batteries only: if the voltage is below the cutoff, goes straight
+    back to deep sleep. Only the timer and the magnet can wake the device up.
+    """
+    if not battery_monitor.battery_cutoff_active(rtc_memory):
+        return
+
+    # Same modem state as in a normal deep sleep: powered and asleep (it draws
+    # less than switched off). After a deep sleep it already is, unless this
+    # boot has used it.
+    Pin(EN_COM_MODULE, Pin.OUT, Pin.PULL_UP, value=1, hold=True)
+    if pm.wakeup_reason == "Power-on reset" or nb_iot_module is not None:
+        try:
+            asyncio.run(_sleep_modem())
+        except Exception as e:
+            utils.log_error(f"Battery cutoff: could not put the modem to sleep: {e}")
+
+    # BLE mode leaves the regulators on; the reading cycle that turns them off won't run
+    pm.control_vdc(0)
+    pm.control_5v(0)
+    if output_config.get("active_vdc", False):
+        pm.control_digital_output(0)
+
+    if status_led.is_enabled():
+        status_led.set_ulp_pattern(pulse_num=0, n_micro_pulses=20, delay_on=5, delay_off=20, inter_delay=5000, wake_up_period=10) #Disable status LED.
+
+    rollback.cancel()  # A new firmware that gets here works: don't roll it back
+    pm.configure_magnet_wakeup()
+    pm.go_to_sleep(battery_monitor.CUTOFF_SLEEP_S)
 
 async def _theft_alert_nbiot(nb_iot_module, ser_num):
     """Sends a one-off GPS alarm over NB-IoT when the accelerometer confirms
@@ -1837,6 +1881,10 @@ if __name__ == "__main__":
             
         status_led.set_ulp_pattern(pulse_num=1, n_micro_pulses=20, delay_on=5, delay_off=20, inter_delay=500, wake_up_period=2) #Set status_led blinking.
         
+    #Low battery cutoff (Li-SOCl2 only). With the magnet present, BLE mode comes first.
+    magnet_pin = Pin(MAGNET_WAKEUP_PIN_NUM, Pin.IN, Pin.PULL_UP)
+    if magnet_pin.value() == 1:
+        sleep_if_battery_cutoff()
         
     #Shared MCP23008: GP6/GP7 are the accelerometer's interrupt pins
     #(owned/configured by accel_manager.py), GP3/GP4/GP5 are plain digital
@@ -1884,7 +1932,6 @@ if __name__ == "__main__":
     if pot.exists():
         pot.set_mt3608_voltage(vdc_voltage)
     
-    magnet_pin = Pin(MAGNET_WAKEUP_PIN_NUM, Pin.IN, Pin.PULL_UP)
     #Is the magnet still around?
     if magnet_pin.value() == 0:
         
@@ -1901,6 +1948,7 @@ if __name__ == "__main__":
         asyncio.run(ble_mode_task())
         if modem_type != "wifi":
             pm.set_cpu_freq("low-power")
+        sleep_if_battery_cutoff()
         
     # --- NB-IoT/WiFi/LoRaWAN Setup and Logic ---
     en_com_module = Pin(EN_COM_MODULE, Pin.OUT, Pin.PULL_UP, value=1, hold=True)

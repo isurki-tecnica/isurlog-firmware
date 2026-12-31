@@ -29,6 +29,8 @@ class RTC_Memory:
         
         self.LAST_RTC_SYNC_ADDR = 11  # <-- NEW: 4 bytes, unix timestamp since last time sinc.
         
+        self.BATTERY_CUTOFF_FLAG_ADDR = 15  # 1 byte: low battery cutoff active (see battery_monitor.py)
+        
         self.PAYLOAD_START_ADDR = 16 # <-- MODIFIED: Payloads now start at byte 8 to leave space for counter and alarm flag (4+1+1+2 padding)
         self.PAYLOAD_SLOT_SIZE = max_payload_size
         
@@ -62,6 +64,19 @@ class RTC_Memory:
         buffer[self.ALARM_FLAG_ADDR] = 1 if status else 0
         self.rtc.memory(buffer)
         
+    def get_battery_cutoff_flag(self):
+        """True if the last boot went back to sleep because of the low battery cutoff."""
+        buffer = self.rtc.memory()
+        if len(buffer) <= self.BATTERY_CUTOFF_FLAG_ADDR:
+            return False
+        return buffer[self.BATTERY_CUTOFF_FLAG_ADDR] == 1
+
+    def set_battery_cutoff_flag(self, status: bool):
+        """Sets the low battery cutoff flag in RTC memory."""
+        buffer = self._get_buffer()
+        buffer[self.BATTERY_CUTOFF_FLAG_ADDR] = 1 if status else 0
+        self.rtc.memory(buffer)
+
     def get_last_rtc_sync(self):
         """Reads the unix timestamp of the last successful RTC sync. Returns 0 if never synced (or lost on power-on reset)."""
         buffer = self.rtc.memory()

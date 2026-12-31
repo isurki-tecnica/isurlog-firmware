@@ -380,17 +380,27 @@ class PowerManager:
             Pin(config_manager.static_config.get("pinout", {}).get("control", {}).get("en_vdc_pin", 25), Pin.OUT,  value=0)
             print("Regulator OFF.")
         
+    def configure_magnet_wakeup(self):
+        """
+        Enables the wakeup from deepsleep with the magnet, if configured.
+
+        Returns:
+            True if the magnetic wakeup is enabled, False otherwise.
+        """
+        if not config_manager.dynamic_config["general"].get("magnet_wakeup", False):
+            return False
+
+        magnet_pin = Pin(config_manager.static_config.get("pinout", {}).get("magnet_pin", 35), Pin.IN)
+        esp32.wake_on_ext0(pin = magnet_pin, level = esp32.WAKEUP_ALL_LOW)
+        utils.log_info(f"Magnetic wake-up is enabled.")
+        return True
+
     def configure_wakeup_sources(self, wake_up_sources):
     
         """
         Adds different pins for wakeup from deepsleep.
         """
-        if config_manager.dynamic_config["general"].get("magnet_wakeup", False): #Check if magnetic wakeup is enabled.
-            magnet_pin = Pin(config_manager.static_config.get("pinout", {}).get("magnet_pin", 35), Pin.IN)
-            esp32.wake_on_ext0(pin = magnet_pin, level = esp32.WAKEUP_ALL_LOW)
-            utils.log_info(f"Magnetic wake-up is enabled.")
-        
-        else:
+        if not self.configure_magnet_wakeup():
             digital_config = config_manager.get_dynamic("digital_config")
             if digital_config.get("enable", False) and digital_config.get("counter", True):
                 esp32.wake_on_ulp(True) #Enable the option to the ULP to wake up the ESP32
@@ -406,13 +416,16 @@ class PowerManager:
         esp32.wake_on_ext1(pins = wakeup_pins, level = esp32.WAKEUP_ANY_HIGH)
         utils.log_info(f"Configured wake-up sources: {wake_up_sources} --> WAKEUP_ANY_HIGH.")
         
-    def go_to_sleep(self):
+    def go_to_sleep(self, seconds=None):
         """
         Puts the ESP32 into deep sleep mode.
+
+        Args:
+            seconds: Time to sleep. If None, until the next scheduled reading.
         """
         
         self.configure_pins_for_sleep()
-        seconds_until_wakeup = self.seconds2wakeup()
+        seconds_until_wakeup = self.seconds2wakeup() if seconds is None else seconds
 
         utils.log_info(f"Next wake-up in {seconds_until_wakeup} seconds")
         esp32.gpio_deep_sleep_hold(True)

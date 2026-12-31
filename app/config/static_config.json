@@ -4,6 +4,10 @@
     "modem": "nb-iot",
     "isurreach": true,
     "pin": null,
+    "battery": {
+        "type": "li-ion",
+        "cutoff_mv": 2600
+    },
     "pinout":{
         "rs485":{
             "re_pin": 33,
