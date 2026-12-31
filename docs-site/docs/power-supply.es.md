@@ -115,6 +115,27 @@ Para alimentación exclusivamente con baterías Li-SOCl2 no recargables a travé
 !!! warning "Importante"
     El Charger y las tres entradas MPPC deben permanecer **desactivados** siempre que se usen baterías Li-SOCl2 — estas celdas no recargables no deben conectarse nunca al circuito de carga.
 
+##### Corte por Batería Baja (Firmware)
+
+El jumper **BYPASS** anula el corte de batería por hardware, así que con baterías Li-SOCl2 lo hace el firmware (**v2.0.9 o posterior**). Debe activarse en cada equipo, en `config/static_config.json`:
+
+```json
+"battery": {
+    "type": "lisocl2",
+    "cutoff_mv": 2600
+}
+```
+
+* **`type`:** `"lisocl2"` activa el corte. Con `"li-ion"`, o sin el bloque `battery`, no hay corte por firmware.
+* **`cutoff_mv`:** tensión de corte en mV, de 2600 a 3300. Fuera de ese rango se usa 2600.
+
+Si al arrancar la tensión de batería está por debajo del corte, el ISURLOG vuelve directamente al reposo profundo, sin leer sensores ni transmitir, y comprueba la tensión de nuevo cada **6 horas**. Recupera el funcionamiento normal cuando la tensión supera el corte en 200 mV. Mientras tanto, solo el imán puede despertarlo antes, si el despertar magnético está activado.
+
+!!! note "Tras cambiar las baterías"
+    Pulsar el botón de reset. Si el cambio se hace muy rápido, el equipo puede seguir dormido y tardar hasta 6 horas en arrancar.
+
+El corte no desconecta las baterías: el equipo sigue consumiendo su corriente de reposo profundo. Este ajuste no se puede cambiar de forma remota, y es independiente del [Tipo de batería](reference-parameters.md#73-parametros-de-configuracion-de-bateria) seleccionado en IsurDASH.
+
 #### Ejemplos de Fuentes de Alimentación para la Entrada MPPC
 
 El ajuste de entrada **MPPC (Maximum Power Point Control)**, usado en el Modo Híbrido, permite al **ISURLOG** cargar baterías de forma eficiente a partir de distintas fuentes de baja tensión:

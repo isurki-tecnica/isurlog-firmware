@@ -52,7 +52,7 @@ flowchart TD
     C --> D["AT%RAI=1<br/>(solo si no lo está ya)"]
     D --> E["Si el eDRX está activo:<br/>AT%PERIODICSEARCHCONF,<br/>AT+CEDRXS=1, AT%XPTW"]
     E --> F["AT+CGDCONT=1,IP,apn (si hay APN)<br/>AT+CFUN=1"]
-    F --> G["AT+COPS=? (escaneo de redes,<br/>hasta 5 min)"]
+    F --> G["AT+COPS=? (escaneo de redes,<br/>hasta 6 min)"]
     G --> H["Quedarse con los operadores de la tecnología elegida,<br/>descartar los de la lista negra,<br/>lista blanca primero"]
     H --> I["Para cada operador:<br/>AT+COPS=1,2,plmn,AcT<br/>y esperar hasta 30 s por una IP"]
     I -->|"conectado"| J

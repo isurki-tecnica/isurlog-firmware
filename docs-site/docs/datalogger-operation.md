@@ -109,7 +109,7 @@ Observing the STATUS pattern is the fastest way to diagnose the datalogger's beh
 | ISURLOG Status | STATUS LED Pattern |
 | :--- | :--- |
 | **Low Power Mode (Battery OK)** | One short flash every 10 seconds. |
-| **Low Power Mode (Battery < 3600mV)** | One short and spaced flash every 20 seconds. |
+| **Low Power Mode (Battery < 3600mV; < 3200mV with Li-SOCl2)** | One short and spaced flash every 20 seconds. |
 | **Waking Up / Reading Sensors** | A short and frequent flash every 2 seconds. |
 | **Initializing Connection (NB-IoT/LoRaWAN)** | A sequence of three rapid flashes. |
 | **Transmitting Data (NB-IoT/LoRaWAN)** | One long light pulse during transmission. |

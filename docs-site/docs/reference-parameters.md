@@ -117,7 +117,7 @@ The fields shown depend on which communication module is fitted — NB-IoT/LTE-M
 These parameters configure how the **ISURLOG's** battery is reported and monitored.
 
 * **Battery Type (Tipo de batería):** dropdown — **Rechargeable (Li-Ion)** or **Non-rechargeable (Li-SOCl2)** — see **[2.1.4 Non-Rechargeable Batteries (Li-SOCl2)](power-supply.md#214-non-rechargeable-batteries-li-socl2)** for the corresponding hardware setup.
-    * **Important:** This parameter does **not** affect the ISURLOG's own firmware behavior. It is used exclusively by **IsurDASH** to correctly convert the reported battery voltage into a percentage and apply the right low-battery thresholds for the selected battery chemistry.
+    * **Important:** This parameter does **not** affect the ISURLOG's own firmware behavior. It is used exclusively by **IsurDASH** to correctly convert the reported battery voltage into a percentage and apply the right low-battery thresholds for the selected battery chemistry. The firmware's own low battery cutoff for Li-SOCl2 batteries is configured separately, on the device — see [Low Battery Cutoff](power-supply.md#low-battery-cutoff-firmware).
 * **Log Battery Variation (Registrar variación de batería):** checkbox. Enables logging of the battery's charge/discharge rate (**C-Rate**).
 * **Activate Low Battery Alarms (Activar alarmas de batería baja):** checkbox. Enables or disables low-battery alarm notifications.
 

@@ -52,7 +52,7 @@ flowchart TD
     C --> D["AT%RAI=1<br/>(only if not already set)"]
     D --> E["If eDRX is enabled:<br/>AT%PERIODICSEARCHCONF,<br/>AT+CEDRXS=1, AT%XPTW"]
     E --> F["AT+CGDCONT=1,IP,apn (if an APN is set)<br/>AT+CFUN=1"]
-    F --> G["AT+COPS=? (network scan,<br/>up to 5 min)"]
+    F --> G["AT+COPS=? (network scan,<br/>up to 6 min)"]
     G --> H["Keep the operators of the chosen technology,<br/>drop the blacklisted ones,<br/>whitelisted ones first"]
     H --> I["For each operator:<br/>AT+COPS=1,2,plmn,AcT<br/>and wait up to 30 s for an IP"]
     I -->|"connected"| J

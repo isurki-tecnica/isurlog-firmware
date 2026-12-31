@@ -117,7 +117,7 @@ Los campos mostrados dependen de qué módulo de comunicación esté instalado �
 Estos parámetros configuran cómo se informa y monitoriza la batería del **ISURLOG**.
 
 * **Tipo de batería:** desplegable — **Recargable (Li-Ion)** o **No recargable (Li-SOCl2)** — ver **[2.1.4 Baterías No Recargables (Li-SOCl2)](power-supply.md#214-baterias-no-recargables-li-socl2)** para la configuración de hardware correspondiente.
-    * **Importante:** este parámetro **no** afecta al comportamiento del propio firmware del ISURLOG. Lo usa exclusivamente **IsurDASH** para convertir correctamente la tensión de batería reportada en un porcentaje, y aplicar los umbrales de batería baja adecuados según la química de batería seleccionada.
+    * **Importante:** este parámetro **no** afecta al comportamiento del propio firmware del ISURLOG. Lo usa exclusivamente **IsurDASH** para convertir correctamente la tensión de batería reportada en un porcentaje, y aplicar los umbrales de batería baja adecuados según la química de batería seleccionada. El corte por batería baja del propio firmware para baterías Li-SOCl2 se configura aparte, en el equipo — ver [Corte por Batería Baja](power-supply.md#corte-por-bateria-baja-firmware).
 * **Registrar variación de batería:** casilla. Activa el registro de la tasa de carga/descarga de la batería (**C-Rate**).
 * **Activar alarmas de batería baja:** casilla. Activa o desactiva las notificaciones de alarma de batería baja.
 

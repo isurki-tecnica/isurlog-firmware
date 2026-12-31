@@ -155,7 +155,7 @@ Esta página complementa **[2. Visión General de la Arquitectura](architecture-
 
 **`accel_manager.py`** — antirrobo: acelerómetro LIS2DH12 + expansor de I/O MCP23008 para detectar movimiento/manipulación y despertar desde el reposo profundo. Depende de `lib/mcp23008`, `lib/LIS2DH12`. Nota: `_verify_theft()` bloquea hasta 10s haciendo polling — funciona bien tal como se usa hoy, pero no es asyncio-friendly si se reutiliza en otro sitio.
 
-**`battery_monitor.py`** — lectura de tensión de batería por el ADC interno del ESP32 (respaldo cuando no hay fuel gauge MAX17048). Sin configuración, sin dependencia de `lib/`.
+**`battery_monitor.py`** — lectura de tensión de batería por el ADC interno del ESP32 (respaldo cuando no hay fuel gauge MAX17048), y corte por batería baja para baterías Li-SOCl2 (`battery_cutoff_active()`). Config: `static_config.battery.{type,cutoff_mv}`. El corte depende de `lib/max1704x`.
 
 ### Almacenamiento y OTA
 

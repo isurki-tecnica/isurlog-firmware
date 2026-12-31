@@ -115,6 +115,27 @@ For power exclusively from non-rechargeable Li-SOCl2 batteries via the PH-2A con
 !!! warning "Important"
     The Charger and all three MPPC inputs must remain **deactivated** whenever Li-SOCl2 batteries are used — these non-rechargeable cells must never be connected to the charging circuit.
 
+##### Low Battery Cutoff (Firmware)
+
+The **BYPASS** jumper disables the hardware battery cutoff, so with Li-SOCl2 batteries the firmware does it instead (**v2.0.9 or later**). It must be enabled on each device, in `config/static_config.json`:
+
+```json
+"battery": {
+    "type": "lisocl2",
+    "cutoff_mv": 2600
+}
+```
+
+* **`type`:** `"lisocl2"` enables the cutoff. With `"li-ion"`, or without the `battery` block, there is no firmware cutoff.
+* **`cutoff_mv`:** cutoff voltage in mV, from 2600 to 3300. Out of that range, 2600 is used.
+
+If the battery voltage is below the cutoff at start-up, the ISURLOG goes straight back to deep sleep, without taking readings or transmitting, and checks the voltage again every **6 hours**. It resumes normal operation once the voltage is 200 mV above the cutoff. Meanwhile, only the magnet can wake it up earlier, if the magnetic wake-up is enabled.
+
+!!! note "After replacing the batteries"
+    Press the reset button. If the batteries are replaced very quickly, the device may still be asleep and take up to 6 hours to start.
+
+The cutoff does not disconnect the batteries: the device keeps drawing its deep sleep current. This setting cannot be changed remotely, and it is independent of the [Battery Type](reference-parameters.md#73-battery-configuration-parameters) selected in IsurDASH.
+
 #### Power Source Examples for MPPC Input
 
 The **MPPC (Maximum Power Point Control)** input setting, used in Hybrid Mode, allows the **ISURLOG** to efficiently charge batteries from various low-voltage sources:

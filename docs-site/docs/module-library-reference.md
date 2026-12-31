@@ -155,7 +155,7 @@ This page complements **[2. Architecture Overview](architecture-overview.md)**: 
 
 **`accel_manager.py`** — anti-theft: LIS2DH12 accelerometer + MCP23008 I/O expander to detect movement/tamper and wake from deep sleep. Depends on `lib/mcp23008`, `lib/LIS2DH12`. Note: `_verify_theft()` blocks for up to 10s polling — fine as called today, but not asyncio-friendly if reused elsewhere.
 
-**`battery_monitor.py`** — ESP32-internal ADC battery voltage reading (fallback when no MAX17048 fuel gauge is present). No config, no `lib/` dependency.
+**`battery_monitor.py`** — ESP32-internal ADC battery voltage reading (fallback when no MAX17048 fuel gauge is present), and low battery cutoff for Li-SOCl2 batteries (`battery_cutoff_active()`). Config: `static_config.battery.{type,cutoff_mv}`. The cutoff depends on `lib/max1704x`.
 
 ### Storage & OTA
 

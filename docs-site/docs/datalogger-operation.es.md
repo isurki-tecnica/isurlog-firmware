@@ -109,7 +109,7 @@ Observar el patrón de STATUS es la forma más rápida de diagnosticar el compor
 | Estado del ISURLOG | Patrón del LED STATUS |
 | :--- | :--- |
 | **Modo de bajo consumo (batería OK)** | Un destello corto cada 10 segundos. |
-| **Modo de bajo consumo (batería < 3600mV)** | Un destello corto y espaciado cada 20 segundos. |
+| **Modo de bajo consumo (batería < 3600mV; < 3200mV con Li-SOCl2)** | Un destello corto y espaciado cada 20 segundos. |
 | **Despertando / Leyendo sensores** | Un destello corto y frecuente cada 2 segundos. |
 | **Inicializando conexión (NB-IoT/LoRaWAN)** | Una secuencia de tres destellos rápidos. |
 | **Transmitiendo datos (NB-IoT/LoRaWAN)** | Un pulso de luz largo durante la transmisión. |
